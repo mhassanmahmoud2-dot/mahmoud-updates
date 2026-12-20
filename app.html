@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>محمود حسن</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fff;--ink:#222;--mut:#777;--gold:#c99700;--line:#e5dcc8;--acc:#0a7a5c;--vio:#7c3aed;--blue:#2563eb}
+body.dark{--bg:#14161c;--card:#1f232e;--ink:#f2f2f2;--mut:#aaa;--line:#333a4a}
+*{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:76px}
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;align-items:center;gap:10px}
+header img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+header h1{font-size:19px;margin:0;letter-spacing:1px;color:var(--gold)}
+header .sp{flex:1}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+button{cursor:pointer}button.pri{background:var(--gold);color:#fff;border:0;font-weight:700}
+button.sm{padding:5px 9px;font-size:13px}
+main{max-width:900px;margin:auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #0001}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.num{font-size:22px;font-weight:800}.mut{color:var(--mut);font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:flex}
+nav button{flex:1;border:0;border-radius:0;background:none;padding:9px 2px;font-size:13px}
+nav button.on{font-weight:800;border-top:3px solid var(--gold);color:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:110px}.row>.fix{flex:0 0 auto}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px;text-align:start}
+.banner{background:#fff3cd;color:#664d03;border-radius:12px;padding:10px;margin:10px 0}
+body.dark .banner{background:#4a3d10;color:#ffe69c}
+.hide{display:none}.ideaWrap{position:relative;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:420px}
+.ideaGrid td{min-width:90px;height:34px;outline:none}
+.obj{position:absolute;cursor:move;user-select:none;touch-action:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.obj.sel{outline:2px dashed var(--gold)}
+.toolbar{position:sticky;top:61px;z-index:15;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
+.toolbar .tabs{display:flex;gap:4px;flex-wrap:wrap}.toolbar .tabs button{padding:4px 10px;font-size:13px}
+.toolbar .tabs button.on{background:var(--gold);color:#fff}
+.toolbar .tools{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.prog{height:12px;background:var(--line);border-radius:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--blue)}
+canvas{max-width:100%}
+</style></head><body>
+<header><img id="ava" alt=""><h1>MAHMOUD HASSAN</h1><div class="sp"></div>
+<button class="sm" onclick="toggleTheme()" id="themeBtn">🌙</button>
+<button class="sm" onclick="toggleLang()" id="langBtn">English</button></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<input type="file" id="filePick" class="hide">
+<script>
+const BUILD=1;
+const UPDATE_URL="https://raw.githubusercontent.com/mhassanmahmoud2-dot/mahmoud-updates/main/version.json";
+const APK_URL="https://raw.githubusercontent.com/mhassanmahmoud2-dot/mahmoud-updates/main/mahmoud.apk";
+const AVATAR="data:image/jpeg;base64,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";document.getElementById('ava').src=AVATAR;
+const L={ar:{home:"الرئيسية",masrofi:"مصروفي",idea:"فكرة",english:"تدريب الإنجليزي",welcome:"أهلاً وسهلاً بيك في صفحتي",summary:"ملخص الصفحات",old:"القديم",added:"المضاف",spent:"المنصرف",remain:"الإجمالي المتبقي المرحّل",sar:"ريال سعودي",egp:"جنيه مصري",addTx:"إضافة حركة",income:"دخل",expense:"منصرف",amount:"المبلغ",desc:"البيان",date:"التاريخ",cat:"التصنيف",account:"الحساب",save:"حفظ",del:"حذف",import:"استيراد إكسل / نسخة احتياطية",exportB:"تصدير نسخة احتياطية",accounts:"الحسابات",addAcc:"حساب جديد",accName:"اسم الحساب",oldBal:"الرصيد القديم",newIdea:"فكرة جديدة",ideas:"الأفكار",latest:"آخر الأفكار",progress:"التقدم",lessons:"دروس",today:"هدف اليوم",minutes:"دقيقة",start:"ابدأ / كمّل",done:"خلصت الدرس",update:"في تحديث جديد",updateNow:"حدّث الآن",apk:"نزّل تحديث البرنامج APK",check:"فحص التحديثات",noData:"لسه مفيش بيانات",month:"الشهر",chart:"رسم بياني",txs:"الحركات",file:"ملف",cells:"خلايا",insert:"إضافة",format:"تنسيق",view:"عرض",shape:"شكل",text:"كلمة / مربع نص",table:"جدول",image:"صورة",pdf:"PDF",export:"تصدير",separate:"فكرة منفصلة",inside:"جوه فكرة موجودة",importFile:"استيراد ملف",title:"العنوان"},
+en:{home:"Home",masrofi:"My Expenses",idea:"Idea",english:"English Training",welcome:"Welcome to my page",summary:"Pages summary",old:"Previous",added:"Added",spent:"Spent",remain:"Remaining carried over",sar:"Saudi Riyal",egp:"Egyptian Pound",addTx:"Add transaction",income:"Income",expense:"Expense",amount:"Amount",desc:"Description",date:"Date",cat:"Category",account:"Account",save:"Save",del:"Delete",import:"Import Excel / backup",exportB:"Export backup",accounts:"Accounts",addAcc:"New account",accName:"Account name",oldBal:"Old balance",newIdea:"New idea",ideas:"Ideas",latest:"Latest ideas",progress:"Progress",lessons:"lessons",today:"Today's goal",minutes:"minutes",start:"Start / Continue",done:"Lesson done",update:"Update available",updateNow:"Update now",apk:"Download app update APK",check:"Check updates",noData:"No data yet",month:"Month",chart:"Chart",txs:"Transactions",file:"File",cells:"Cells",insert:"Insert",format:"Format",view:"View",shape:"Shape",text:"Text box",table:"Table",image:"Image",pdf:"PDF",export:"Export",separate:"Separate idea",inside:"Inside existing idea",importFile:"Import file",title:"Title"}};
+let S=JSON.parse(localStorage.getItem('mahmoud_app_v1')||'null')||{lang:'ar',theme:'light',tx:[],accounts:[{id:1,name:'حساب سعودي',curr:'SAR',old:0},{id:2,name:'حساب مصري',curr:'EGP',old:0}],ideas:[],eng:{done:[],goal:30,minutes:0}};
+function save(){localStorage.setItem('mahmoud_app_v1',JSON.stringify(S))}
+const t=k=>L[S.lang][k]||k;const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>(+n||0).toLocaleString(S.lang=='ar'?'ar-EG':'en-US',{maximumFractionDigits:2});
+let tab='home',curIdea=null,toolTab=null,selObj=null,updInfo=null;
+function applyPrefs(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';document.body.classList.toggle('dark',S.theme=='dark');$('themeBtn').textContent=S.theme=='dark'?'☀️':'🌙';$('langBtn').textContent=S.lang=='ar'?'English':'عربي'}
+function toggleTheme(){S.theme=S.theme=='dark'?'light':'dark';save();render()}
+function toggleLang(){S.lang=S.lang=='ar'?'en':'ar';save();render()}
+function nav(){const items=[['home','🏠'],['masrofi','💵'],['idea','💡'],['english','🇬🇧']];$('nav').innerHTML=items.map(([k,i])=>`<button class="${tab==k?'on':''}" onclick="go('${k}')">${i}<br>${t(k)}</button>`).join('')}
+function go(k){tab=k;curIdea=null;render()}
+function monthKey(d){return (d||new Date().toISOString()).slice(0,7)}
+function monthStats(curr,mk){let old=S.accounts.filter(a=>a.curr==curr).reduce((s,a)=>s+(+a.old||0),0),added=0,spent=0;
+ S.tx.filter(x=>x.curr==curr).forEach(x=>{const m=monthKey(x.date);if(m<mk)old+=x.type=='in'?+x.amount:-x.amount;else if(m==mk){if(x.type=='in')added+=+x.amount;else spent+=+x.amount}});
+ return{old,added,spent,remain:old+added-spent}}
+function render(){applyPrefs();nav();({home:vHome,masrofi:vMasrofi,idea:vIdea,english:vEnglish}[tab])()}
+function updBanner(){return updInfo?`<div class="banner">🔔 ${t('update')} (build ${updInfo.build}) — ${esc(updInfo.notes||'')} <button class="pri sm" onclick="doUpdate()">${t('updateNow')}</button></div>`:''}
+function vHome(){const mk=monthKey(),sar=monthStats('SAR',mk),egp=monthStats('EGP',mk);
+ $('app').innerHTML=`<div class="card" style="text-align:center"><img src="${AVATAR}" style="width:130px;height:130px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)"><h2 style="color:var(--gold);letter-spacing:2px;margin:6px">MAHMOUD HASSAN</h2><div>${t('welcome')}</div></div>
+ ${updBanner()}<h3>${t('summary')}</h3><div class="grid">
+ <div class="card" onclick="go('masrofi')"><b>💵 ${t('masrofi')}</b><div class="mut">${t('month')} ${mk}</div>
+ <div>🇸🇦 ${t('remain')}: <span class="num">${fmt(sar.remain)}</span> ${t('sar')}</div>
+ <div>🇪🇬 ${t('remain')}: <span class="num">${fmt(egp.remain)}</span> ${t('egp')}</div></div>
+ <div class="card" onclick="go('idea')"><b>💡 ${t('idea')}</b><div class="num">${S.ideas.length}</div><div class="mut">${t('latest')}: ${S.ideas.slice(-3).map(i=>esc(i.title)).join('، ')||t('noData')}</div></div>
+ <div class="card" onclick="go('english')"><b>🇬🇧 ${t('english')}</b><div class="num">${S.eng.done.length}/24 ${t('lessons')}</div>
+ <div class="prog"><i style="width:${S.eng.done.length/24*100}%"></i></div><div class="mut">${t('today')}: ${S.eng.goal} ${t('minutes')}</div></div></div>
+ <div class="card"><b>⚙️</b> <span class="mut">build ${BUILD}</span><div class="row" style="margin-top:8px">
+ <button onclick="checkUpdate(true)">${t('check')}</button><button onclick="downloadApk()">${t('apk')}</button></div></div>`}
+/* ---- Masrofi ---- */
+function vMasrofi(){const mk=monthKey();
+ const card=curr=>{const s=monthStats(curr,mk);return `<div class="card"><b>${curr=='SAR'?'🇸🇦 '+t('sar'):'🇪🇬 '+t('egp')}</b>
+ <table><tr><td>${t('old')}</td><td>${fmt(s.old)}</td></tr><tr><td>${t('added')}</td><td>${fmt(s.added)}</td></tr>
+ <tr><td>${t('spent')}</td><td>${fmt(s.spent)}</td></tr><tr><td><b>${t('remain')}</b></td><td><b>${fmt(s.remain)}</b></td></tr></table>
+ ${S.accounts.filter(a=>a.curr==curr).map(a=>`<div class="mut">${esc(a.name)}: ${fmt(a.old)}</div>`).join('')}</div>`};
+ $('app').innerHTML=`<h2>💵 ${t('masrofi')}</h2>${updBanner()}<div class="grid">${card('SAR')}${card('EGP')}</div>
+ <div class="card"><b>${t('chart')}</b><br><canvas id="ch" width="800" height="220"></canvas></div>
+ <div class="card"><b>${t('addTx')}</b><div class="row" style="margin-top:8px">
+ <select id="txType"><option value="out">${t('expense')}</option><option value="in">${t('income')}</option></select>
+ <input id="txAmt" type="number" step="any" placeholder="${t('amount')}">
+ <select id="txCurr"><option>SAR</option><option>EGP</option></select>
+ <input id="txDesc" placeholder="${t('desc')}"><input id="txCat" placeholder="${t('cat')}">
+ <input id="txDate" type="date" value="${new Date().toISOString().slice(0,10)}">
+ <button class="pri fix" onclick="addTx()">${t('save')}</button></div></div>
+ <div class="card"><b>${t('accounts')}</b>${S.accounts.map(a=>`<div class="row" style="margin-top:6px"><input value="${esc(a.name)}" onchange="editAcc(${a.id},'name',this.value)"><span class="fix">${a.curr}</span><input type="number" step="any" value="${a.old}" title="${t('oldBal')}" onchange="editAcc(${a.id},'old',this.value)"></div>`).join('')}
+ <div class="row" style="margin-top:8px"><input id="accName" placeholder="${t('accName')}"><select id="accCurr"><option>SAR</option><option>EGP</option></select><input id="accOld" type="number" step="any" placeholder="${t('oldBal')}"><button class="fix" onclick="addAcc()">${t('addAcc')}</button></div></div>
+ <div class="card"><div class="row"><button onclick="pickFile(importMasrofi,'.xlsx,.csv,.json,.txt')">${t('import')}</button>
+ <button onclick="exportBackup()">${t('exportB')}</button></div><div id="impMsg" class="mut"></div></div>
+ <div class="card"><b>${t('txs')}</b>${S.tx.slice().reverse().slice(0,100).map(x=>`<div class="row" style="border-bottom:1px solid var(--line);padding:6px 0"><span>${x.type=='in'?'➕':'➖'} ${fmt(x.amount)} ${x.curr}</span><span>${esc(x.desc||'')} <span class="mut">${esc(x.cat||'')} ${x.date||''}</span></span><button class="sm fix" onclick="delTx(${x.id})">${t('del')}</button></div>`).join('')||`<div class="mut">${t('noData')}</div>`}</div>`;
+ drawChart()}
+function drawChart(){const c=$('ch');if(!c)return;const x=c.getContext('2d');const months=[...new Set(S.tx.map(v=>monthKey(v.date)))].sort().slice(-6);
+ if(!months.length){x.fillStyle='#888';x.fillText(t('noData'),20,40);return}
+ const vals=months.flatMap(m=>[monthStats('SAR',m).spent,monthStats('EGP',m).spent]);const mx=Math.max(...vals,1);
+ months.forEach((m,i)=>{const bx=40+i*125;[['SAR','#0a7a5c',0],['EGP','#c99700',42]].forEach(([cu,col,off])=>{const v=monthStats(cu,m).spent,h=v/mx*150;x.fillStyle=col;x.fillRect(bx+off,180-h,38,h)});
+ x.fillStyle=getComputedStyle(document.body).getPropertyValue('--ink');x.fillText(m,bx,205)});
+ x.fillStyle='#0a7a5c';x.fillText('SAR '+t('spent'),40,18);x.fillStyle='#c99700';x.fillText('EGP '+t('spent'),180,18)}
+function addTx(){const amt=parseFloat($('txAmt').value);if(!amt)return alert(t('amount'));
+ S.tx.push({id:Date.now(),type:$('txType').value,amount:amt,curr:$('txCurr').value,desc:$('txDesc').value,cat:$('txCat').value,date:$('txDate').value});save();render()}
+function delTx(id){S.tx=S.tx.filter(x=>x.id!=id);save();render()}
+function editAcc(id,k,v){const a=S.accounts.find(a=>a.id==id);a[k]=k=='old'?parseFloat(v)||0:v;save();render()}
+function addAcc(){if(!$('accName').value)return;S.accounts.push({id:Date.now(),name:$('accName').value,curr:$('accCurr').value,old:parseFloat($('accOld').value)||0});save();render()}
+function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:type||'text/plain'}));a.download=name;a.click()}
+function exportBackup(){download('mahmoud-backup.json',JSON.stringify({app:'mahmoud',build:BUILD,exported:new Date().toISOString(),tx:S.tx,accounts:S.accounts,ideas:S.ideas,eng:S.eng},null,2),'application/json')}
+async function importMasrofi(file){try{let rows=[];
+ if(/\.json$/i.test(file.name)){const j=JSON.parse(await file.text());const tx=j.tx||j.transactions||j.expenses||[];
+   if(j.accounts)S.accounts=j.accounts;rows=tx.map(x=>({type:x.type||(x.kind=='income'?'in':'out'),amount:Math.abs(+x.amount||+x.value||0),curr:(x.curr||x.currency||'SAR').toUpperCase().includes('EG')?'EGP':'SAR',desc:x.desc||x.description||x.note||'',cat:x.cat||x.category||'',date:(x.date||'').slice(0,10)}))}
+ else{rows=rowsToTx(await readTableFile(file))}
+ rows=rows.filter(r=>r.amount>0);if(!confirm(rows.length+' ?'))return;
+ rows.forEach((r,i)=>S.tx.push({id:Date.now()+i,...r,date:r.date||new Date().toISOString().slice(0,10)}));save();render();
+ }catch(e){alert('⚠️ '+e.message)}}
+function rowsToTx(rows){if(!rows.length)return[];const head=rows[0].map(h=>String(h).toLowerCase());
+ const find=(...ks)=>head.findIndex(h=>ks.some(k=>h.includes(k)));
+ const ia=find('amount','مبلغ','قيم'),id=find('desc','بيان','وصف','note'),idt=find('date','تاريخ'),ic=find('curr','عمل'),icat=find('cat','تصنيف'),it=find('type','نوع');
+ const start=ia>=0?1:0;return rows.slice(start).map(r=>{const amt=parseFloat(String(r[ia>=0?ia:0]).replace(/[^0-9.\-]/g,''));
+  return{type:(it>=0&&/in|دخل|إيراد/.test(String(r[it])))?'in':'out',amount:Math.abs(amt),
+  curr:/eg|مصر|جنيه/i.test(String(ic>=0?r[ic]:''))?'EGP':'SAR',desc:id>=0?r[id]:'',cat:icat>=0?r[icat]:'',
+  date:idt>=0?String(r[idt]).slice(0,10):''}}).filter(r=>r.amount>0)}
+/* ---- file reading (csv/txt/xlsx/json/image/pdf) ---- */
+let pickCb=null;
+function pickFile(cb,accept){pickCb=cb;const f=$('filePick');f.accept=accept||'';f.value='';f.click()}
+$('filePick').onchange=e=>{if(e.target.files[0]&&pickCb)pickCb(e.target.files[0])};
+function parseCSV(txt){return txt.split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split(/[,;\t]/).map(c=>c.trim().replace(/^"|"$/g,'')))}
+async function readTableFile(file){if(/\.xlsx$/i.test(file.name))return readXlsx(file);
+ if(/\.json$/i.test(file.name)){const j=JSON.parse(await file.text());const a=Array.isArray(j)?j:(j.rows||[]);return a.map(r=>Array.isArray(r)?r:Object.values(r))}
+ return parseCSV(await file.text())}
+async function unzipEntries(buf){const dv=new DataView(buf),u8=new Uint8Array(buf);let eocd=-1;
+ for(let i=buf.byteLength-22;i>=0;i--){if(dv.getUint32(i,true)==0x06054b50){eocd=i;break}}
+ const n=dv.getUint16(eocd+10,true);let off=dv.getUint32(eocd+16,true);const out={};
+ for(let i=0;i<n;i++){const method=dv.getUint16(off+10,true),csize=dv.getUint32(off+20,true),
+  nlen=dv.getUint16(off+28,true),elen=dv.getUint16(off+30,true),clen=dv.getUint16(off+32,true),
+  lho=dv.getUint32(off+42,true),name=new TextDecoder().decode(u8.slice(off+46,off+46+nlen));
+  const lnlen=dv.getUint16(lho+26,true),lelen=dv.getUint16(lho+28,true),start=lho+30+lnlen+lelen;
+  const data=u8.slice(start,start+csize);
+  if(method==0)out[name]=data;else{const ds=new DecompressionStream('deflate-raw');
+   out[name]=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer())}
+  off+=46+nlen+elen+clen}return out}
+async function readXlsx(file){const z=await unzipEntries(await file.arrayBuffer());const dec=new TextDecoder();
+ const shared=z['xl/sharedStrings.xml']?[...dec.decode(z['xl/sharedStrings.xml']).matchAll(/<si>([\s\S]*?)<\/si>/g)]
+  .map(m=>[...m[1].matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map(x=>x[1]).join('')):[];
+ const sheetName=Object.keys(z).find(k=>/^xl\/worksheets\/sheet1\.xml$/.test(k))||Object.keys(z).find(k=>k.startsWith('xl/worksheets/'));
+ const xml=dec.decode(z[sheetName]);const rows=[];
+ for(const rm of xml.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)){const row=[];
+  for(const cm of rm[1].matchAll(/<c r="([A-Z]+)\d+"([^>]*)>([\s\S]*?)<\/c>/g)){
+   const col=cm[1].split('').reduce((s,ch)=>s*26+ch.charCodeAt(0)-64,0)-1;
+   const v=(cm[3].match(/<v>([^<]*)<\/v>/)||[])[1]??((cm[3].match(/<t[^>]*>([^<]*)<\/t>/)||[])[1]??'');
+   row[col]=/t="s"/.test(cm[2])?shared[+v]??'':v}
+  rows.push(row.map(c=>c??''))}return rows}
+/* ---- Idea (Excel + PowerPoint) ---- */
+function newIdea(title){const idea={id:Date.now(),title:title||t('newIdea'),cells:Array.from({length:12},()=>Array(8).fill('')),objs:[]};
+ S.ideas.push(idea);save();return idea}
+function vIdea(){if(curIdea)return vIdeaEdit();
+ $('app').innerHTML=`<h2>💡 ${t('idea')}</h2>${updBanner()}
+ <div class="row"><button class="pri" onclick="openIdea(newIdea().id)">➕ ${t('newIdea')}</button>
+ <button onclick="pickFile(f=>importIdeaFile(f,null),'.xlsx,.csv,.json,.txt,.pdf,image/*,.doc,.docx,.html')">${t('importFile')} (${t('separate')})</button></div>
+ ${S.ideas.slice().reverse().map(i=>`<div class="card row"><b>${esc(i.title)}</b><span class="mut fix">${new Date(i.id).toLocaleDateString()}</span>
+ <button class="fix" onclick="openIdea(${i.id})">✏️</button><button class="fix" onclick="delIdea(${i.id})">${t('del')}</button></div>`).join('')||`<div class="card mut">${t('noData')}</div>`}`}
+function openIdea(id){curIdea=S.ideas.find(i=>i.id==id);toolTab=null;selObj=null;render()}
+function delIdea(id){if(confirm(t('del')+'?')){S.ideas=S.ideas.filter(i=>i.id!=id);save();render()}}
+function vIdeaEdit(){const idea=curIdea;
+ const tools={file:`<button class="sm" onclick="saveIdea()">💾 ${t('save')}</button>
+   <button class="sm" onclick="pickFile(f=>importIdeaFile(f,${idea.id}),'.xlsx,.csv,.json,.txt,.pdf,image/*,.html')">${t('importFile')} (${t('inside')})</button>
+   <button class="sm" onclick="exportIdea('json')">JSON</button><button class="sm" onclick="exportIdea('csv')">Excel/CSV</button>
+   <button class="sm" onclick="exportIdea('html')">HTML</button><button class="sm" onclick="exportIdea('doc')">Word</button>
+   <button class="sm" onclick="exportIdea('txt')">Text</button><button class="sm" onclick="exportIdea('png')">PNG</button>
+   <button class="sm" onclick="window.print()">${t('pdf')}</button>`,
+  cells:`<button class="sm" onclick="addRow()">+ ${S.lang=='ar'?'صف':'Row'}</button><button class="sm" onclick="addCol()">+ ${S.lang=='ar'?'عمود':'Column'}</button>`,
+  insert:`<button class="sm" onclick="addObj('circle')">⬤</button><button class="sm" onclick="addObj('rect')">⬛</button>
+   <button class="sm" onclick="addObj('tri')">▲</button><button class="sm" onclick="addObj('star')">★</button>
+   <button class="sm" onclick="addObj('text')">T ${t('text')}</button>
+   <button class="sm" onclick="pickFile(f=>importIdeaFile(f,${idea.id}),'image/*')">${t('image')}</button>
+   <button class="sm" onclick="pickFile(f=>importIdeaFile(f,${idea.id}),'.pdf')">${t('pdf')}</button>
+   <button class="sm" onclick="pickFile(f=>importIdeaFile(f,${idea.id}),'.xlsx,.csv')">${t('table')}</button>`,
+  format:`<input type="color" id="objColor" value="#c99700" style="width:52px;padding:2px">
+   <button class="sm" onclick="objProp('color')">🎨</button><button class="sm" onclick="objText()">✏️ T</button>
+   <button class="sm" onclick="objSize(1.2)">➕</button><button class="sm" onclick="objSize(.8)">➖</button>
+   <button class="sm" onclick="objDel()">${t('del')}</button>`,
+  view:`<button class="sm" onclick="curIdea=null;render()">⬅ ${t('ideas')}</button>`};
+ $('app').innerHTML=`<div class="toolbar"><div class="tabs">${['file','cells','insert','format','view'].map(k=>
+  `<button class="${toolTab==k?'on':''}" onclick="toolTab=toolTab=='${k}'?null:'${k}';render()">${t(k)}</button>`).join('')}
+  <input value="${esc(idea.title)}" style="flex:1;min-width:120px" onchange="curIdea.title=this.value;save()"></div>
+  ${toolTab?`<div class="tools">${tools[toolTab]}</div>`:''}</div>
+ <div class="ideaWrap" id="wrap"><table class="ideaGrid">${idea.cells.map((r,ri)=>`<tr>${r.map((c,ci)=>
+  `<td contenteditable onblur="setCell(${ri},${ci},this.innerText)">${esc(c)}</td>`).join('')}</tr>`).join('')}</table>
+ ${idea.objs.map((o,i)=>objHtml(o,i)).join('')}</div>`;bindDrag()}
+function objHtml(o,i){const base=`left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;z-index:${10+i}`;
+ if(o.kind=='image')return `<img class="obj ${selObj==i?'sel':''}" data-i="${i}" src="${o.src}" style="${base};object-fit:contain">`;
+ if(o.kind=='pdf')return `<div class="obj ${selObj==i?'sel':''}" data-i="${i}" style="${base};background:#fee;border:2px solid #c00;border-radius:10px">📄 PDF<br>${esc(o.name||'')}</div>`;
+ const shape=o.kind=='circle'?'border-radius:50%':o.kind=='tri'?'clip-path:polygon(50% 0,100% 100%,0 100%)':'border-radius:10px';
+ const bg=o.kind=='text'?'transparent':(o.color||'#c99700');
+ return `<div class="obj ${selObj==i?'sel':''}" data-i="${i}" style="${base};background:${bg};${shape};color:${o.kind=='text'?'var(--ink)':'#fff'};font-weight:700">${esc(o.text||'')}</div>`}
+function bindDrag(){document.querySelectorAll('.obj').forEach(el=>{el.onpointerdown=e=>{selObj=+el.dataset.i;
+ document.querySelectorAll('.obj').forEach(x=>x.classList.toggle('sel',+x.dataset.i==selObj));
+ const o=curIdea.objs[selObj],sx=e.clientX-o.x,sy=e.clientY-o.y;el.setPointerCapture(e.pointerId);
+ el.onpointermove=ev=>{if(!ev.buttons)return;o.x=ev.clientX-sx;o.y=ev.clientY-sy;el.style.left=o.x+'px';el.style.top=o.y+'px'};
+ el.onpointerup=()=>save()};el.ondblclick=()=>objText()})}
+function addObj(kind){curIdea.objs.push({kind,x:60,y:60,w:kind=='text'?160:110,h:kind=='text'?44:110,color:'#c99700',text:kind=='text'?(S.lang=='ar'?'اكتب هنا':'Write here'):''});selObj=curIdea.objs.length-1;save();render()}
+function setCell(r,c,v){curIdea.cells[r][c]=v;save()}
+function addRow(){curIdea.cells.push(Array(curIdea.cells[0].length).fill(''));save();render()}
+function addCol(){curIdea.cells.forEach(r=>r.push(''));save();render()}
+function saveIdea(){save();alert('💾 ✓')}
+function objProp(){if(selObj==null)return;curIdea.objs[selObj].color=$('objColor').value;save();render()}
+function objText(){if(selObj==null)return;const o=curIdea.objs[selObj];const v=prompt(t('text'),o.text||'');if(v!=null){o.text=v;save();render()}}
+function objSize(f){if(selObj==null)return;const o=curIdea.objs[selObj];o.w*=f;o.h*=f;save();render()}
+function objDel(){if(selObj==null)return;curIdea.objs.splice(selObj,1);selObj=null;save();render()}
+async function importIdeaFile(file,insideId){try{const idea=insideId?S.ideas.find(i=>i.id==insideId):newIdea(file.name.replace(/\.[^.]+$/,''));
+ if(file.type.startsWith('image/')){const src=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file)});
+  idea.objs.push({kind:'image',x:40,y:40,w:260,h:200,src})}
+ else if(/\.pdf$/i.test(file.name)){idea.objs.push({kind:'pdf',x:40,y:40,w:180,h:120,name:file.name})}
+ else if(/\.(xlsx|csv|json|txt)$/i.test(file.name)){const rows=await readTableFile(file);
+  const cols=Math.max(8,...rows.map(r=>r.length));idea.cells=rows.map(r=>{const a=r.map(c=>String(c??''));while(a.length<cols)a.push('');return a});
+  while(idea.cells.length<12)idea.cells.push(Array(cols).fill(''))}
+ else{const txt=await file.text();idea.objs.push({kind:'text',x:40,y:40,w:320,h:120,text:txt.replace(/<[^>]+>/g,' ').slice(0,500)})}
+ save();curIdea=idea;tab='idea';render()}catch(e){alert('⚠️ '+e.message)}}
+function exportIdea(kind){const i=curIdea,name=i.title||'idea';
+ if(kind=='json')download(name+'.json',JSON.stringify(i,null,2),'application/json');
+ else if(kind=='csv')download(name+'.csv','\ufeff'+i.cells.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');
+ else if(kind=='txt')download(name+'.txt',i.cells.map(r=>r.join('\t')).join('\n')+'\n'+i.objs.map(o=>o.text||'').join('\n'));
+ else if(kind=='html'||kind=='doc'){const html=`<html dir="rtl"><head><meta charset="utf-8"><title>${esc(name)}</title></head><body><h1>${esc(name)}</h1><table border="1">${i.cells.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')}</table>${i.objs.map(o=>o.kind=='image'?`<img src="${o.src}" style="max-width:400px">`:`<p>${esc(o.text||o.name||'')}</p>`).join('')}</body></html>`;
+  download(name+(kind=='doc'?'.doc':'.html'),html,kind=='doc'?'application/msword':'text/html')}
+ else if(kind=='png'){const c=document.createElement('canvas');c.width=1000;c.height=700;const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,1000,700);x.fillStyle='#222';x.font='bold 28px Arial';x.fillText(name,30,45);x.font='18px Arial';
+  i.cells.forEach((r,ri)=>r.forEach((cell,ci)=>{x.strokeRect(30+ci*115,70+ri*38,115,38);x.fillText(String(cell).slice(0,14),36+ci*115,94+ri*38)}));
+  i.objs.forEach(o=>{x.fillStyle=o.color||'#c99700';if(o.kind=='circle'){x.beginPath();x.arc(o.x+o.w/2,o.y+o.h/2,o.w/2,0,7);x.fill()}else if(o.kind!='image'&&o.kind!='pdf')x.fillRect(o.x,o.y,o.w,o.h);
+   x.fillStyle='#222';if(o.text)x.fillText(o.text,o.x+6,o.y+24)});
+  const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=name+'.png';a.click()}}
+/* ---- English ---- */
+const LESSONS=[["Greetings","Hello, my name is Mahmoud.","hello = مرحبا, name = اسم"],["Numbers & Time","I start work at eight.","eight = ثمانية, work = عمل"],["Family & Home","I live with my family.","live = أعيش, family = عائلة"],["Food & Shopping","How much is this?","how much = بكم, price = سعر"],["Daily Routine","I wake up early every day.","wake up = أستيقظ, early = مبكرا"],["Weather & Travel","I travel to Riyadh tomorrow.","travel = أسافر, tomorrow = غدا"],["At Work","I prepare shop drawings.","prepare = أجهز, drawing = رسم"],["Tools & Computer","I use AutoCAD and Revit.","use = أستخدم, computer = كمبيوتر"],["Fire Protection Words","The sprinkler protects the building.","sprinkler = رشاش, protect = يحمي"],["Pipes & Valves","Check the valve and the pipe.","valve = محبس, pipe = ماسورة"],["Asking Questions","Can you send me the file?","send = يرسل, file = ملف"],["Past Tense","We finished the drawing yesterday.","finished = أنهينا, yesterday = أمس"],["Future Plans","We will finish next week.","will = سوف, next week = الأسبوع القادم"],["Meetings","Let us discuss the coordination.","discuss = نناقش, coordination = تنسيق"],["Emails","Please find the attached file.","attached = مرفق, please = من فضلك"],["Phone Calls","Can I call you later?","call = يتصل, later = لاحقا"],["Problems & Solutions","There is a clash here.","clash = تعارض, solution = حل"],["Reports","The report is ready today.","report = تقرير, ready = جاهز"],["Interview 1","I have seven years of experience.","experience = خبرة, years = سنوات"],["Interview 2","I work in fire protection drafting.","drafting = رسم هندسي"],["BIM Words","The model has worksets and families.","model = نموذج, family = عائلة ريفيت"],["Schedules & Sheets","Export the schedule to Excel.","schedule = جدول, sheet = لوحة"],["Safety at Site","Wear your helmet and vest.","helmet = خوذة, vest = سترة"],["Professional Talk","Thank you for your time.","thank you = شكرا, time = وقت"]];
+let curLesson=null;
+function vEnglish(){if(curLesson!=null)return vLesson();
+ const next=LESSONS.findIndex((_,i)=>!S.eng.done.includes(i));
+ $('app').innerHTML=`<h2>🇬🇧 ${t('english')}</h2>${updBanner()}
+ <div class="card"><b>${t('progress')}: ${S.eng.done.length}/24</b><div class="prog"><i style="width:${S.eng.done.length/24*100}%"></i></div>
+ <div class="row" style="margin-top:8px"><label>${t('today')}</label><input type="number" value="${S.eng.goal}" onchange="S.eng.goal=+this.value||30;save()"><span class="fix">${t('minutes')}</span>
+ <button class="pri" onclick="curLesson=${next<0?0:next};render()">${t('start')}</button></div></div>
+ ${LESSONS.map((l,i)=>`<div class="card row"><span>${S.eng.done.includes(i)?'✅':'⬜'} ${i+1}. ${l[0]}</span><button class="fix" onclick="curLesson=${i};render()">${t('start')}</button></div>`).join('')}`}
+function vLesson(){const l=LESSONS[curLesson];
+ $('app').innerHTML=`<div class="card"><h2>${curLesson+1}. ${l[0]}</h2>
+ <p style="font-size:20px" dir="ltr">${l[1]}</p><p>${l[2]}</p>
+ <button onclick="speak('${l[1].replace(/'/g,"")}')">🔊</button>
+ <div class="row" style="margin-top:10px"><button class="pri" onclick="finishLesson()">${t('done')}</button>
+ <button onclick="curLesson=null;render()">⬅ ${t('lessons')}</button></div></div>`}
+function speak(s){try{const u=new SpeechSynthesisUtterance(s);u.lang='en-US';speechSynthesis.speak(u)}catch(e){}}
+function finishLesson(){if(!S.eng.done.includes(curLesson))S.eng.done.push(curLesson);S.eng.minutes+=S.eng.goal;save();curLesson=null;render()}
+/* ---- Updates (GitHub OTA, separate repo mahmoud-updates) ---- */
+async function checkUpdate(manual){try{const r=await fetch(UPDATE_URL+'?t='+Date.now(),{cache:'no-store'});
+ if(!r.ok)throw new Error(r.status);const j=await r.json();
+ if(j.build>BUILD){updInfo=j;render()}else if(manual)alert('✓ build '+BUILD);
+ }catch(e){if(manual)alert('⚠️ '+e.message)}}
+async function sha256(txt){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));
+ return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function doUpdate(){try{const url=new URL(updInfo.url||'app.html',UPDATE_URL).href;
+ const html=await(await fetch(url+'?t='+Date.now(),{cache:'no-store'})).text();
+ if(updInfo.sha256&&await sha256(html)!=updInfo.sha256)throw new Error('sha256');
+ if(window.Android&&Android.updateApp){Android.updateApp(html);location.reload()}
+ else download('app.html',html,'text/html');
+ }catch(e){alert('⚠️ '+e.message)}}
+function downloadApk(){if(window.Android&&Android.downloadApk)Android.downloadApk(APK_URL);else location.href=APK_URL}
+render();checkUpdate(false);
+</script>
+</body></html>
