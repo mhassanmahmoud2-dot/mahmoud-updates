@@ -32,6 +32,23 @@ body.dark .banner{background:#4a3d10;color:#ffe69c}
 .toolbar .tabs{display:flex;gap:4px;flex-wrap:wrap}.toolbar .tabs button{padding:4px 10px;font-size:13px}
 .toolbar .tabs button.on{background:var(--gold);color:#fff}
 .toolbar .tools{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+
+.ideaGrid th{background:var(--bg);color:var(--mut);font-size:12px;text-align:center;min-width:34px}
+.ideaGrid td.selCell{outline:2px solid #7c3aed;outline-offset:-2px;background:#7c3aed14}
+.ideaGrid td.fxErr{color:#c0392b;font-weight:700}
+.fxBar{display:flex;gap:6px;align-items:center;margin-top:6px;position:relative}
+.fxBar b{font-style:italic;color:#7c3aed;flex:0 0 auto}
+.fxBar input{flex:1;min-width:0;direction:ltr;text-align:left}
+.fxSug{position:absolute;top:100%;inset-inline-start:34px;z-index:40;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px #0003;min-width:230px;overflow:hidden}
+.fxSug button{display:flex;justify-content:space-between;gap:14px;width:100%;border:0;border-radius:0;background:none;padding:8px 12px;text-align:start}
+.fxSug button:active{background:#7c3aed22}.fxSug small{color:var(--mut)}
+.ctxMenu{position:fixed;z-index:90;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px #0004;padding:5px;min-width:190px;max-width:86vw}
+.ctxMenu button{display:flex;align-items:center;gap:9px;width:100%;border:0;border-radius:9px;background:none;padding:9px 11px;text-align:start;font-size:15px}
+.ctxMenu button:active{background:#7c3aed22}.ctxMenu button.danger{color:#c0392b}.ctxMenu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.ctxMenu .ctxColor{display:flex;align-items:center;gap:9px;padding:6px 11px}.ctxMenu input[type=color]{width:46px;padding:1px;height:34px}
+.symRow{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.symRow button{min-width:38px;padding:5px 7px;font-size:17px}
+.obj.locked{cursor:default}
 .prog{height:12px;background:var(--line);border-radius:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--blue)}
 canvas{max-width:100%}
 .accWrap{overflow-x:auto;margin-top:8px}.accTable{min-width:100%}.accTable th,.accTable td{text-align:center;white-space:nowrap;padding:7px 8px}.accTable th{background:var(--bg);font-size:13px}.accTable td:first-child,.accTable th:first-child{text-align:start;font-weight:700;min-width:92px}.accTable td.numCell{font-weight:700;font-size:16px}.accTable .totCol{background:var(--bg)}
@@ -44,6 +61,21 @@ canvas{max-width:100%}
 .seg button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 .claudeBox{padding:0;overflow:hidden}.claudeHead{padding:14px;border-bottom:1px solid var(--line)}
 .claudeFrame{display:block;width:100%;height:62vh;min-height:430px;border:0;background:#fff}
+.myChatBox{padding:0;overflow:hidden}.myChatMsgs{display:flex;flex-direction:column;gap:8px;height:52vh;min-height:340px;overflow:auto;padding:14px;background:var(--inner)}
+.myChatEmpty{margin:auto;text-align:center;color:var(--mut);line-height:1.8;max-width:320px}
+.myChatComposer{display:flex;gap:8px;align-items:flex-end;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.myChatComposer textarea{flex:1;min-height:48px;max-height:120px;resize:vertical;border-radius:14px}
+.myChatSend{flex:0 0 auto;min-width:92px;min-height:48px;border-radius:14px;font-size:17px}
+.myChatStatus{padding:0 14px 12px;color:var(--mut);font-size:13px;line-height:1.7}
+.msg.bot{max-width:96%}
+.chatTableWrap{overflow-x:auto;margin:6px 0}
+.chatTable{border-collapse:collapse;width:100%;font-size:13px;background:var(--card)}
+.chatTable th,.chatTable td{border:1px solid var(--line);padding:4px 5px;text-align:start;white-space:normal;overflow-wrap:anywhere}
+.chatTable th{background:var(--inner)}
+.chatList{margin:6px 0;padding-inline-start:20px;line-height:1.9}
+.chatLoading{opacity:.75}
+.msg a{color:var(--blue);font-weight:700}
+
 .offlineBox{text-align:center;padding:34px 18px}.offlineBox .big{font-size:52px}
 .onlineDot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#16a34a;margin-inline-end:6px}
 .offlineDot{background:#dc2626}
@@ -292,6 +324,11 @@ td,th{overflow-wrap:anywhere}
 .calDay.sel{background:linear-gradient(135deg,#e8b923,#c99700);color:#fff;font-weight:900;box-shadow:0 6px 16px rgba(201,151,0,.45)}
 .calFoot{display:flex;gap:8px;margin-top:16px}
 .calFoot button{flex:1;padding:12px;border-radius:16px}
+
+/* ===== Build 7: numeric text always fits its box on one line ===== */
+.tile .val,.tile .sub,.num,.dashTable td,.accTable td.numCell{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.tile .val,.tile .sub{display:block;max-width:100%}
+.dashTable td{overflow-wrap:normal}
 </style></head><body>
 <header><img id="ava" alt=""><h1>MY</h1><div class="sp"></div>
 <button class="toggleBtn" onclick="goSettings()" id="settingsBtn" title="الإعدادات">⚙️ الإعدادات</button>
@@ -302,12 +339,12 @@ td,th{overflow-wrap:anywhere}
 <button id="floatAssistant" class="hide" onclick="go('assistant')" aria-label="شات Muse"><span class="faRing"></span><span class="faClip"><img id="floatAvaVideo" alt="Mahmoud"></span><span class="faBadge hide" id="floatBadge"></span></button>
 <input type="file" id="filePick" class="hide">
 <script>
-const BUILD=6;
+const BUILD=7;
 const UPDATE_URL="https://raw.githubusercontent.com/mhassanmahmoud2-dot/mahmoud-updates/main/version.json";
 const APK_URL="https://raw.githubusercontent.com/mhassanmahmoud2-dot/mahmoud-updates/main/mahmoud.apk";
 const AVATAR="data:image/jpeg;base64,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";
 document.getElementById('ava').src=AVATAR;
-const L={ar:{home:"الرئيسية",masrofi:"مصروفي",idea:"فكرة",english:"تدريب الإنجليزي",welcome:"أهلاً بك",old:"القديم",added:"المضاف",spent:"المنصرف",remain:"الإجمالي المتبقي المرحّل",total:"الإجمالي",sar:"ريال سعودي",egp:"جنيه مصري",addTx:"إضافة حركة",income:"دخل",expense:"منصرف",amount:"المبلغ",desc:"البيان",date:"التاريخ",cat:"التصنيف",account:"الحساب",save:"حفظ",del:"حذف",import:"استيراد إكسل / نسخة احتياطية",exportB:"تصدير نسخة احتياطية",accounts:"الحسابات",addAcc:"حساب جديد",accName:"اسم الحساب",oldBal:"الرصيد القديم",newIdea:"فكرة جديدة",ideas:"الأفكار",latest:"آخر الأفكار",progress:"التقدم",lessons:"دروس",today:"هدف اليوم",minutes:"دقيقة",start:"ابدأ / كمّل",done:"خلصت الدرس",update:"في تحديث جديد",updateNow:"حدّث الآن",apk:"نزّل تحديث البرنامج APK",check:"فحص التحديثات",noData:"لسه مفيش بيانات",month:"الشهر",chart:"رسم بياني",txs:"الحركات",file:"ملف",cells:"خلايا",insert:"إضافة",format:"تنسيق",view:"عرض",shape:"شكل",text:"كلمة / مربع نص",table:"جدول",image:"صورة",pdf:"PDF",export:"تصدير",separate:"فكرة منفصلة",inside:"جوه فكرة موجودة",importFile:"استيراد ملف",title:"العنوان",prices:"الأسعار",debts:"الديون",installments:"الأقساط والبنود",budget:"الميزانية",reports:"التقارير",categories:"التصنيفات",bankSms:"رسائل البنك",recurring:"العمليات المتكررة",settings:"الإعدادات",ops:"العمليات",owedToMe:"لي عند الآخرين",owedByMe:"عليّ للآخرين",person:"الشخص / الجهة",due:"الاستحقاق",paid:"المدفوع",addPayment:"إضافة دفعة",newDebt:"دين جديد",newInst:"قسط / بند جديد",instValue:"قيمة القسط",instCount:"عدد الأقساط",firstDue:"أول قسط",monthlyBudget:"ميزانية الشهر",budgetLeft:"المتبقي من الميزانية",gold:"الذهب",gram:"الجرام",buy:"شراء",sell:"بيع",sarEgp:"الريال بالجنيه",usdEgp:"الدولار بالجنيه",usdSar:"الدولار بالريال",refreshPrices:"تحديث الأسعار",manualPrice:"تعديل يدوي",converter:"حاسبة التحويل",pendingBank:"عمليات بنكية منتظرة",add:"إضافة",edit:"تعديل",ignore:"تجاهل",pasteSms:"الصق رسالة البنك هنا للتجربة",parseSms:"تحليل الرسالة",smsPerm:"تفعيل قراءة رسائل البنك",smsPermWhy:"عشان البرنامج يقرأ رسائل البنك ويعرض العملية تضيفها أو تعدلها أو تتجاهلها، فعّل إذن الرسائل والإشعارات.",bankName:"اسم البنك / المرسل",addBank:"إضافة بنك",reminders:"التذكيرات",monthStart:"بداية الشهر المالي (يوم)",restore:"استعادة نسخة",topCats:"أعلى التصنيفات",weekSpent:"مصروف الأسبوع",avgDay:"متوسط اليوم",netMonths:"صافي آخر الشهور",allAccounts:"إجمالي كل الحسابات",carat:"العيار",priceNote:"الأسعار استرشادية وبتتحدث تلقائيًا كل ٦ ساعات من الإنترنت، وتقدر تعدلها يدويًا",lastUpdated:"آخر تحديث",priceAuto:"تحديث تلقائي كل ٦ ساعات",updateReady:"يوجد تحديث جديد للبرنامج",tapUpdate:"اضغط للتحديث",newCat:"تصنيف جديد",freq:"كل (شهر/أسبوع)",applyRecurring:"تنفيذ المستحق",reminderText:"نص التذكير",reminderTime:"الساعة",assistant:"المساعد",askAssistant:"اسألني عن فلوسك أو ديونك أو أقساطك أو اقتراحات…",send:"ابعت",talkClaude:"اتكلم مع Muse",assistantNote:"أنا مساعد البرنامج: أجاوبك من بياناتك هنا وأقترح عليك، وبشتغل من غير نت. ولو عاوز تتكلم مع Muse نفسه، افتح «شات Muse» اللي جنبي — محتاج نت.",suggestions:"اقتراحات المساعد",helloAssistant:"أهلاً يا محمود 👋 اسألني عن رصيدك أو ديونك أو أقساطك، أو قولّي «اقترح عليّا».",fullChatNote:"شات Muse منفصل خاص بالبرنامج، ويشتغل جوه البرنامج لما النت يكون متوفر.",appAssistant:"مساعد البرنامج",claudeChat:"شات Muse",claudeChatTitle:"شات Muse — خاص بالبرنامج",claudeChatNote:"ده شات منفصل خاص ببرنامج محمود، تتكلم فيه مع Muse نفسه من جوه البرنامج.",claudeLoginNote:"أول مرة بس ممكن يطلب منك تسجيل الدخول لحساب Muse جوه البرنامج، وبعدها جلستك هتفضل محفوظة هنا.",claudeNeedNet:"شات Muse محتاج نت",claudeOffline:"مفيش اتصال بالإنترنت دلوقتي، فشات Muse مش متاح. أول ما النت يرجع هيبقى متاح لوحده.",retry:"حاول تاني",openClaudeInside:"افتح شات Muse جوه البرنامج",netOn:"النت متوفر",netOff:"مفيش نت",claudeLoading:"بيفتح شات Muse جوه البرنامج…"},
+const L={ar:{home:"الرئيسية",masrofi:"مصروفي",idea:"فكرة",english:"تدريب الإنجليزي",welcome:"أهلاً بك",old:"القديم",added:"المضاف",spent:"المنصرف",remain:"الإجمالي المتبقي المرحّل",total:"الإجمالي",sar:"ريال سعودي",egp:"جنيه مصري",addTx:"إضافة حركة",income:"دخل",expense:"منصرف",amount:"المبلغ",desc:"البيان",date:"التاريخ",cat:"التصنيف",account:"الحساب",save:"حفظ",del:"حذف",import:"استيراد إكسل / نسخة احتياطية",exportB:"تصدير نسخة احتياطية",accounts:"الحسابات",addAcc:"حساب جديد",accName:"اسم الحساب",oldBal:"الرصيد القديم",newIdea:"فكرة جديدة",ideas:"الأفكار",latest:"آخر الأفكار",progress:"التقدم",lessons:"دروس",today:"هدف اليوم",minutes:"دقيقة",start:"ابدأ / كمّل",done:"خلصت الدرس",update:"في تحديث جديد",updateNow:"حدّث الآن",apk:"نزّل تحديث البرنامج APK",check:"فحص التحديثات",noData:"لسه مفيش بيانات",month:"الشهر",chart:"رسم بياني",txs:"الحركات",file:"ملف",cells:"خلايا",insert:"إضافة",format:"تنسيق",view:"عرض",shape:"شكل",text:"كلمة / مربع نص",table:"جدول",image:"صورة",pdf:"PDF",export:"تصدير",separate:"فكرة منفصلة",inside:"جوه فكرة موجودة",importFile:"استيراد ملف",title:"العنوان",prices:"الأسعار",debts:"الديون",installments:"الأقساط والبنود",budget:"الميزانية",reports:"التقارير",categories:"التصنيفات",bankSms:"رسائل البنك",recurring:"العمليات المتكررة",settings:"الإعدادات",ops:"العمليات",owedToMe:"لي عند الآخرين",owedByMe:"عليّ للآخرين",person:"الشخص / الجهة",due:"الاستحقاق",paid:"المدفوع",addPayment:"إضافة دفعة",newDebt:"دين جديد",newInst:"قسط / بند جديد",instValue:"قيمة القسط",instCount:"عدد الأقساط",firstDue:"أول قسط",monthlyBudget:"ميزانية الشهر",budgetLeft:"المتبقي من الميزانية",gold:"الذهب",gram:"الجرام",buy:"شراء",sell:"بيع",sarEgp:"الريال بالجنيه",usdEgp:"الدولار بالجنيه",usdSar:"الدولار بالريال",refreshPrices:"تحديث الأسعار",manualPrice:"تعديل يدوي",converter:"حاسبة التحويل",pendingBank:"عمليات بنكية منتظرة",add:"إضافة",edit:"تعديل",ignore:"تجاهل",pasteSms:"الصق رسالة البنك هنا للتجربة",parseSms:"تحليل الرسالة",smsPerm:"تفعيل قراءة رسائل البنك",smsPermWhy:"عشان البرنامج يقرأ رسائل البنك ويعرض العملية تضيفها أو تعدلها أو تتجاهلها، فعّل إذن الرسائل والإشعارات.",bankName:"اسم البنك / المرسل",addBank:"إضافة بنك",reminders:"التذكيرات",monthStart:"بداية الشهر المالي (يوم)",restore:"استعادة نسخة",topCats:"أعلى التصنيفات",weekSpent:"مصروف الأسبوع",avgDay:"متوسط اليوم",netMonths:"صافي آخر الشهور",allAccounts:"إجمالي كل الحسابات",carat:"العيار",priceNote:"الأسعار استرشادية وبتتحدث تلقائيًا كل ٦ ساعات من الإنترنت، وتقدر تعدلها يدويًا",lastUpdated:"آخر تحديث",priceAuto:"تحديث تلقائي كل ٦ ساعات",updateReady:"يوجد تحديث جديد للبرنامج",tapUpdate:"اضغط للتحديث",newCat:"تصنيف جديد",freq:"كل (شهر/أسبوع)",applyRecurring:"تنفيذ المستحق",reminderText:"نص التذكير",reminderTime:"الساعة",assistant:"المساعد",askAssistant:"اسألني عن فلوسك أو ديونك أو أقساطك أو اقتراحات…",send:"إرسال",talkClaude:"اتكلم مع Muse",assistantNote:"أنا مساعد البرنامج: أجاوبك من بياناتك هنا وأقترح عليك، وبشتغل من غير نت. ولو عاوز تتكلم مع Muse نفسه، افتح «شات Muse» اللي جنبي — محتاج نت.",suggestions:"اقتراحات المساعد",helloAssistant:"أهلاً يا محمود 👋 اسألني عن رصيدك أو ديونك أو أقساطك، أو قولّي «اقترح عليّا».",fullChatNote:"شات Muse منفصل خاص بالبرنامج، ويشتغل جوه البرنامج لما النت يكون متوفر.",appAssistant:"مساعد البرنامج",claudeChat:"شات Muse",claudeChatTitle:"شات Muse — خاص بالبرنامج",claudeChatNote:"ده شات منفصل خاص ببرنامج محمود، تتكلم فيه مع Muse نفسه من جوه البرنامج.",claudeLoginNote:"أول مرة بس ممكن يطلب منك تسجيل الدخول لحساب Muse جوه البرنامج، وبعدها جلستك هتفضل محفوظة هنا.",claudeNeedNet:"شات Muse محتاج نت",claudeOffline:"مفيش اتصال بالإنترنت دلوقتي، فشات Muse مش متاح. أول ما النت يرجع هيبقى متاح لوحده.",retry:"حاول تاني",openClaudeInside:"افتح شات Muse جوه البرنامج",netOn:"النت متوفر",netOff:"مفيش نت",claudeLoading:"بيفتح شات Muse جوه البرنامج…"},
 en:{home:"Home",masrofi:"My Expenses",idea:"Idea",english:"English Training",welcome:"Welcome",old:"Previous",added:"Added",spent:"Spent",remain:"Remaining carried over",total:"Total",sar:"Saudi Riyal",egp:"Egyptian Pound",addTx:"Add transaction",income:"Income",expense:"Expense",amount:"Amount",desc:"Description",date:"Date",cat:"Category",account:"Account",save:"Save",del:"Delete",import:"Import Excel / backup",exportB:"Export backup",accounts:"Accounts",addAcc:"New account",accName:"Account name",oldBal:"Old balance",newIdea:"New idea",ideas:"Ideas",latest:"Latest ideas",progress:"Progress",lessons:"lessons",today:"Today's goal",minutes:"minutes",start:"Start / Continue",done:"Lesson done",update:"Update available",updateNow:"Update now",apk:"Download app update APK",check:"Check updates",noData:"No data yet",month:"Month",chart:"Chart",txs:"Transactions",file:"File",cells:"Cells",insert:"Insert",format:"Format",view:"View",shape:"Shape",text:"Text box",table:"Table",image:"Image",pdf:"PDF",export:"Export",separate:"Separate idea",inside:"Inside existing idea",importFile:"Import file",title:"Title",prices:"Prices",debts:"Debts",installments:"Installments",budget:"Budget",reports:"Reports",categories:"Categories",bankSms:"Bank messages",recurring:"Recurring",settings:"Settings",ops:"Transactions",owedToMe:"Owed to me",owedByMe:"I owe",person:"Person / party",due:"Due date",paid:"Paid",addPayment:"Add payment",newDebt:"New debt",newInst:"New installment",instValue:"Installment value",instCount:"Count",firstDue:"First due",monthlyBudget:"Monthly budget",budgetLeft:"Budget left",gold:"Gold",gram:"gram",buy:"Buy",sell:"Sell",sarEgp:"SAR in EGP",usdEgp:"USD in EGP",usdSar:"USD in SAR",refreshPrices:"Refresh prices",manualPrice:"Manual edit",converter:"Converter",pendingBank:"Pending bank operations",add:"Add",edit:"Edit",ignore:"Ignore",pasteSms:"Paste bank message to test",parseSms:"Parse message",smsPerm:"Enable bank SMS reading",smsPermWhy:"To read bank messages and offer add/edit/ignore, allow SMS and notifications.",bankName:"Bank / sender name",addBank:"Add bank",reminders:"Reminders",monthStart:"Financial month starts (day)",restore:"Restore backup",topCats:"Top categories",weekSpent:"Week spent",avgDay:"Daily average",netMonths:"Net of recent months",allAccounts:"All accounts total",carat:"Carat",priceNote:"Indicative prices, auto-refreshed online every 6 hours; manual edit available",lastUpdated:"Last updated",priceAuto:"Auto-updates every 6 hours",updateReady:"A new app update is available",tapUpdate:"Tap to update",newCat:"New category",freq:"Every (month/week)",applyRecurring:"Apply due",reminderText:"Reminder text",reminderTime:"Time",assistant:"Assistant",askAssistant:"Ask me about your money, debts, installments or suggestions…",send:"Send",talkClaude:"Talk with Muse",assistantNote:"I am the App Assistant: I answer from your data here and suggest, and I work offline. To talk with Muse himself, open Muse beside me — it needs internet.",suggestions:"Assistant suggestions",helloAssistant:"Hi Mahmoud 👋 Ask me about your balance, debts or installments, or say \"suggest something\".",fullChatNote:"Muse chat is separate, dedicated to this app, and works inside the app when internet is available.",appAssistant:"App Assistant",claudeChat:"Muse",claudeChatTitle:"Muse — dedicated to this app",claudeChatNote:"This is a separate chat dedicated to the Mahmoud app, to talk with Muse himself inside the app.",claudeLoginNote:"The first time only, it may ask you to sign in to your Muse account inside the app; after that your session stays saved here.",claudeNeedNet:"Muse needs internet",claudeOffline:"No internet connection right now, so Muse is unavailable. It becomes available automatically when connection returns.",retry:"Try again",openClaudeInside:"Open Muse inside the app",netOn:"Online",netOff:"Offline",claudeLoading:"Opening Muse inside the app…"}};
 let S=JSON.parse(localStorage.getItem('mahmoud_app_v1')||'null')||{lang:'ar',theme:'light',tx:[],accounts:[{id:1,name:'حساب سعودي',curr:'SAR',old:0},{id:2,name:'حساب مصري',curr:'EGP',old:0}],ideas:[],eng:{done:[],goal:30,minutes:0}};
 S.debts=S.debts||[];S.installments=S.installments||[];S.budget=S.budget||{SAR:0,EGP:0};
@@ -315,7 +352,7 @@ S.categories=S.categories||['أكل','مواصلات','سكن','فواتير','�
 S.prices=Object.assign({sarEgp:0,usdEgp:0,usdSar:3.75,goldSar24:0,goldEgp24:0,updated:'',updatedAt:0},S.prices||{});
 if(!S.prices.updatedAt&&S.prices.updated){const _pt=Date.parse(S.prices.updated);if(!isNaN(_pt))S.prices.updatedAt=_pt}
 S.bankPending=S.bankPending||[];S.smsBanks=S.smsBanks||[];S.recurring=S.recurring||[];S.reminders=S.reminders||[];
-S.settings=S.settings||{monthStart:1};S.pendingUpdate=S.pendingUpdate||null;S.chat=S.chat||[];
+S.settings=S.settings||{monthStart:1};S.pendingUpdate=S.pendingUpdate||null;S.chat=S.chat||[];S.myChat=S.myChat||[];
 S.profiles=S.profiles&&S.profiles.length?S.profiles:[{id:1,name:'MAHMOUD',avatar:null,style:{shape:'circle',ring:'#e8b923',bg:'#ffffff',filter:'none',zoom:1.52,x:50,y:16}}];
 S.activeProfile=S.profiles.some(p=>p.id==S.activeProfile)?S.activeProfile:S.profiles[0].id;
 function prof(){return S.profiles.find(p=>p.id==S.activeProfile)||S.profiles[0]}
@@ -339,11 +376,16 @@ function editProfName(){const i=$('profName'),b=$('profNameBtn');if(!i)return;if
 
 function save(){localStorage.setItem('mahmoud_app_v1',JSON.stringify(S))}
 const t=k=>L[S.lang][k]||k;const $=id=>document.getElementById(id);
+function appliedBuild(){return Math.max(BUILD,+S.appliedBuild||0)}
+function updateAvailable(j){return !!(j&&+j.build>appliedBuild())}
+if((+S.appliedBuild||0)<BUILD){S.appliedBuild=BUILD;save()}
+if(S.pendingUpdate&&!updateAvailable(S.pendingUpdate)){S.pendingUpdate=null;save()}
+if(BUILD<appliedBuild()){try{const _k='my_heal_'+appliedBuild();if(sessionStorage.getItem(_k)!='1'){sessionStorage.setItem(_k,'1');location.replace(location.pathname+'?v='+appliedBuild()+'&t='+Date.now())}}catch(e){}}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>(+n||0).toLocaleString(S.lang=='ar'?'ar-EG':'en-US',{maximumFractionDigits:2});
 const curWord=c=>c=='EGP'?(S.lang=='ar'?'جنيه مصري':'Egyptian pounds'):(S.lang=='ar'?'ريال':'riyals');
 const money=(n,c)=>fmt(n)+' '+curWord(c);
-let tab='home',curIdea=null,toolTab=null,selObj=null,updInfo=(S.pendingUpdate&&S.pendingUpdate.build>BUILD)?S.pendingUpdate:null,masSec='ops',assistantMode='Muse',claudeOpened=false,txTypeSel='out',txDateSel=new Date().toISOString().slice(0,10),editTxId=null,restorePending=null,restoreMsg='';
+let tab='home',curIdea=null,toolTab=null,selObj=null,selCell=null,ideaClip=null,ctxState=null,updInfo=updateAvailable(S.pendingUpdate)?S.pendingUpdate:null,masSec='ops',assistantMode='Muse',claudeOpened=false,txTypeSel='out',txDateSel=new Date().toISOString().slice(0,10),editTxId=null,restorePending=null,restoreMsg='';
 function applyPrefs(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';document.body.classList.toggle('dark',S.theme=='dark');$('themeBtn').textContent=S.theme=='dark'?(S.lang=='ar'?'☀️ نهاري':'☀️ Day'):(S.lang=='ar'?'🌙 ليلي':'🌙 Night');$('langBtn').textContent=S.lang=='ar'?'🌐 English':'🌐 عربي';const sb=$('settingsBtn');if(sb){sb.textContent='⚙️ '+t('settings');sb.title=t('settings');sb.classList.toggle('pri',tab=='settings')}}
 function toggleTheme(){S.theme=S.theme=='dark'?'light':'dark';save();render()}
 function toggleLang(){S.lang=S.lang=='ar'?'en':'ar';save();render()}
@@ -361,12 +403,13 @@ function accTable(curr,mk,onlyRemain){const accs=S.accounts.filter(a=>a.curr==cu
  const stats=accs.map(a=>accountStats(a,mk)),tot=monthStats(curr,mk),showTot=false;
  const rows=onlyRemain?[['remain',1]]:[['old'],['added'],['spent'],['remain',1]];
  return `<div class="accWrap"><table class="accTable"><tr><th></th>${accs.map(a=>`<th>${esc(a.name)}</th>`).join('')}${showTot?`<th class="totCol">${t('total')}</th>`:''}</tr>${rows.map(([k,b])=>`<tr><td>${b?`<b>${t(k)}</b>`:t(k)}</td>${stats.map(st=>`<td class="numCell">${b?`<b>${money(st[k],curr)}</b>`:money(st[k],curr)}</td>`).join('')}${showTot?`<td class="numCell totCol">${b?`<b>${fmt(tot[k])}</b>`:fmt(tot[k])}</td>`:''}</tr>`).join('')}</table></div>`}
-function render(){applyPrefs();nav();const fa=$('floatAssistant');if(fa){fa.classList.toggle('hide',tab!='home');const fv=$('floatAvaVideo');if(fv){const pp=prof(),st=profStyle(pp);fv.src=avaSrc(pp);fv.className=filterCls(st.filter);fv.style.cssText=avaImgStyle(pp);const fc=fv.parentElement;if(fc){fc.className='faClip shape-'+st.shape;fc.style.background=st.bg;const fr=fa.querySelector('.faRing');const key=st.shape+'|'+st.ring;if(fr&&fr.dataset.key!=key){fr.dataset.key=key;fr.innerHTML=shapeFrame(st.shape,st.ring)}}fa.style.setProperty('--ring',st.ring)}const bd=$('floatBadge');const n=updInfo?1:0;if(bd){bd.textContent=n;bd.classList.toggle('hide',!n)}}({home:vHome,masrofi:vMasrofi,idea:vIdea,english:vEnglish,assistant:vAssistant,profile:vProfile,settings:vSettings}[tab])()}
+function fitNumericText(){document.querySelectorAll('.tile .val,.tile .sub,.num,.dashTable td,.accTable td.numCell').forEach(el=>{el.style.fontSize='';let size=parseFloat(getComputedStyle(el).fontSize)||16;let guard=40;while(el.scrollWidth>el.clientWidth+1&&size>10&&guard-->0){size-=0.5;el.style.fontSize=size+'px'}})}
+function render(){applyPrefs();nav();const fa=$('floatAssistant');if(fa){fa.classList.toggle('hide',tab!='home');const fv=$('floatAvaVideo');if(fv){const pp=prof(),st=profStyle(pp);fv.src=avaSrc(pp);fv.className=filterCls(st.filter);fv.style.cssText=avaImgStyle(pp);const fc=fv.parentElement;if(fc){fc.className='faClip shape-'+st.shape;fc.style.background=st.bg;const fr=fa.querySelector('.faRing');const key=st.shape+'|'+st.ring;if(fr&&fr.dataset.key!=key){fr.dataset.key=key;fr.innerHTML=shapeFrame(st.shape,st.ring)}}fa.style.setProperty('--ring',st.ring)}const bd=$('floatBadge');const n=updInfo?1:0;if(bd){bd.textContent=n;bd.classList.toggle('hide',!n)}}({home:vHome,masrofi:vMasrofi,idea:vIdea,english:vEnglish,assistant:vAssistant,profile:vProfile,settings:vSettings}[tab])();requestAnimationFrame(fitNumericText)}
 function nativeVc(){try{return window.Android&&Android.appVersionCode?Android.appVersionCode():0}catch(e){return 0}}
 function apkNeeded(){return !!(updInfo&&updInfo.apkRequired&&nativeVc()<(updInfo.apkVersionCode||updInfo.build||0))}
 function apkBanner(){return ''}
 let updBusy=false,updMsg='';
-function updBanner(){if(!updInfo||updInfo.build<=BUILD)return '';const apk=apkNeeded();
+function updBanner(){if(!updateAvailable(updInfo))return '';const apk=apkNeeded();
  return `<div class="banner"><span class="grow">🔔 <b>${t('updateReady')}</b>${updMsg?`<br><span class="mut">${esc(updMsg)}</span>`:''}</span><button class="pri" ${updBusy?'disabled':''} onclick="doUpdate()">${updBusy?(S.lang=='ar'?'جاري التحديث…':'Updating…'):t('updateNow')}</button></div>`}
 function bankBanner(){return S.bankPending.length?`<div class="banner" onclick="tab='masrofi';masSec='sms';render()" style="cursor:pointer;font-weight:700">🏦 ${t('pendingBank')}: ${S.bankPending.length}</div>`:''}
 function homeMoneyLines(mk){const line=(k,curr)=>{const tot=monthStats(curr,mk)[k];const accs=S.accounts.filter(a=>a.curr==curr);const per=accs.length>1?`<div class="mut">${accs.map(a=>esc(a.name)+': '+money(accountStats(a,mk)[k],curr)).join(' | ')}</div>`:accs.length?` <span class="mut">(${esc(accs[0].name)})</span>`:'';return `<div>${t('total')}: <b>${money(tot,curr)}</b>${per}</div>`};
@@ -462,27 +505,373 @@ function vHome(){const mk=monthKey(),sar=monthStats('SAR',mk),egp=monthStats('EG
   <div class="chartBox"><div class="chartTitle">📊 ${t('progress')}</div>${dashHBars([{l:t('lessons'),v:engPct},{l:t('today'),v:S.eng.goal?Math.min(100,(S.eng.minutes||0)/S.eng.goal*100):0}],'blue')}</div></section>
  </div></div>`;requestAnimationFrame(scrollLineCharts)}
 
-/* ---- Assistant (local, from his data) ---- */
+/* ---- شات البرنامج: الرد في نفس الشات، من بيانات البرنامج، والبحث من برّه عند الحاجة ---- */
 function isOnline(){try{if(window.Android&&Android.isOnline)return !!Android.isOnline()}catch(e){}return navigator.onLine}
 function setAssistantMode(m){assistantMode='Muse';render()}
-function openClaudeInside(){if(!isOnline()){render();return}
- try{if(window.Android&&Android.openClaudeChat){Android.openClaudeChat();return}}catch(e){}
- claudeOpened=true;render()}
-function vClaudeChat(){const on=isOnline();
- if(!on)return `<div class="card offlineBox"><div class="big">📴</div><h3>${t('claudeNeedNet')}</h3>
-  <p class="mut">${t('claudeOffline')}</p>
-  <div class="row"><button class="pri" onclick="render()">🔄 ${t('retry')}</button>
-  <button onclick="go('home')">🏠 ${t('home')}</button></div></div>`;
- const native=!!(window.Android&&Android.openClaudeChat);
- return `<div class="card claudeBox"><div class="claudeHead"><b>💬 ${t('claudeChatTitle')}</b>
-  <div class="mut" style="margin-top:6px"><span class="onlineDot"></span>${t('netOn')} — ${t('claudeChatNote')}</div>
-  <div class="mut" style="margin-top:4px">🔐 ${t('claudeLoginNote')}</div>
-  ${native||!claudeOpened?`<div class="row" style="margin-top:10px"><button class="pri" onclick="openClaudeInside()">💬 ${t('openClaudeInside')}</button></div>`:''}
-  </div>
-  ${!native&&claudeOpened?`<iframe class="claudeFrame" id="claudeFrame" src="https://muse.ai" title="Muse" allow="microphone; camera; clipboard-write"></iframe>`:''}
-  </div>`}
-function vAssistant(){const aHead=`<div class="assistHead"><h2>💬 ${t('claudeChat')}</h2><button class="closeAssist" onclick="go('home')">✕ ${S.lang=='ar'?'الرئيسية':'Home'}</button></div>`;
- $('app').innerHTML=`${updBanner()}${aHead}${vClaudeChat()}`}
+const CH_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const CH_MONTH_ALIAS={'يناير':1,'كانون الثاني':1,'فبراير':2,'شباط':2,'مارس':3,'اذار':3,'ابريل':4,'نيسان':4,'مايو':5,'ايار':5,'يونيو':6,'حزيران':6,'يوليو':7,'تموز':7,'اغسطس':8,'اب':8,'سبتمبر':9,'ايلول':9,'اكتوبر':10,'تشرين الاول':10,'نوفمبر':11,'تشرين الثاني':11,'ديسمبر':12,'كانون الاول':12,
+ january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12,jan:1,feb:2,mar:3,apr:4,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+function chNorm(s){return String(s||'').toLowerCase()
+ .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+ .replace(/[ً-ٰٟ]/g,'').replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+ .replace(/[؟?،,؛;:.!«»"'()\[\]{}]/g,' ').replace(/\s+/g,' ').trim()}
+function chHas(q,...ws){return ws.some(w=>q.includes(chNorm(w)))}
+function chMk(y,m){return y+'-'+String(m).padStart(2,'0')}
+function chMonthLabel(mk){const[y,m]=mk.split('-').map(Number);return S.lang=='ar'?CH_MONTHS[m-1]+' '+y:mk}
+function chShiftMonth(mk,n){let[y,m]=mk.split('-').map(Number);m+=n;while(m<1){m+=12;y--}while(m>12){m-=12;y++}return chMk(y,m)}
+function chParseMonths(q){
+ const found=[],now=new Date(),cy=now.getFullYear(),cm=now.getMonth()+1;
+ const push=(idx,y,m)=>{if(m>=1&&m<=12){const mk=chMk(y,m);if(!found.some(f=>f.mk==mk))found.push({idx,mk})}};
+ let m;
+ const reYM=/\b(20\d{2})[-\/](0?[1-9]|1[0-2])\b/g;while((m=reYM.exec(q)))push(m.index,+m[1],+m[2]);
+ const reMY=/\b(0?[1-9]|1[0-2])[-\/](20\d{2})\b/g;while((m=reMY.exec(q)))push(m.index,+m[2],+m[1]);
+ Object.keys(CH_MONTH_ALIAS).sort((a,b)=>b.length-a.length).forEach(name=>{
+  let idx=q.indexOf(name);while(idx>=0){
+   const beforeCh=idx?q[idx-1]:' ',afterCh=q[idx+name.length]||' ';
+   if((!/[\u0600-\u06FFa-z]/.test(beforeCh)||(beforeCh=='و'&&(idx<2||q[idx-2]==' ')))&&!/[\u0600-\u06FFa-z]/.test(afterCh)){
+    const after=q.slice(idx+name.length,idx+name.length+8),ym=after.match(/^\s*(20\d{2})/);
+    const before=q.slice(Math.max(0,idx-6),idx),yb=before.match(/(20\d{2})\s*$/);
+    const mn=CH_MONTH_ALIAS[name];
+    push(idx,ym?+ym[1]:(yb?+yb[1]:(mn>cm?cy-1:cy)),mn);
+   }
+   idx=q.indexOf(name,idx+name.length);
+  }});
+ if(!found.length){const mm=q.match(/(?:شهر|الشهر)\s*(?:رقم\s*)?(1[0-2]|[1-9])\b/);if(mm){const mn=+mm[1];push(mm.index,mn>cm?cy-1:cy,mn)}}
+ if(chHas(q,'الشهر اللي فات','الشهر الماضي','الشهر السابق','last month')){const p=chShiftMonth(monthKey(),-1).split('-');push(q.length,+p[0],+p[1])}
+ if(chHas(q,'الشهر الجاي','الشهر القادم','next month')){const p=chShiftMonth(monthKey(),1).split('-');push(q.length,+p[0],+p[1])}
+ if(chHas(q,'الشهر ده','الشهر دا','هذا الشهر','الشهر الحالي','this month'))push(0,cy,cm);
+ return found.sort((a,b)=>a.idx-b.idx).map(f=>f.mk);
+}
+function chMonth(q){const ms=chParseMonths(q);return ms.length?ms[0]:monthKey()}
+function chCurr(q){if(chHas(q,'جنيه','مصري','egp'))return'EGP';if(chHas(q,'ريال','سعودي','sar'))return'SAR';return null}
+function chTable(head,rows){return `<div class="chatTableWrap"><table class="chatTable"><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`}
+function chTxList(txs,cap){cap=cap||30;const sorted=txs.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ if(!sorted.length)return `<div>${S.lang=='ar'?'مفيش حركات.':'No transactions.'}</div>`;
+ return chTable(S.lang=='ar'?['التاريخ','البيان','الحساب','المبلغ']:['Date','Description','Account','Amount'],
+  sorted.slice(0,cap).map(x=>{const a=txAccount(x);return[esc(fmtDate(x.date)),esc(x.desc||x.cat||'—')+(x.cat&&x.desc?`<br><span class="mut">${esc(x.cat)}</span>`:''),esc(a?a.name:'—'),(x.type=='in'?'➕ ':'➖ ')+money(x.amount,x.curr)]}))
+  +(sorted.length>cap?`<div class="mut">… ${S.lang=='ar'?'و':'and'} ${fmt(sorted.length-cap)} ${S.lang=='ar'?'حركة تانية':'more'}</div>`:'')}
+function chTopCats(mk,curr,type){const map={};
+ S.tx.filter(x=>monthKey(x.date)==mk&&x.curr==curr&&x.type==(type||'out')).forEach(x=>{const c=x.cat||x.desc||'أخرى';map[c]=(map[c]||0)+(+x.amount||0)});
+ return Object.entries(map).sort((a,b)=>b[1]-a[1])}
+function chMonthDetails(mk){
+ const ar=S.lang=='ar',txs=S.tx.filter(x=>monthKey(x.date)==mk);
+ let h=`<b>📅 ${ar?'تفاصيل':'Details'} ${esc(chMonthLabel(mk))}</b>`;
+ ['SAR','EGP'].forEach(cu=>{const s=monthStats(cu,mk),accs=S.accounts.filter(a=>a.curr==cu);
+  h+=`<div style="margin-top:8px"><b>${cu=='SAR'?'🇸🇦':'🇪🇬'} ${t(cu=='SAR'?'sar':'egp')}</b></div>`;
+  h+=chTable(['',''],[
+   [t('old'),money(s.old,cu)],[t('added')+' ➕',money(s.added,cu)],[t('spent')+' ➖',money(s.spent,cu)],
+   [ar?'الصافي':'Net',money(s.added-s.spent,cu)],[`<b>${t('remain')}</b>`,`<b>${money(s.remain,cu)}</b>`]]);
+  if(accs.length>1||accs.length==1)h+=chTable([t('account'),t('old'),t('added'),t('spent'),t('remain')],
+   accs.map(a=>{const st=accountStats(a,mk);return[esc(a.name),money(st.old,cu),money(st.added,cu),money(st.spent,cu),`<b>${money(st.remain,cu)}</b>`]}));
+  const top=chTopCats(mk,cu).slice(0,3);
+  if(top.length)h+=`<div>${ar?'أعلى منصرف':'Top spending'}: ${top.map(([c,v])=>esc(c)+' '+money(v,cu)).join(' • ')}</div>`;
+  const b=+((S.budget||{})[cu])||0;if(b)h+=`<div>${t('monthlyBudget')}: ${money(b,cu)} — ${t('budgetLeft')}: <b>${money(b-s.spent,cu)}</b></div>`;
+ });
+ const nin=txs.filter(x=>x.type=='in').length,nout=txs.length-nin;
+ h+=`<div style="margin-top:6px">${ar?'الحركات':'Transactions'}: ${fmt(txs.length)} (${ar?'دخل':'income'} ${fmt(nin)} • ${ar?'منصرف':'expense'} ${fmt(nout)})</div>`;
+ return h;
+}
+function chFindCategory(q){
+ const cats=[...new Set([...(S.categories||[]),...S.tx.map(x=>x.cat).filter(Boolean)])];
+ let best=null;
+ cats.forEach(c=>{const n=chNorm(c);if(n&&q.includes(n)&&(!best||n.length>chNorm(best).length))best=c});
+ return best;
+}
+function chCategoryAnswer(q,cat,mk,hasMonth){
+ const ar=S.lang=='ar';
+ let txs=S.tx.filter(x=>chNorm(x.cat)==chNorm(cat)||(!x.cat&&chNorm(x.desc).includes(chNorm(cat))));
+ if(hasMonth)txs=txs.filter(x=>monthKey(x.date)==mk);
+ const cu=chCurr(q);if(cu)txs=txs.filter(x=>x.curr==cu);
+ let h=`<b>🏷️ ${esc(cat)}${hasMonth?' — '+esc(chMonthLabel(mk)):''}</b>`;
+ ['SAR','EGP'].forEach(c=>{const l=txs.filter(x=>x.curr==c);if(!l.length)return;
+  const tin=l.filter(x=>x.type=='in').reduce((s,x)=>s+ +x.amount,0),tout=l.filter(x=>x.type!='in').reduce((s,x)=>s+ +x.amount,0);
+  h+=`<div style="margin-top:6px">${c=='SAR'?'🇸🇦':'🇪🇬'} ${ar?'دخل':'Income'}: <b>${money(tin,c)}</b> • ${ar?'منصرف':'Expense'}: <b>${money(tout,c)}</b> • ${ar?'الصافي':'Net'}: <b>${money(tin-tout,c)}</b> (${fmt(l.length)} ${ar?'حركة':'tx'})</div>`});
+ if(!txs.length)h+=`<div>${ar?'مفيش حركات للبند ده'+(hasMonth?' في الشهر ده':'')+'.':'No transactions for this item.'}</div>`;
+ else h+=chTxList(txs);
+ return h;
+}
+function chAccountBalance(a){return(+a.old||0)+S.tx.filter(x=>x.curr==a.curr&&txAccount(x)&&txAccount(x).id==a.id).reduce((s,x)=>s+(x.type=='in'?+x.amount:-x.amount),0)}
+function chAccountsAnswer(q,mk){
+ const ar=S.lang=='ar';let accs=S.accounts.slice();
+ const loose=x=>x.split(' ').map(w=>w.replace(/^ال/,'')).join(' ');const named=accs.filter(a=>loose(q).includes(loose(chNorm(a.name))));
+ if(named.length){const mx=Math.max(...named.map(a=>chNorm(a.name).length));accs=named.filter(a=>chNorm(a.name).length==mx)}else{const cu=chCurr(q);if(cu)accs=accs.filter(a=>a.curr==cu)}
+ let h=`<b>🏦 ${t('accounts')}</b>`;
+ h+=chTable([t('account'),ar?'الرصيد الحالي':'Balance',(ar?'متبقي ':'Remaining ')+esc(chMonthLabel(mk))],
+  accs.map(a=>[esc(a.name),`<b>${money(chAccountBalance(a),a.curr)}</b>`,money(accountStats(a,mk).remain,a.curr)]));
+ ['SAR','EGP'].forEach(cu=>{if(accs.some(a=>a.curr==cu))h+=`<div>${t('total')} ${t(cu=='SAR'?'sar':'egp')}: <b>${money(monthStats(cu,mk).remain,cu)}</b></div>`});
+ return h;
+}
+function chDebtsAnswer(){
+ const ar=S.lang=='ar';let h=`<b>🧾 ${t('debts')}</b>`;
+ h+=chTable(['',t('sar'),t('egp')],[
+  [t('owedToMe'),money(debtSum('me','SAR'),'SAR'),money(debtSum('me','EGP'),'EGP')],
+  [t('owedByMe'),money(debtSum('by','SAR'),'SAR'),money(debtSum('by','EGP'),'EGP')]]);
+ const open=(S.debts||[]).filter(d=>(+d.amount||0)-(+d.paid||0)>0);
+ if(open.length)h+=chTable([t('person'),ar?'المتبقي':'Remaining',t('due')],
+  open.map(d=>[ (d.dir=='me'?'⬅️ ':'➡️ ')+esc(d.person),`<b>${money(Math.max(0,d.amount-(d.paid||0)),d.curr)}</b>`,d.due?esc(fmtDate(d.due)):'—']));
+ else h+=`<div>${ar?'مفيش ديون مفتوحة.':'No open debts.'}</div>`;
+ return h;
+}
+function chPricesAnswer(){
+ const ar=S.lang=='ar',p=S.prices||{};
+ let h=`<b>📈 ${t('prices')}</b>`;
+ h+=chTable([ar?'السعر':'Price',ar?'القيمة':'Value'],[
+  ['🇸🇦 '+t('sarEgp'),money(p.sarEgp,'EGP')],['💵 '+t('usdEgp'),money(p.usdEgp,'EGP')],['💵 '+t('usdSar'),money(p.usdSar,'SAR')],
+  ['🥇 '+t('gold')+' 24 🇸🇦',money(p.goldSar24,'SAR')+' / '+t('gram')],
+  ['🥇 '+t('gold')+' 21 🇸🇦',money((+p.goldSar24||0)*21/24,'SAR')+' / '+t('gram')],
+  ['🥇 '+t('gold')+' 24 🇪🇬',money(p.goldEgp24,'EGP')+' / '+t('gram')],
+  ['🥇 '+t('gold')+' 21 🇪🇬',money((+p.goldEgp24||0)*21/24,'EGP')+' / '+t('gram')]]);
+ if(p.updatedAt)h+=`<div class="mut">${t('lastUpdated')}: ${esc(priceUpdatedText())}</div>`;
+ return h;
+}
+function chTopAnswer(mk){
+ const ar=S.lang=='ar';let h=`<b>🔝 ${ar?'أعلى منصرف':'Top spending'} — ${esc(chMonthLabel(mk))}</b>`;
+ ['SAR','EGP'].forEach(cu=>{const top=chTopCats(mk,cu).slice(0,5);if(!top.length)return;
+  h+=`<div style="margin-top:6px"><b>${cu=='SAR'?'🇸🇦':'🇪🇬'} ${t(cu=='SAR'?'sar':'egp')}</b></div>`;
+  h+=chTable([ar?'البند':'Item',ar?'المنصرف':'Spent'],top.map(([c,v])=>[esc(c),money(v,cu)]));
+  const big=S.tx.filter(x=>monthKey(x.date)==mk&&x.curr==cu&&x.type!='in').sort((a,b)=>b.amount-a.amount)[0];
+  if(big)h+=`<div>${ar?'أكبر حركة':'Largest'}: ${esc(big.desc||big.cat||'—')} — <b>${money(big.amount,cu)}</b> (${esc(fmtDate(big.date))})</div>`;
+ });
+ return h;
+}
+function chCompareAnswer(a,b){
+ const ar=S.lang=='ar';let h=`<b>⚖️ ${esc(chMonthLabel(a))} × ${esc(chMonthLabel(b))}</b>`;
+ ['SAR','EGP'].forEach(cu=>{const sa=monthStats(cu,a),sb=monthStats(cu,b);
+  h+=`<div style="margin-top:6px"><b>${cu=='SAR'?'🇸🇦':'🇪🇬'} ${t(cu=='SAR'?'sar':'egp')}</b></div>`;
+  h+=chTable(['',esc(chMonthLabel(a)),esc(chMonthLabel(b)),ar?'الفرق':'Diff'],[
+   [t('added'),money(sa.added,cu),money(sb.added,cu),money(sb.added-sa.added,cu)],
+   [t('spent'),money(sa.spent,cu),money(sb.spent,cu),money(sb.spent-sa.spent,cu)],
+   [ar?'الصافي':'Net',money(sa.added-sa.spent,cu),money(sb.added-sb.spent,cu),money((sb.added-sb.spent)-(sa.added-sa.spent),cu)],
+   [t('remain'),money(sa.remain,cu),money(sb.remain,cu),money(sb.remain-sa.remain,cu)]]);
+ });
+ return h;
+}
+function chIdeaAnswer(){
+ const ar=S.lang=='ar',ideas=S.ideas||[];
+ let h=`<b>💡 ${t('ideas')}: ${fmt(ideas.length)}</b>`;
+ if(ideas.length)h+='<ul class="chatList">'+ideas.slice().reverse().slice(0,10).map(i=>`<li>${esc(i.title)}</li>`).join('')+'</ul>';
+ return h;
+}
+function chEnglishAnswer(){
+ const ar=S.lang=='ar',done=(S.eng&&S.eng.done)||[],pct=Math.round(done.length/24*100);
+ let next='';try{const ni=LESSONS.findIndex((_,i)=>!done.includes(i));if(ni>=0)next=LESSONS[ni][0]}catch(e){}
+ return `<b>🇬🇧 ${t('english')}</b>`+chTable([ar?'البند':'Item',ar?'القيمة':'Value'],[
+  [t('progress'),fmt(done.length)+'/24 ('+fmt(pct)+'%)'],
+  [ar?'دقائق التدريب':'Minutes',fmt((S.eng&&S.eng.minutes)||0)],
+  [t('today'),fmt((S.eng&&S.eng.goal)||30)+' '+t('minutes')],
+  ...(next?[[ar?'الدرس الجاي':'Next lesson',esc(next)]]:[])]);
+}
+function chBudgetAnswer(mk){
+ const ar=S.lang=='ar';let h=`<b>🎯 ${t('budget')} — ${esc(chMonthLabel(mk))}</b>`;
+ h+=chTable(['',t('sar'),t('egp')], [
+  [t('monthlyBudget'),money((S.budget||{}).SAR,'SAR'),money((S.budget||{}).EGP,'EGP')],
+  [t('spent'),money(monthStats('SAR',mk).spent,'SAR'),money(monthStats('EGP',mk).spent,'EGP')],
+  [t('budgetLeft'),money(((S.budget||{}).SAR||0)-monthStats('SAR',mk).spent,'SAR'),money(((S.budget||{}).EGP||0)-monthStats('EGP',mk).spent,'EGP')]]);
+ return h;
+}
+function chConvertAnswer(q){
+ const ar=S.lang=='ar',p=S.prices||{};
+ const m=q.match(/(\d+(?:\.\d+)?)\s*(ريال|جنيه|دولار|sar|egp|usd)/);
+ if(!m||!chHas(q,'بالجنيه','بالريال','بالدولار','كام','يساوي','حول','تحويل','in egp','in sar'))return null;
+ const amt=parseFloat(m[1]),from=m[2];
+ let out=null;
+ if((from=='ريال'||from=='sar')&&chHas(q,'جنيه','egp'))out=[amt*(+p.sarEgp||0),'EGP'];
+ else if((from=='جنيه'||from=='egp')&&chHas(q,'ريال','sar')&&p.sarEgp)out=[amt/p.sarEgp,'SAR'];
+ else if((from=='دولار'||from=='usd')&&chHas(q,'جنيه','egp'))out=[amt*(+p.usdEgp||0),'EGP'];
+ else if((from=='دولار'||from=='usd')&&chHas(q,'ريال','sar'))out=[amt*(+p.usdSar||0),'SAR'];
+ else if((from=='ريال'||from=='sar')&&chHas(q,'دولار','usd')&&p.usdSar)out=[amt/p.usdSar,'USD'];
+ else if((from=='جنيه'||from=='egp')&&chHas(q,'دولار','usd')&&p.usdEgp)out=[amt/p.usdEgp,'USD'];
+ if(!out)return null;
+ const val=out[1]=='USD'?fmt(out[0])+' '+(ar?'دولار':'USD'):money(out[0],out[1]);
+ return `<b>${fmt(amt)} ${esc(m[2])} = ${val}</b>`;
+}
+function chMathAnswer(q){
+ const expr=q.replace(/×/g,'*').replace(/÷/g,'/').replace(/,/g,'.');
+ if(!/^[\d\s+\-*/().%]+$/.test(expr)||!/\d\s*[+\-*/]\s*\d/.test(expr))return null;
+ try{const v=Function('"use strict";return('+expr.replace(/%/g,'/100')+')')();
+  if(typeof v=='number'&&isFinite(v))return `<b>${esc(expr.trim())} = ${fmt(v)}</b>`}catch(e){}
+ return null;
+}
+/* Returns HTML string, or null => outside question (web search). */
+function chLocalAnswer(text){
+ const q=chNorm(text),ar=S.lang=='ar';
+ if(!q)return'';
+ const months=chParseMonths(q),mk=months.length?months[0]:monthKey(),hasMonth=months.length>0;
+ const nm=esc((prof().name||'').trim());
+ if(/^(السلام عليكم|اهلا|هلا|مرحبا|ازيك|صباح الخير|مساء الخير)(\s|$)/.test(q)&&q.length>28&&chHas(q,'تفاصيل','رصيد','ديون','اسعار','بند','حساب','شهر')){
+  const rest=text.replace(/^(السلام عليكم|أهلاً|اهلا|هلا|مرحباً|مرحبا|إزيك|ازيك|صباح الخير|مساء الخير)[،,\s]*/,'');
+  const ans=chLocalAnswer(rest);if(ans!=null)return (ar?('أهلاً'+(nm?' '+nm:'')+' 👋<br>'):('Hello'+(nm?' '+nm:'')+' 👋<br>'))+ans}
+ const hello=ar?('أهلاً'+(nm?' '+nm:'')+' 👋'):('Hello'+(nm?' '+nm:'')+' 👋');
+ S.myChatCtx=S.myChatCtx||{};const ctx=S.myChatCtx;
+ const warm=(body,follow)=>body+(follow?'<br><span class="mut">'+follow+'</span>':'');
+ // متابعات على كلامنا اللي فات
+ if(chHas(q,'الشهر اللي قبله','الشهر السابق له','وقبله','اللي قبله')&&ctx.mk){
+  const pm=chShiftMonth(ctx.mk,-1);ctx.mk=pm;save();
+  return warm((ar?'حاضر'+(nm?' يا '+nm:'')+'، ده الشهر اللي قبله على طول 👇<br>':'Sure, here is the month before 👇<br>')+chMonthDetails(pm),
+   ar?'تحب أقارن الشهرين ببعض؟':'Want me to compare the two months?')}
+ if(chHas(q,'الشهر اللي بعده','واللي بعده')&&ctx.mk){
+  const nmk=chShiftMonth(ctx.mk,1);ctx.mk=nmk;save();
+  return warm((ar?'تمام، وده الشهر اللي بعده 👇<br>':'Here is the next month 👇<br>')+chMonthDetails(nmk),
+   ar?'تحب تشوف بند معين فيه؟':'Want a specific item in it?')}
+ if(/^(وبند|والبند|طب بند|وبالنسبه لبند)/.test(q)||(ctx.mk&&chFindCategory(q)&&q.length<26&&chHas(q,'وبند','طب','وبالنسبه'))){
+  const cat2=chFindCategory(q);if(cat2){ctx.cat=cat2;save();
+   return warm((ar?'أيوه، بند '+esc(cat2)+' في '+esc(chMonthLabel(ctx.mk))+' 👇<br>':'Item '+esc(cat2)+' 👇<br>')+chCategoryAnswer(q,cat2,ctx.mk,true),
+    ar?'تحب تشوفه في شهر تاني؟':'Want it for another month?')}}
+ if(chHas(q,'قارنهم','قارن الشهرين','المقارنه')&&ctx.mk){
+  return warm(chCompareAnswer(chShiftMonth(ctx.mk,-1),ctx.mk),ar?'في حاجة معينة لفتت نظرك في المقارنة؟':'Anything stand out to you?')}
+ if(/^(كمل|وبعدين|وبعد كده|ايوه كمل)$/.test(q)){
+  if(ctx.topic=='debts')return chDebtsAnswer();
+  if(ctx.topic=='prices')return chPricesAnswer();
+  if(ctx.mk)return warm(chMonthDetails(ctx.mk),ar?'تحب ندخل في بند معين؟':'Want to dig into a specific item?');
+  return ar?'أكمل في إيه بالظبط'+(nm?' يا '+nm:'')+'؟ قولّي الموضوع وأنا معاك 😊':'Continue with what exactly? Tell me the topic and I am with you 😊'}
+ // كلام عام زي شخص معاه
+ if(chHas(q,'نکته','نكته','نكتة','ضحكني','قولي نكته','joke')){
+  const jokes=['مرة واحد اشترى ساعة ضد المية، لبسها وهو بيستحمى… الساعة غرقت من الضحك 😄','واحد راح للدكتور قاله: كل ما أشرب شاي عيني توجعني. قاله: جرّب تشيل المعلقة من الكوباية 😂','مرة محاسب نام، حلم إنه بيعدّ الخرفان… صحي لقى نفسه عامل ميزانية 😄'];
+  return jokes[Math.floor(Math.random()*jokes.length)]+(ar?'<br>عاوز واحدة تانية ولا نتكلم في حاجة تانية؟':'')}
+ if(chHas(q,'زهقان','زهقت','ملل','مخنوق')){
+  return ar?('سلامتك من الزهق'+(nm?' يا '+nm:'')+' 🌹 تحب نتكلم في حاجة خفيفة، ولا أقولك نكتة، ولا نراجع حساباتك ونظبط الدنيا؟ أنا معاك في اللي تختاره.')
+           :('Sorry you feel bored'+(nm?', '+nm:'')+' 🌹 A light chat, a joke, or reviewing your accounts? I am with you either way.')}
+ if(chHas(q,'تعبان','مرهق','مش قادر')){
+  return ar?('ألف سلامة عليك'+(nm?' يا '+nm:'')+' 💙 خد نفس وارتاح شوية، ولو حابب أخفف عنك بمراجعة سريعة لحساباتك أو نتكلم في أي حاجة تانية أنا موجود.')
+           :('Take care'+(nm?', '+nm:'')+' 💙 Rest a bit; if a quick accounts review or a chat helps, I am here.')}
+ if(chHas(q,'مبسوط','فرحان','سعيد النهارده')){
+  return ar?('يا رب دايمًا مبسوط'+(nm?' يا '+nm:'')+' 🎉 إيه الحاجة الحلوة اللي حصلت؟ احكيلي.')
+           :('May you always be happy'+(nm?', '+nm:'')+' 🎉 What good thing happened? Tell me.')}
+ if(chHas(q,'رايك ايه','رأيك ايه','ايه رايك','تنصحني بايه','نصيحه','نصيحة')){
+  return ar?('رأيي يهمّني أسمعه منك الأول'+(nm?' يا '+nm:'')+' 😊 قولّي الموضوع بالتفصيل، وهنفكر فيه سوا: إيه المميزات وإيه العيوب، وبعدين تقرر وانت مرتاح.')
+           :('Tell me the topic in detail'+(nm?', '+nm:'')+' 😊 We will weigh pros and cons together, then you decide comfortably.')}
+ if(chHas(q,'نتكلم في ايه','موضوع نتكلم','احكيلي حاجه','كلمني')){
+  return ar?('أنا جاهز نتكلم في أي حاجة'+(nm?' يا '+nm:'')+' 💬 شغلك، خططك، الكورة، السفر، أو حتى نراجع مصروفاتك ونحط خطة للشهر الجاي. تحب نبدأ بإيه؟')
+           :('We can talk about anything'+(nm?', '+nm:'')+' 💬 Work, plans, football, travel, or your expenses and next month plan. Where shall we start?')}
+
+ if(/^(السلام عليكم|وعليكم السلام|اهلا|هلا|مرحبا|ازيك|ازيكم|عامل ايه|عامله ايه|اخبارك|صباح الخير|صباح النور|مساء الخير|مساء النور|hi|hello|hey)(\s|$)/.test(q)
+   ||chHas(q,'ازيك','عامل ايه','اخبارك ايه','how are you'))
+  return ar?hello+'<br>'+(q.includes('صباح')?'صباح النور ☀️ ':q.includes('مساء')?'مساء النور 🌙 ':'')+'أنا تمام الحمد لله، إنت عامل إيه؟ أقدر أساعدك في إيه النهارده؟'
+           :hello+'<br>I am doing great, how are you? How can I help you today?';
+ if(chHas(q,'الحمد لله','تمام الحمد','انا تمام','بخير'))
+  return ar?('دايمًا يا رب'+(nm?' يا '+nm:'')+' 🌹 تحب نراجع حاجة في حساباتك ولا عندك سؤال تاني؟')
+           :('Glad to hear that'+(nm?', '+nm:'')+' 🌹 Want to check anything in your accounts, or ask something else?');
+ if(chHas(q,'انت مين','مين انت','اسمك ايه','who are you'))
+  return ar?('أنا شات برنامجك'+(nm?' يا '+nm:'')+' 💬 بكلمك بنفس أسلوب Muse اللي بتكلمه هناك، بس أنا مش Muse نفسه — أنا موجود جوه برنامجك هنا أكلمك وأساعدك: اسألني عن حساباتك وديونك وأسعارك، أو عن أي حاجة برّه البرنامج وأنا أدوّر لك عليها.')
+           :('I am your app chat'+(nm?', '+nm:'')+' 💬 I talk in the same style as Muse, but I am not Muse himself — I live inside your app. Ask me about your accounts, debts and prices, or anything outside the app and I will search for it.');
+ if(chHas(q,'تقدر تعمل ايه','بتعمل ايه','ساعدني','help me','what can you do'))
+  return ar?('أقدر أعمل حاجات كتير'+(nm?' يا '+nm:'')+' 😊<br>• تفاصيل أي شهر وبند وحساب<br>• ديونك وأسعار الذهب والدولار والريال<br>• مقارنة بين شهرين وتقدمك في الإنجليزي<br>• وأي سؤال برّه البرنامج أدوّر وأجيبه لك بالمصدر<br>قولّي تحب نبدأ بإيه؟')
+           :('Lots of things'+(nm?', '+nm:'')+' 😊 Month, item and account details, debts, gold and currency prices, month comparisons, English progress, and web search with sources. Where shall we start?');
+ if(chHas(q,'مع السلامه','سلام باي','باي باي','اشوفك بعدين','goodbye','bye'))
+  return ar?('مع السلامة'+(nm?' يا '+nm:'')+' 👋 أشوفك على خير، أنا هنا وقت ما تحتاجني.')
+           :('Goodbye'+(nm?', '+nm:'')+' 👋 See you soon, I am here whenever you need me.');
+ if(chHas(q,'شكرا','تسلم','ربنا يخليك','thank'))return ar?('العفو'+(nm?' يا '+nm:'')+' 🌹 أنا موجود لو احتجت أي حاجة تاني.'):'You are welcome'+(nm?', '+nm:'')+' 🌹 I am here if you need anything else.';
+ if(chHas(q,'النهارده ايه','تاريخ اليوم','اليوم ايه','what day','today date'))return `<b>${esc(fmtDate(new Date().toISOString().slice(0,10)))}</b>`;
+ const conv=chConvertAnswer(q);if(conv)return conv;
+ const math=chMathAnswer(q);if(math)return math;
+ if(chHas(q,'قارن','مقارنه','الفرق بين','compare')){
+  let a=months[0],b=months[1];
+  if(!a){a=chShiftMonth(monthKey(),-1);b=monthKey()}
+  else if(!b){b=a;a=chShiftMonth(a,-1)}
+  return chCompareAnswer(a,b);
+ }
+ const cat=chFindCategory(q);
+ if(cat&&(chHas(q,'بند','تصنيف','مصروفات','صرفت','دخل','تفاصيل','كام','category')||q.replace(chNorm(cat),'').trim().length<14)){
+  S.myChatCtx={...(S.myChatCtx||{}),topic:'cat',cat,mk};save();
+  return chCategoryAnswer(q,cat,mk,hasMonth)+(ar?'<br><span class="mut">تحب تشوف نفس البند الشهر اللي قبله؟</span>':'')}
+ if(chHas(q,'اعلى منصرف','اكبر منصرف','اعلى مصروف','اكبر مصروف','اعلى تصنيف','top spending','biggest expense'))return chTopAnswer(mk);
+ if(chHas(q,'ديون','الدين','مديون','لي عند','علي للاخرين','عليا','debt')){S.myChatCtx={...(S.myChatCtx||{}),topic:'debts',mk};save();return chDebtsAnswer()}
+ if(chHas(q,'اسعار','سعر الذهب','الذهب بكام','الدولار بكام','الريال بكام','سعر الريال','سعر الدولار','gold price','prices')){S.myChatCtx={...(S.myChatCtx||{}),topic:'prices',mk};save();return chPricesAnswer()}
+ if(chHas(q,'ميزانيه','budget'))return chBudgetAnswer(mk);
+ if(chHas(q,'انجليزي','english','دروس','تقدمي في'))return chEnglishAnswer();
+ if(chHas(q,'افكار','فكره','ideas'))return chIdeaAnswer();
+ if(chHas(q,'متكرره','recurring')){const r=S.recurring||[];
+  return `<b>🔁 ${t('recurring')}: ${fmt(r.length)}</b>`+(r.length?'<ul class="chatList">'+r.map(x=>`<li>${x.type=='in'?'➕':'➖'} ${esc(x.desc)} — ${money(x.amount,x.curr)}</li>`).join('')+'</ul>':'')}
+ if(chHas(q,'عمليات','حركات','معاملات','transactions')){
+  let txs=S.tx.filter(x=>monthKey(x.date)==mk);const cu=chCurr(q);if(cu)txs=txs.filter(x=>x.curr==cu);
+  return `<b>💵 ${t('ops')} — ${esc(chMonthLabel(mk))} (${fmt(txs.length)})</b>`+chTxList(txs,40);
+ }
+ if(chHas(q,'رصيد','حساب','حسابات','balance','account'))return chAccountsAnswer(q,mk);
+ if(hasMonth||chHas(q,'تفاصيل','ملخص','دخل الشهر','منصرف الشهر','مصروف الشهر','الشهر','month details')){
+  S.myChatCtx={...(S.myChatCtx||{}),topic:'month',mk};save();
+  return chMonthDetails(mk)+(ar?'<br><span class="mut">تحب أقارنه بالشهر اللي قبله، ولا نشوف بند معين؟</span>':'<br><span class="mut">Compare with the previous month, or look at a specific item?</span>')}
+ if(chHas(q,'بند','تصنيف')){
+  const cats=[...new Set([...(S.categories||[]),...S.tx.map(x=>x.cat).filter(Boolean)])];
+  return `<b>🏷️ ${t('categories')}</b><div>${cats.map(esc).join(' • ')}</div>`;
+ }
+ /* بحث بالبيان */
+ const kw=q.replace(/ابحث عن|دور على|هات|search/g,'').trim();
+ if(kw.length>=3){const hits=S.tx.filter(x=>chNorm((x.desc||'')+' '+(x.cat||'')).includes(kw));
+  if(hits.length)return `<b>🔎 ${esc(text.trim())} (${fmt(hits.length)})</b>`+chTxList(hits,40)}
+ return null;
+}
+/* ---- بحث برّه البرنامج: ويكيبيديا + DuckDuckGo (من غير مفاتيح) ---- */
+function chCleanQuery(text){
+ return String(text||'').replace(/^(ابحث عن|دور على|هات لي|هات|عاوز اعرف|عايز اعرف|ما هو|ما هي|من هو|من هي|ايه هو|ايه هي|إيه هو|إيه هي|what is|who is|search for)\s+/i,'').replace(/[؟?]+$/,'').trim()||String(text||'').trim();
+}
+async function chFetchJson(url,ms){
+ const ctl=('AbortController' in window)?new AbortController():null;
+ const to=ctl?setTimeout(()=>ctl.abort(),ms||9000):null;
+ try{const r=await fetch(url,{cache:'no-store',signal:ctl?ctl.signal:undefined});if(!r.ok)throw new Error(r.status);return await r.json()}
+ finally{if(to)clearTimeout(to)}
+}
+async function chWikiSearch(query){
+ const lang=/[\u0600-\u06FF]/.test(query)?'ar':'en';
+ for(const lg of[lang,lang=='ar'?'en':'ar']){
+  try{
+   const os=await chFetchJson(`https://${lg}.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(query)}&limit=1&namespace=0&format=json&origin=*`);
+   const title=os&&os[1]&&os[1][0],url=os&&os[3]&&os[3][0];
+   if(!title)continue;
+   const ex=await chFetchJson(`https://${lg}.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&exsentences=4&redirects=1&titles=${encodeURIComponent(title)}&format=json&origin=*`);
+   const pages=ex&&ex.query&&ex.query.pages?Object.values(ex.query.pages):[];
+   const extract=pages.length?(pages[0].extract||'').trim():'';
+   if(extract)return{title,extract,url:url||('https://'+lg+'.wikipedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_'))),source:lg=='ar'?'ويكيبيديا':'Wikipedia'};
+  }catch(e){}
+ }
+ return null;
+}
+async function chDdgSearch(query){
+ try{
+  const j=await chFetchJson(`https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_html=1&skip_disambig=1`);
+  const txt=(j.AbstractText||j.Answer||j.Definition||'').trim();
+  if(txt)return{title:j.Heading||query,extract:txt,url:j.AbstractURL||j.DefinitionURL||'',source:j.AbstractSource||'DuckDuckGo'};
+  const rel=(j.RelatedTopics||[]).find(r=>r&&r.Text);
+  if(rel)return{title:query,extract:rel.Text,url:rel.FirstURL||'',source:'DuckDuckGo'};
+ }catch(e){}
+ return null;
+}
+async function chWebAnswer(text){
+ const ar=S.lang=='ar',query=chCleanQuery(text);
+ if(!isOnline())return ar?'مفيش نت دلوقتي فمش قادر أدوّر برّه البرنامج، بس أنا معاك هنا: اسألني عن حساباتك أو نتكلم في أي حاجة تانية لحد ما النت يرجع 💬':'No internet right now, but I am here: ask about your accounts or let us chat until it returns 💬';
+ const res=(await chWikiSearch(query))||(await chDdgSearch(query));
+ if(!res)return ar?'دوّرت عن «'+esc(query)+'» وملقيتش نتيجة واضحة. جرّب تقولها لي بطريقة تانية أو بتفاصيل أكتر، أو نتكلم فيها سوا من اللي نعرفه 💬':'I searched for “'+esc(query)+'” with no clear result. Try rephrasing with more detail, or let us discuss it together 💬';
+ let h=(ar?'لقيتها لك 👇<br>':'Found it for you 👇<br>')+`<b>${esc(res.title)}</b><div style="margin-top:4px">${esc(res.extract)}</div>`;
+ if(res.url)h+=`<div style="margin-top:6px"><a href="${esc(res.url)}" target="_blank" rel="noopener">🔗 ${esc(res.source)}</a></div>`;
+ return h;
+}
+let myChatBusy=false;
+async function myChatSend(){
+ const inp=$('myChatInput');const text=(inp?inp.value:'').trim();if(!text||myChatBusy)return;
+ S.myChat=S.myChat||[];S.myChat.push({role:'me',text,ts:Date.now()});
+ const local=chLocalAnswer(text);
+ if(local!=null){S.myChat.push({role:'bot',html:local,ts:Date.now()});save();render();return}
+ myChatBusy=true;S.myChat.push({role:'bot',html:'<span class="chatLoading">🔎 '+(S.lang=='ar'?'بدوّر…':'Searching…')+'</span>',ts:Date.now(),loading:true});
+ save();render();
+ let ans;try{ans=await chWebAnswer(text)}catch(e){ans=S.lang=='ar'?'حصلت مشكلة في البحث، حاول تاني.':'Search failed, please try again.'}
+ S.myChat=S.myChat.filter(m=>!m.loading);
+ S.myChat.push({role:'bot',html:ans,ts:Date.now()});
+ myChatBusy=false;save();render();
+}
+function myChatNew(){S.myChat=[];save();render()}
+function vClaudeChat(){const ar=S.lang=='ar';const msgs=S.myChat||[];
+ const body=msgs.length?msgs.map(m=>`<div class="msg ${m.role=='me'?'me':'bot'}">${m.html?m.html:esc(m.text)}</div>`).join('')
+  :`<div class="myChatEmpty">💬</div>`;
+ return `<div class="card myChatBox">
+  <div class="claudeHead"><b>💬 ${ar?'الشات':'Chat'}</b>
+  <div class="row" style="margin-top:8px"><button class="sm fix" onclick="myChatNew()">＋ ${ar?'محادثة جديدة':'New conversation'}</button></div></div>
+  <div class="myChatMsgs" id="myChatMsgs">${body}</div>
+  <div class="myChatComposer">
+   <textarea id="myChatInput" onkeydown="if(event.key=='Enter'&&!event.shiftKey){event.preventDefault();myChatSend()}"></textarea>
+   <button class="pri myChatSend" onclick="myChatSend()">${ar?'إرسال':'Send'}</button>
+  </div></div>`}
+function vAssistant(){const aHead=`<div class="assistHead"><h2>💬 ${S.lang=='ar'?'الشات':'Chat'}</h2><button class="closeAssist" onclick="go('home')">✕ ${S.lang=='ar'?'الرئيسية':'Home'}</button></div>`;
+ $('app').innerHTML=`${updBanner()}${aHead}${vClaudeChat()}`;
+ requestAnimationFrame(()=>{const b=$('myChatMsgs');if(b)b.scrollTop=b.scrollHeight;const i=$('myChatInput');if(i&&window.innerWidth>700)i.focus()})}
 
 
 /* ---- MY profile: editable name/avatar, shape suggestions, multi-profile ---- */
@@ -1078,47 +1467,214 @@ function vIdea(){if(curIdea)return vIdeaEdit();
  <button class="fix" onclick="openIdea(${i.id})">✏️</button><button class="fix" onclick="delIdea(${i.id})">${t('del')}</button></div>`).join('')||`<div class="card mut">${t('noData')}</div>`}`}
 function openIdea(id){curIdea=S.ideas.find(i=>i.id==id);toolTab=null;selObj=null;render()}
 function delIdea(id){if(confirm(t('del')+'?')){S.ideas=S.ideas.filter(i=>i.id!=id);save();render()}}
-function vIdeaEdit(){const idea=curIdea;
+const IDEA_SYMBOLS=['✓','✗','✔','✘','☑','☐','★','☆','⚠','➜','⬅','⬆','⬇','●','■','▲','◆','♥','✚','✂','☎','✉','⌚','⚙','🔒','📌','💡','✅','❌','⭐','🔴','🟢','🟡','🔵'];
+const FX_FUNCS=[['SUM','مجموع'],['AVERAGE','متوسط'],['MIN','أصغر قيمة'],['MAX','أكبر قيمة'],['COUNT','عدد الأرقام'],['IF','شرط'],['ROUND','تقريب'],['ABS','القيمة المطلقة'],['SQRT','الجذر التربيعي'],['POWER','أس']];
+const FX_ALIAS={'مجموع':'SUM','متوسط':'AVERAGE','أصغر':'MIN','اكبر':'MAX','أكبر':'MAX','عدد':'COUNT','إذا':'IF','اذا':'IF','تقريب':'ROUND','مطلق':'ABS'};
+function colName(c){let n='';c++;while(c>0){const m=(c-1)%26;n=String.fromCharCode(65+m)+n;c=(c-m-1)/26}return n}
+function colIdx(n){return n.split('').reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1}
+function cellRef(r,c){return colName(c)+(r+1)}
+function fxNum(v){if(typeof v=='number')return v;const s=String(v??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬]/g,'').replace(/٪/g,'%');
+ if(s==='')return 0;const n=Number(s.replace(/%$/,''));if(isNaN(n))throw '#VALUE!';return s.endsWith('%')?n/100:n}
+function cellRaw(r,c){return (curIdea&&curIdea.cells[r]&&curIdea.cells[r][c])??''}
+function cellValue(r,c,seen){seen=seen||new Set();const key=r+','+c;if(seen.has(key))throw '#REF!';
+ const raw=String(cellRaw(r,c)).trim();if(raw==='')return 0;
+ if(raw.startsWith('=')){seen.add(key);try{return evalFormula(raw.slice(1),seen)}finally{seen.delete(key)}}
+ const n=Number(raw.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬]/g,''));
+ return isNaN(n)?raw:n}
+function evalFormula(src,seen){
+ src=String(src).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/؛/g,';').replace(/×/g,'*').replace(/÷/g,'/');
+ const toks=[];let i=0;
+ while(i<src.length){const ch=src[i];if(/\s/.test(ch)){i++;continue}
+  if(ch=='"'||ch=="'"){let j=i+1;while(j<src.length&&src[j]!=ch)j++;toks.push({t:'str',v:src.slice(i+1,j)});i=j+1;continue}
+  if(/[0-9.]/.test(ch)){let j=i;while(j<src.length&&/[0-9.]/.test(src[j]))j++;toks.push({t:'num',v:parseFloat(src.slice(i,j))});i=j;continue}
+  if(/[A-Za-z_؀-ۿ]/.test(ch)){let j=i;while(j<src.length&&/[A-Za-z0-9_؀-ۿ]/.test(src[j]))j++;toks.push({t:'id',v:src.slice(i,j)});i=j;continue}
+  const two=src.slice(i,i+2);if(['<>','<=','>='].includes(two)){toks.push({t:'op',v:two});i+=2;continue}
+  if('+-*/%^(),:;<>='.includes(ch)){toks.push({t:'op',v:ch});i++;continue}
+  throw '#NAME?'}
+ let p=0;const peek=()=>toks[p],eat=v=>{if(peek()&&peek().v===v){p++;return true}return false};
+ function parseCmp(){let a=parseAdd();while(peek()&&['=','<>','<','>','<=','>='].includes(peek().v)){const op=toks[p++].v,b=parseAdd();
+   a=op=='='?a==b:op=='<>'?a!=b:op=='<'?a<b:op=='>'?a>b:op=='<='?a<=b:a>=b;a=a?1:0}return a}
+ function parseAdd(){let a=parseMul();while(peek()&&['+','-'].includes(peek().v)){const op=toks[p++].v,b=parseMul();a=op=='+'?fxNum(a)+fxNum(b):fxNum(a)-fxNum(b)}return a}
+ function parseMul(){let a=parsePow();while(peek()&&['*','/'].includes(peek().v)){const op=toks[p++].v,b=parsePow();
+   if(op=='/'){if(fxNum(b)===0)throw '#DIV/0!';a=fxNum(a)/fxNum(b)}else a=fxNum(a)*fxNum(b)}return a}
+ function parsePow(){let a=parsePost();if(eat('^'))a=Math.pow(fxNum(a),parsePow());return a}
+ function parsePost(){let a=parseAtom();while(eat('%'))a=fxNum(a)/100;return a}
+ function rangeVals(a,b){const out=[];for(let r=Math.min(a.r,b.r);r<=Math.max(a.r,b.r);r++)for(let c=Math.min(a.c,b.c);c<=Math.max(a.c,b.c);c++)out.push(cellValue(r,c,seen));return out}
+ function parseAtom(){const tk=toks[p++];if(!tk)throw '#VALUE!';
+  if(tk.v=='-')return -fxNum(parseAtom());if(tk.v=='+')return fxNum(parseAtom());
+  if(tk.v=='('){const v=parseCmp();if(!eat(')'))throw '#VALUE!';return v}
+  if(tk.t=='num'||tk.t=='str')return tk.v;
+  if(tk.t=='id'){const up=tk.v.toUpperCase(),fn=FX_ALIAS[tk.v]||up;
+   if(peek()&&peek().v=='('){p++;const args=[];
+    if(!(peek()&&peek().v==')')){do{ // range?
+      const save=p;const m=peek()&&peek().t=='id'&&peek().v.match(/^([A-Za-z]+)(\d+)$/);
+      if(m&&toks[p+1]&&toks[p+1].v==':'){p+=2;const m2=toks[p++]&&toks[p-1].v.match(/^([A-Za-z]+)(\d+)$/);
+        if(!m2)throw '#REF!';args.push({range:rangeVals({r:+m[2]-1,c:colIdx(m[1].toUpperCase())},{r:+m2[2]-1,c:colIdx(m2[1].toUpperCase())})})}
+      else args.push(parseCmp())}while(eat(',')||eat(';'))}
+    if(!eat(')'))throw '#VALUE!';
+    const flat=args.flatMap(a=>a&&a.range?a.range:[a]);
+    const nums=flat.filter(v=>typeof v=='number'||(typeof v=='string'&&v.trim()!==''&&!isNaN(Number(v)))).map(fxNum);
+    switch(fn){case 'SUM':return nums.reduce((a,b)=>a+b,0);
+     case 'AVERAGE':if(!nums.length)throw '#DIV/0!';return nums.reduce((a,b)=>a+b,0)/nums.length;
+     case 'MIN':return nums.length?Math.min(...nums):0;
+     case 'MAX':return nums.length?Math.max(...nums):0;
+     case 'COUNT':return nums.length;
+     case 'IF':return fxNum(args[0])?args[1]:(args[2]??0);
+     case 'ROUND':{const d=fxNum(args[1]??0),f=Math.pow(10,d);return Math.round(fxNum(args[0])*f)/f}
+     case 'ABS':return Math.abs(fxNum(args[0]));
+     case 'SQRT':if(fxNum(args[0])<0)throw '#VALUE!';return Math.sqrt(fxNum(args[0]));
+     case 'POWER':return Math.pow(fxNum(args[0]),fxNum(args[1]));
+     default:throw '#NAME?'}}
+   const m=up.match(/^([A-Z]+)(\d+)$/);if(m){const r=+m[2]-1,c=colIdx(m[1]);
+    if(!curIdea.cells[r]||c>=curIdea.cells[r].length)throw '#REF!';return cellValue(r,c,seen)}
+   if(up=='TRUE')return 1;if(up=='FALSE')return 0;throw '#NAME?'}
+  throw '#VALUE!'}
+ const v=parseCmp();if(p<toks.length)throw '#VALUE!';return v}
+function cellDisplay(r,c){const raw=String(cellRaw(r,c));
+ if(!raw.trim().startsWith('='))return raw;
+ try{const v=cellValue(r,c);return typeof v=='number'?String(Math.round(v*1e10)/1e10):String(v)}
+ catch(e){return String(e)}}
+function fxErrorAr(code){const ar=S.lang=='ar';return {'#DIV/0!':ar?'قسمة على صفر':'Division by zero','#VALUE!':ar?'قيمة غير صالحة في المعادلة':'Invalid value in formula','#NAME?':ar?'اسم دالة أو مرجع غير معروف':'Unknown function or reference','#REF!':ar?'مرجع خلية غير موجود أو دائري':'Missing or circular cell reference'}[code]||code}
+function symRow(){return `<span class="symRow">${IDEA_SYMBOLS.map(s=>`<button class="sm" title="${s}" onclick="insertSymbol('${s}')">${s}</button>`).join('')}</span>`}
+function insertSymbol(sym){if(selObj!=null&&curIdea.objs[selObj]){const o=curIdea.objs[selObj];o.text=(o.text||'')+sym;save();render();return}
+ if(!selCell)selCell={r:0,c:0};const{r,c}=selCell;curIdea.cells[r][c]=String(curIdea.cells[r][c]||'')+sym;save();render()}
+function vIdeaEdit(){const idea=curIdea,ar=S.lang=='ar';
+ if(!selCell)selCell={r:0,c:0};
  const tools={file:`<button class="sm" onclick="saveIdea()">💾 ${t('save')}</button>
    <button class="sm" onclick="pickFile(f=>importIdeaFile(f,${idea.id}),'.xlsx,.csv,.json,.txt,.pdf,image/*,.html')">${t('importFile')} (${t('inside')})</button>
    <button class="sm" onclick="exportIdea('json')">JSON</button><button class="sm" onclick="exportIdea('csv')">Excel/CSV</button>
    <button class="sm" onclick="exportIdea('html')">HTML</button><button class="sm" onclick="exportIdea('doc')">Word</button>
    <button class="sm" onclick="exportIdea('txt')">Text</button><button class="sm" onclick="exportIdea('png')">PNG</button>
    <button class="sm" onclick="window.print()">${t('pdf')}</button>`,
-  cells:`<button class="sm" onclick="addRow()">+ ${S.lang=='ar'?'صف':'Row'}</button><button class="sm" onclick="addCol()">+ ${S.lang=='ar'?'عمود':'Column'}</button>`,
+  cells:`<button class="sm" onclick="addRow()">+ ${ar?'صف':'Row'}</button><button class="sm" onclick="addCol()">+ ${ar?'عمود':'Column'}</button>
+   <button class="sm" onclick="delRow()">${ar?'حذف صف':'Delete row'}</button><button class="sm" onclick="delCol()">${ar?'حذف عمود':'Delete column'}</button>
+   <button class="sm" onclick="openCtx(event,selObj!=null?'obj':'cell')">⋮ ${ar?'قائمة':'Menu'}</button>
+   <span class="mut">${ar?'اكتب = في خلية عشان معادلة، مثال =SUM(A1:A5)':'Type = in a cell for a formula, e.g. =SUM(A1:A5)'}</span>`,
   insert:`<button class="sm" onclick="addObj('circle')">⬤</button><button class="sm" onclick="addObj('rect')">⬛</button>
    <button class="sm" onclick="addObj('tri')">▲</button><button class="sm" onclick="addObj('star')">★</button>
    <button class="sm" onclick="addObj('text')">T ${t('text')}</button>
    <button class="sm" onclick="pickFile(f=>importIdeaFile(f,${idea.id}),'image/*')">${t('image')}</button>
    <button class="sm" onclick="pickFile(f=>importIdeaFile(f,${idea.id}),'.pdf')">${t('pdf')}</button>
-   <button class="sm" onclick="pickFile(f=>importIdeaFile(f,${idea.id}),'.xlsx,.csv')">${t('table')}</button>`,
+   <button class="sm" onclick="pickFile(f=>importIdeaFile(f,${idea.id}),'.xlsx,.csv')">${t('table')}</button>
+   <span class="mut">${ar?'علامات:':'Symbols:'}</span>${symRow()}`,
   format:`<input type="color" id="objColor" value="#c99700" style="width:52px;padding:2px">
    <button class="sm" onclick="objProp('color')">🎨</button><button class="sm" onclick="objText()">✏️ T</button>
    <button class="sm" onclick="objSize(1.2)">➕</button><button class="sm" onclick="objSize(.8)">➖</button>
-   <button class="sm" onclick="objDel()">${t('del')}</button>`,
+   <button class="sm" onclick="openCtx(event,selObj!=null?'obj':'cell')">⋮ ${ar?'قائمة':'Menu'}</button>
+   <button class="sm" onclick="objDel()">${t('del')}</button>
+   <span class="mut">${ar?'علامات:':'Symbols:'}</span>${symRow()}`,
   view:`<button class="sm" onclick="curIdea=null;render()">⬅ ${t('ideas')}</button>`};
+ const cols=idea.cells[0]?idea.cells[0].length:0;
  $('app').innerHTML=`<div class="toolbar"><div class="tabs">${['file','cells','insert','format','view'].map(k=>
   `<button class="${toolTab==k?'on':''}" onclick="toolTab=toolTab=='${k}'?null:'${k}';render()">${t(k)}</button>`).join('')}
   <input value="${esc(idea.title)}" style="flex:1;min-width:120px" onchange="curIdea.title=this.value;save()"></div>
-  ${toolTab?`<div class="tools">${tools[toolTab]}</div>`:''}</div>
- <div class="ideaWrap" id="wrap"><table class="ideaGrid">${idea.cells.map((r,ri)=>`<tr>${r.map((c,ci)=>
-  `<td contenteditable onblur="setCell(${ri},${ci},this.innerText)">${esc(c)}</td>`).join('')}</tr>`).join('')}</table>
- ${idea.objs.map((o,i)=>objHtml(o,i)).join('')}</div>`;bindDrag()}
+  ${toolTab?`<div class="tools">${tools[toolTab]}</div>`:''}
+  <div class="fxBar"><b>fx</b><span class="mut" id="fxRef">${cellRef(selCell.r,selCell.c)}</span>
+   <input id="fxInput" value="${esc(cellRaw(selCell.r,selCell.c))}" placeholder="=SUM(A1:A5)"
+    oninput="fxSuggest(this)" onkeydown="fxBarKey(event,this)" onblur="setTimeout(hideFxSug,200)">
+   <div class="fxSug hide" id="fxSug"></div></div></div>
+ <div class="ideaWrap" id="wrap"><table class="ideaGrid"><tr><th></th>${Array.from({length:cols},(_,ci)=>`<th>${colName(ci)}</th>`).join('')}</tr>
+ ${idea.cells.map((r,ri)=>`<tr><th>${ri+1}</th>${r.map((c,ci)=>{const d=cellDisplay(ri,ci);
+  return `<td contenteditable data-r="${ri}" data-c="${ci}" class="${selCell.r==ri&&selCell.c==ci?'selCell':''} ${String(d).startsWith('#')?'fxErr':''}"
+   title="${String(d).startsWith('#')?esc(fxErrorAr(d)):''}"
+   onfocus="cellFocus(${ri},${ci},this)" oninput="fxSuggest(this)" onblur="cellBlur(${ri},${ci},this)"
+   oncontextmenu="return cellCtx(event,${ri},${ci})">${esc(d)}</td>`}).join('')}</tr>`).join('')}</table>
+ ${idea.objs.map((o,i)=>objHtml(o,i)).join('')}</div><div id="ctxHost"></div>`;bindDrag();bindCells()}
+function bindCells(){document.querySelectorAll('.ideaGrid td').forEach(td=>{let timer=null,moved=false;
+ td.onpointerdown=e=>{moved=false;clearTimeout(timer);timer=setTimeout(()=>{if(!moved)openCtx(e,'cell',+td.dataset.r,+td.dataset.c)},560)};
+ td.onpointermove=()=>{moved=true;clearTimeout(timer)};
+ td.onpointerup=()=>clearTimeout(timer);td.onpointercancel=()=>clearTimeout(timer)})}
+function cellFocus(r,c,el){selCell={r,c};selObj=null;
+ document.querySelectorAll('.ideaGrid td').forEach(x=>x.classList.toggle('selCell',+x.dataset.r==r&&+x.dataset.c==c));
+ const raw=String(cellRaw(r,c));if(raw.trim().startsWith('='))el.innerText=raw;
+ const fx=$('fxInput'),ref=$('fxRef');if(fx)fx.value=raw;if(ref)ref.textContent=cellRef(r,c);
+ if(String(cellDisplay(r,c)).startsWith('#'))el.title=fxErrorAr(cellDisplay(r,c))}
+function cellBlur(r,c,el){hideFxSug();const v=el.innerText.replace(/\n+$/,'');
+ if(v!==String(cellRaw(r,c))){curIdea.cells[r][c]=v;save();render()}}
+function fxBarKey(e,el){if(e.key=='Enter'){e.preventDefault();curIdea.cells[selCell.r][selCell.c]=el.value;save();hideFxSug();render()}
+ if(e.key=='Escape')hideFxSug()}
+function hideFxSug(){const s=$('fxSug');if(s)s.classList.add('hide')}
+function fxSuggest(el){const v=(el.value!==undefined?el.value:el.innerText)||'';const box=$('fxSug');if(!box)return;
+ if(!v.trim().startsWith('=')){hideFxSug();return}
+ const m=v.match(/([A-Za-z؀-ۿ]*)$/);const prefix=(m?m[1]:'').toUpperCase();
+ const list=FX_FUNCS.filter(([n])=>n.startsWith(prefix));
+ if(!list.length){hideFxSug();return}
+ box.innerHTML=list.map(([n,d])=>`<button onmousedown="event.preventDefault();fxInsert('${n}')"><b dir="ltr">${n}(</b><small>${S.lang=='ar'?d:''}</small></button>`).join('');
+ box.classList.remove('hide')}
+function fxInsert(name){const fx=$('fxInput');let v=fx?fx.value:'=';
+ v=v.replace(/([A-Za-z؀-ۿ]*)$/,name+'(');if(fx){fx.value=v;fx.focus()}
+ curIdea.cells[selCell.r][selCell.c]=v;save();hideFxSug()}
 function objHtml(o,i){const base=`left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;z-index:${10+i}`;
- if(o.kind=='image')return `<img class="obj ${selObj==i?'sel':''}" data-i="${i}" src="${o.src}" style="${base};object-fit:contain">`;
- if(o.kind=='pdf')return `<div class="obj ${selObj==i?'sel':''}" data-i="${i}" style="${base};background:#fee;border:2px solid #c00;border-radius:10px">📄 PDF<br>${esc(o.name||'')}</div>`;
+ if(o.kind=='image')return `<img class="obj ${selObj==i?'sel':''} ${o.locked?'locked':''}" data-i="${i}" src="${o.src}" style="${base};object-fit:contain">`;
+ if(o.kind=='pdf')return `<div class="obj ${selObj==i?'sel':''} ${o.locked?'locked':''}" data-i="${i}" style="${base};background:#fee;border:2px solid #c00;border-radius:10px">📄 PDF<br>${esc(o.name||'')}</div>`;
  const shape=o.kind=='circle'?'border-radius:50%':o.kind=='tri'?'clip-path:polygon(50% 0,100% 100%,0 100%)':'border-radius:10px';
  const bg=o.kind=='text'?'transparent':(o.color||'#c99700');
- return `<div class="obj ${selObj==i?'sel':''}" data-i="${i}" style="${base};background:${bg};${shape};color:${o.kind=='text'?'var(--ink)':'#fff'};font-weight:700">${esc(o.text||'')}</div>`}
-function bindDrag(){document.querySelectorAll('.obj').forEach(el=>{el.onpointerdown=e=>{selObj=+el.dataset.i;
- document.querySelectorAll('.obj').forEach(x=>x.classList.toggle('sel',+x.dataset.i==selObj));
- const o=curIdea.objs[selObj],sx=e.clientX-o.x,sy=e.clientY-o.y;el.setPointerCapture(e.pointerId);
- el.onpointermove=ev=>{if(!ev.buttons)return;o.x=ev.clientX-sx;o.y=ev.clientY-sy;el.style.left=o.x+'px';el.style.top=o.y+'px'};
- el.onpointerup=()=>save()};el.ondblclick=()=>objText()})}
+ const star=o.kind=='star'?'clip-path:polygon(50% 0,62% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,38% 35%)':'';
+ return `<div class="obj ${selObj==i?'sel':''} ${o.locked?'locked':''}" data-i="${i}" style="${base};background:${bg};${star||shape};color:${o.kind=='text'?'var(--ink)':'#fff'};font-weight:700">${esc(o.text||'')}${o.locked?' 🔒':''}</div>`}
+function bindDrag(){document.querySelectorAll('.obj').forEach(el=>{let timer=null;
+ el.onpointerdown=e=>{const wasSel=selObj==+el.dataset.i;selObj=+el.dataset.i;
+  document.querySelectorAll('.obj').forEach(x=>x.classList.toggle('sel',+x.dataset.i==selObj));
+  const o=curIdea.objs[selObj],sx=e.clientX-o.x,sy=e.clientY-o.y;let moved=false;
+  try{el.setPointerCapture(e.pointerId)}catch(_){}
+  clearTimeout(timer);timer=setTimeout(()=>{if(!moved)openCtx(e,'obj')},560);
+  el.onpointermove=ev=>{if(!ev.buttons||o.locked)return;if(Math.abs(ev.clientX-(sx+o.x))+Math.abs(ev.clientY-(sy+o.y))>4)moved=true;
+   if(moved){clearTimeout(timer);o.x=ev.clientX-sx;o.y=ev.clientY-sy;el.style.left=o.x+'px';el.style.top=o.y+'px'}};
+  el.onpointerup=ev=>{clearTimeout(timer);save();if(!moved&&wasSel)openCtx(ev,'obj')}};
+ el.oncontextmenu=e=>{e.preventDefault();selObj=+el.dataset.i;openCtx(e,'obj');return false};
+ el.ondblclick=()=>objText()})}
+function cellCtx(e,r,c){e.preventDefault();selCell={r,c};selObj=null;openCtx(e,'cell',r,c);return false}
+function openCtx(e,kind,r,c){if(kind=='cell'&&r!=null)selCell={r,c};
+ const ar=S.lang=='ar',host=$('ctxHost');if(!host)return;
+ const x=Math.min(e.clientX||60,innerWidth-215),y=Math.min(e.clientY||120,innerHeight-360);
+ let items='';
+ if(kind=='obj'&&selObj!=null&&curIdea.objs[selObj]){const o=curIdea.objs[selObj];
+  items=`<button onclick="ctxAct('edit')">✏️ ${ar?'تعديل النص':'Edit text'}</button>
+  <button onclick="ctxAct('copy')">📋 ${ar?'نسخ':'Copy'}</button>
+  <button onclick="ctxAct('dup')">⧉ ${ar?'تكرار':'Duplicate'}</button>
+  <div class="ctxColor">🎨 ${ar?'لون':'Color'}<input type="color" value="${o.color||'#c99700'}" onchange="ctxColor(this.value)"></div>
+  <button onclick="ctxAct('front')">⬆ ${ar?'تقديم':'Bring forward'}</button>
+  <button onclick="ctxAct('back')">⬇ ${ar?'تأخير':'Send backward'}</button>
+  <button onclick="ctxAct('lock')">${o.locked?'🔓 '+(ar?'فتح القفل':'Unlock'):'🔒 '+(ar?'قفل':'Lock')}</button><hr>
+  <button class="danger" onclick="ctxAct('del')">🗑️ ${ar?'حذف':'Delete'}</button>`}
+ else{const{r:rr,c:cc}=selCell;const d=cellDisplay(rr,cc);
+  items=`${String(d).startsWith('#')?`<button onclick="closeCtx()">⚠ ${esc(d)} — ${esc(fxErrorAr(d))}</button><hr>`:''}
+  <button onclick="ctxAct('editCell')">✏️ ${ar?'تعديل':'Edit'} ${cellRef(rr,cc)}</button>
+  <button onclick="ctxAct('copyCell')">📋 ${ar?'نسخ':'Copy'}</button>
+  <button onclick="ctxAct('pasteCell')">📥 ${ar?'لصق':'Paste'}</button>
+  <button onclick="ctxAct('addRow')">➕ ${ar?'إضافة صف':'Add row'}</button>
+  <button onclick="ctxAct('addCol')">➕ ${ar?'إضافة عمود':'Add column'}</button><hr>
+  <button class="danger" onclick="ctxAct('clearCell')">🧹 ${ar?'حذف المحتوى':'Clear content'}</button>
+  <button class="danger" onclick="ctxAct('delRow')">🗑️ ${ar?'حذف الصف':'Delete row'}</button>
+  <button class="danger" onclick="ctxAct('delCol')">🗑️ ${ar?'حذف العمود':'Delete column'}</button>`}
+ host.innerHTML=`<div class="ctxMenu" style="left:${Math.max(6,x)}px;top:${Math.max(6,y)}px">${items}</div>`;
+ setTimeout(()=>document.addEventListener('pointerdown',ctxOutside),10)}
+function ctxOutside(e){if(!e.target.closest('.ctxMenu'))closeCtx()}
+function closeCtx(){const h=$('ctxHost');if(h)h.innerHTML='';document.removeEventListener('pointerdown',ctxOutside)}
+function ctxColor(v){if(selObj!=null){curIdea.objs[selObj].color=v;save();render()}}
+function ctxAct(a){closeCtx();const ar=S.lang=='ar';
+ if(a=='del'){if(curIdea.objs[selObj]&&curIdea.objs[selObj].locked){alert(ar?'الشكل مقفول، افتح القفل الأول 🔒':'Locked, unlock first 🔒');return}objDel();return}
+ if(a=='edit'){objText();return}
+ if(a=='copy'){ideaClip=JSON.parse(JSON.stringify(curIdea.objs[selObj]));try{navigator.clipboard.writeText(ideaClip.text||'')}catch(_){}return}
+ if(a=='dup'){const o=JSON.parse(JSON.stringify(curIdea.objs[selObj]));o.x+=24;o.y+=24;o.locked=false;curIdea.objs.push(o);selObj=curIdea.objs.length-1;save();render();return}
+ if(a=='front'&&selObj<curIdea.objs.length-1){const[o]=curIdea.objs.splice(selObj,1);curIdea.objs.push(o);selObj=curIdea.objs.length-1;save();render();return}
+ if(a=='back'&&selObj>0){const[o]=curIdea.objs.splice(selObj,1);curIdea.objs.unshift(o);selObj=0;save();render();return}
+ if(a=='lock'){const o=curIdea.objs[selObj];o.locked=!o.locked;save();render();return}
+ const{r,c}=selCell;
+ if(a=='editCell'){const td=document.querySelector(`.ideaGrid td[data-r="${r}"][data-c="${c}"]`);if(td){td.focus();document.execCommand&&document.execCommand('selectAll')}return}
+ if(a=='copyCell'){ideaClip={cell:String(cellRaw(r,c))};try{navigator.clipboard.writeText(ideaClip.cell)}catch(_){}return}
+ if(a=='pasteCell'){if(ideaClip&&ideaClip.cell!==undefined)curIdea.cells[r][c]=ideaClip.cell;
+  else if(ideaClip)curIdea.cells[r][c]=ideaClip.text||'';save();render();return}
+ if(a=='clearCell'){curIdea.cells[r][c]='';save();render();return}
+ if(a=='addRow'){addRow();return}if(a=='addCol'){addCol();return}
+ if(a=='delRow'){delRow();return}if(a=='delCol'){delCol();return}}
 function addObj(kind){curIdea.objs.push({kind,x:60,y:60,w:kind=='text'?160:110,h:kind=='text'?44:110,color:'#c99700',text:kind=='text'?(S.lang=='ar'?'اكتب هنا':'Write here'):''});selObj=curIdea.objs.length-1;save();render()}
 function setCell(r,c,v){curIdea.cells[r][c]=v;save()}
 function addRow(){curIdea.cells.push(Array(curIdea.cells[0].length).fill(''));save();render()}
 function addCol(){curIdea.cells.forEach(r=>r.push(''));save();render()}
+function delRow(){if(curIdea.cells.length<=1)return;curIdea.cells.splice(selCell?selCell.r:curIdea.cells.length-1,1);
+ if(selCell)selCell.r=Math.min(selCell.r,curIdea.cells.length-1);save();render()}
+function delCol(){if(!curIdea.cells[0]||curIdea.cells[0].length<=1)return;const c=selCell?selCell.c:curIdea.cells[0].length-1;
+ curIdea.cells.forEach(r=>r.splice(c,1));if(selCell)selCell.c=Math.min(selCell.c,curIdea.cells[0].length-1);save();render()}
 function saveIdea(){save();alert('💾 ✓')}
 function objProp(){if(selObj==null)return;curIdea.objs[selObj].color=$('objColor').value;save();render()}
 function objText(){if(selObj==null)return;const o=curIdea.objs[selObj];const v=prompt(t('text'),o.text||'');if(v!=null){o.text=v;save();render()}}
@@ -1135,13 +1691,13 @@ async function importIdeaFile(file,insideId){try{const idea=insideId?S.ideas.fin
  save();curIdea=idea;tab='idea';render()}catch(e){alert('⚠️ '+e.message)}}
 function exportIdea(kind){const i=curIdea,name=i.title||'idea';
  if(kind=='json')download(name+'.json',JSON.stringify(i,null,2),'application/json');
- else if(kind=='csv')download(name+'.csv','\ufeff'+i.cells.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');
- else if(kind=='txt')download(name+'.txt',i.cells.map(r=>r.join('\t')).join('\n')+'\n'+i.objs.map(o=>o.text||'').join('\n'));
- else if(kind=='html'||kind=='doc'){const html=`<html dir="rtl"><head><meta charset="utf-8"><title>${esc(name)}</title></head><body><h1>${esc(name)}</h1><table border="1">${i.cells.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')}</table>${i.objs.map(o=>o.kind=='image'?`<img src="${o.src}" style="max-width:400px">`:`<p>${esc(o.text||o.name||'')}</p>`).join('')}</body></html>`;
+ else if(kind=='csv')download(name+'.csv','\ufeff'+i.cells.map((r,ri)=>r.map((c,ci)=>'"'+String(cellDisplay(ri,ci)).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');
+ else if(kind=='txt')download(name+'.txt',i.cells.map((r,ri)=>r.map((c,ci)=>cellDisplay(ri,ci)).join('\t')).join('\n')+'\n'+i.objs.map(o=>o.text||'').join('\n'));
+ else if(kind=='html'||kind=='doc'){const html=`<html dir="rtl"><head><meta charset="utf-8"><title>${esc(name)}</title></head><body><h1>${esc(name)}</h1><table border="1">${i.cells.map((r,ri)=>'<tr>'+r.map((c,ci)=>`<td>${esc(cellDisplay(ri,ci))}</td>`).join('')+'</tr>').join('')}</table>${i.objs.map(o=>o.kind=='image'?`<img src="${o.src}" style="max-width:400px">`:`<p>${esc(o.text||o.name||'')}</p>`).join('')}</body></html>`;
   download(name+(kind=='doc'?'.doc':'.html'),html,kind=='doc'?'application/msword':'text/html')}
  else if(kind=='png'){const c=document.createElement('canvas');c.width=1000;c.height=700;const x=c.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,1000,700);x.fillStyle='#222';x.font='bold 28px Arial';x.fillText(name,30,45);x.font='18px Arial';
-  i.cells.forEach((r,ri)=>r.forEach((cell,ci)=>{x.strokeRect(30+ci*115,70+ri*38,115,38);x.fillText(String(cell).slice(0,14),36+ci*115,94+ri*38)}));
+  i.cells.forEach((r,ri)=>r.forEach((cell,ci)=>{x.strokeRect(30+ci*115,70+ri*38,115,38);x.fillText(String(cellDisplay(ri,ci)).slice(0,14),36+ci*115,94+ri*38)}));
   i.objs.forEach(o=>{x.fillStyle=o.color||'#c99700';if(o.kind=='circle'){x.beginPath();x.arc(o.x+o.w/2,o.y+o.h/2,o.w/2,0,7);x.fill()}else if(o.kind!='image'&&o.kind!='pdf')x.fillRect(o.x,o.y,o.w,o.h);
    x.fillStyle='#222';if(o.text)x.fillText(o.text,o.x+6,o.y+24)});
   const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=name+'.png';a.click()}}
@@ -1167,7 +1723,7 @@ function finishLesson(){if(!S.eng.done.includes(curLesson))S.eng.done.push(curLe
 function clearUpdate(){updInfo=null;S.pendingUpdate=null;updMsg='';save()}
 async function checkUpdate(){try{const r=await fetch(UPDATE_URL+'?t='+Date.now(),{cache:'no-store'});
  if(!r.ok)return;const j=await r.json();
- if(j.build>BUILD){const isNew=!updInfo||updInfo.build!=j.build;updInfo=j;S.pendingUpdate=j;save();render();
+ if(updateAvailable(j)){const isNew=!updInfo||updInfo.build!=j.build;updInfo=j;S.pendingUpdate=j;save();render();
   if(isNew&&window.Android&&Android.notifyUpdate)Android.notifyUpdate(t('updateReady'),t('tapUpdate'))}
  else if(updInfo||S.pendingUpdate){clearUpdate();render()}
  }catch(e){}}
@@ -1181,8 +1737,8 @@ async function doUpdate(){if(updBusy)return;updBusy=true;const ar=S.lang=='ar';
  say(ar?'جاري فحص التحديث…':'Checking update…');
  try{
   // always re-read version.json fresh (no cache) so a stale banner cannot stick
-  try{const vr=await fetchT(UPDATE_URL+'?t='+Date.now(),20000);if(vr.ok){const vj=await vr.json();if(vj&&vj.build>BUILD){updInfo=vj;S.pendingUpdate=vj;save()}else{clearUpdate();updBusy=false;updMsg=ar?'البرنامج محدث ✅':'App is up to date ✅';render();return}}}catch(e){}
-  if(!updInfo||updInfo.build<=BUILD){updBusy=false;render();return}
+  try{const vr=await fetchT(UPDATE_URL+'?t='+Date.now(),20000);if(vr.ok){const vj=await vr.json();if(updateAvailable(vj)){updInfo=vj;S.pendingUpdate=vj;save()}else{clearUpdate();updBusy=false;updMsg=ar?'البرنامج محدث ✅':'App is up to date ✅';render();return}}}catch(e){}
+  if(!updateAvailable(updInfo)){clearUpdate();updBusy=false;render();return}
   if(apkNeeded()){
     if(window.Android&&Android.installApkUpdate){say(ar?'التحديث ده محتاج تثبيت النسخة الجديدة مرة واحدة، جاري تجهيزها جوه البرنامج…':'This update needs installing the new version once, preparing it inside the app…');Android.installApkUpdate(new URL(updInfo.apkUrl||updInfo.apk||'mahmoud.apk',UPDATE_URL).href);return}
     throw new Error(ar?'افتح البرنامج من الأندرويد عشان التثبيت يكمل':'Open the Android app to finish installing');
@@ -1198,7 +1754,7 @@ async function doUpdate(){if(updBusy)return;updBusy=true;const ar=S.lang=='ar';
   const doneBuild=updInfo.build;clearUpdate();S.appliedBuild=doneBuild;save();
   say(ar?'تم التحديث، جاري إعادة فتح البرنامج… ✅':'Updated, reopening… ✅');
   if(window.Android&&Android.updateAppAndReload){if(Android.updateAppAndReload(html))return;throw new Error(ar?'ما قدرش يحفظ التحديث':'Could not save the update')}
-  if(window.Android&&Android.updateApp){Android.updateApp(html);setTimeout(()=>location.reload(),300);return}
+  if(window.Android&&Android.updateApp){Android.updateApp(html);setTimeout(()=>location.replace(location.pathname+'?v='+doneBuild+'&t='+Date.now()),300);return}
   updBusy=false;updMsg=ar?'اتحدثت النسخة في المحاكاة ✅':'Updated in simulation ✅';render();
  }catch(e){updBusy=false;updMsg=(ar?'ما كملش التحديث: ':'Update did not finish: ')+((e&&e.name=='AbortError')?(ar?'النت بطيء، حاول تاني':'Connection timed out, try again'):(e&&e.message||e))+(ar?' — اضغط حدّث الآن تاني':' — tap Update now again');render()}}
 function onApkUpdateProgress(pct){updMsg=(S.lang=='ar'?'جاري تجهيز التحديث جوه البرنامج ':'Preparing update inside the app ')+pct+'%';render()}
@@ -1207,6 +1763,6 @@ function onApkUpdateError(m){updBusy=false;updMsg=S.lang=='ar'?(m=='install'?'م
 function downloadApk(){doUpdate()}
 window.addEventListener('online',()=>{priceLastTry=0;maybeAutoPrices();if(tab=='assistant')render()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeAutoPrices()});window.addEventListener('offline',()=>{claudeOpened=false;if(tab=='assistant')render()});
-pullNativePrices();render();pullNativeSms();checkUpdate();setInterval(checkUpdate,6*3600*1000);maybeAutoPrices();setInterval(maybeAutoPrices,60*1000);
+window.addEventListener('resize',()=>requestAnimationFrame(fitNumericText));pullNativePrices();render();pullNativeSms();checkUpdate();setInterval(checkUpdate,6*3600*1000);maybeAutoPrices();setInterval(maybeAutoPrices,60*1000);
 </script>
 </body></html>
