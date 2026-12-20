@@ -1,8 +1,12 @@
 {
-  "build": 2,
-  "notes": "MY: الرئيسية الإجمالي بالريال والإجمالي بالجنيه المصري في كل الملخصات، وصورتك تتحول لأفاتار بنفس شكلك انت بستايلات تختار منها، الاسم والأفاتار يتعدلوا من جوه، أفاتار عائم يفتح شات Muse فقط لما النت يتوفر",
+  "build": 3,
+  "version": "1.2",
+  "versionName": "1.2",
+  "notes": "MY build 3: الأسعار بتتحدث تلقائيًا كل ٦ ساعات من غير ما تضغط تحديث، الإعدادات جنب الليلي واللغة فوق ومش في مصروفي، شيلنا كلمة ملخص الصفحات، داش بورد مفصل أجزاء جنب بعض والأسعار أول الصفحة، رسم بياني لكل جزء فيه أرقام، صورة صغيرة والاسم جنبها، تحديث من جوه البرنامج",
   "url": "app.html",
-  "sha256": "4768eb22dfe06e0d374cf3ef9a681b5d21916f79aa9775728dcf8a2b9b1cf27f",
+  "sha256": "7badd7e3f9e7beb118deb9bcfa3b2d6403987222960df6aa0a7d9ee82426a999",
   "apk": "mahmoud.apk",
-  "apkRequired": true
+  "apkRequired": true,
+  "apkVersionCode": 3,
+  "apkUrl": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/mahmoud-updates/main/mahmoud.apk"
 }
