@@ -35,13 +35,35 @@ body.dark .banner{background:#4a3d10;color:#ffe69c}
 
 .ideaGrid th{background:var(--bg);color:var(--mut);font-size:12px;text-align:center;min-width:34px}
 .ideaGrid td.selCell{outline:2px solid #7c3aed;outline-offset:-2px;background:#7c3aed14}
+.ideaGrid td.multiSel{background:#7c3aed30!important;box-shadow:inset 0 0 0 2px #7c3aed}
+body.multiSelecting .ideaGrid td{user-select:none;-webkit-user-select:none}
+body.multiSelecting .obj{pointer-events:none!important}
+.selBar{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:6px;background:#7c3aed14;border:1.5px solid #7c3aed66;border-radius:10px;padding:5px 7px}
+.selBar b{color:#7c3aed}.selBar button{padding:5px 9px;font-weight:700}.selBar input[type=color]{width:44px;padding:1px;height:32px}
+.selBar .on{background:#7c3aed;color:#fff;border-color:#7c3aed}
+.fxOps .fxMultiBtn.on{background:#7c3aed;color:#fff;border-color:#7c3aed}
 .ideaGrid td.fxErr{color:#c0392b;font-weight:700}
 .fxBar{display:flex;gap:6px;align-items:center;margin-top:6px;position:relative}
 .fxBar b{font-style:italic;color:#7c3aed;flex:0 0 auto}
 .fxBar input{flex:1;min-width:0;direction:ltr;text-align:left}
-.fxSug{position:absolute;top:100%;inset-inline-start:34px;z-index:40;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px #0003;min-width:230px;overflow:hidden}
-.fxSug button{display:flex;justify-content:space-between;gap:14px;width:100%;border:0;border-radius:0;background:none;padding:8px 12px;text-align:start}
-.fxSug button:active{background:#7c3aed22}.fxSug small{color:var(--mut)}
+.fxBar{flex-wrap:wrap}.fxSug{flex-basis:100%;display:flex;flex-wrap:wrap;gap:5px;max-height:96px;overflow-y:auto;padding:4px 0;direction:ltr}
+.fxSug.hide{display:none}
+.fxSug button{flex:0 0 auto;width:auto;display:inline-flex;align-items:center;gap:6px;border:1.5px solid #7c3aed88;border-radius:999px;background:#7c3aed14;padding:6px 11px;font-weight:700}
+.fxSug button b{color:#7c3aed}
+.fxSug button:active{background:#7c3aed33}.fxSug small{color:var(--mut);font-weight:400}
+body.fxPicking .obj{pointer-events:none!important}
+.fxOps .fxPickBtn{background:#7c3aed;color:#fff;border:0;font-weight:800;padding:6px 12px}
+.fxBar .fxOk{background:#1a9e54;color:#fff;font-weight:800;padding:6px 12px}
+.fxBar .fxCancel{background:#c0392b;color:#fff;font-weight:800;padding:6px 12px}
+.fxOps.hide{display:none}.fxOps{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;direction:ltr}
+.fxOps button{min-width:40px;padding:5px 8px;font-weight:700}
+.ideaGrid td.fxEditing{outline:2px dashed #7c3aed;outline-offset:-2px;background:#7c3aed1f;direction:ltr;text-align:left}
+.ideaGrid td.fxRef0{outline:3px solid #2563eb;outline-offset:-3px;background:#2563eb26}
+.ideaGrid td.fxRef1{outline:3px solid #e11d48;outline-offset:-3px;background:#e11d4826}
+.ideaGrid td.fxRef2{outline:3px solid #1a9e54;outline-offset:-3px;background:#1a9e5426}
+.ideaGrid td.fxRef3{outline:3px solid #d97706;outline-offset:-3px;background:#d9770626}
+.ideaGrid td.fxRef4{outline:3px solid #9333ea;outline-offset:-3px;background:#9333ea26}
+.ideaGrid td.fxRef5{outline:3px solid #0891b2;outline-offset:-3px;background:#0891b226}
 .ctxMenu{position:fixed;z-index:90;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px #0004;padding:5px;min-width:190px;max-width:86vw}
 .ctxMenu button{display:flex;align-items:center;gap:9px;width:100%;border:0;border-radius:9px;background:none;padding:9px 11px;text-align:start;font-size:15px}
 .ctxMenu button:active{background:#7c3aed22}.ctxMenu button.danger{color:#c0392b}.ctxMenu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
@@ -339,7 +361,7 @@ td,th{overflow-wrap:anywhere}
 <button id="floatAssistant" class="hide" onclick="go('assistant')" aria-label="شات Muse"><span class="faRing"></span><span class="faClip"><img id="floatAvaVideo" alt="Mahmoud"></span><span class="faBadge hide" id="floatBadge"></span></button>
 <input type="file" id="filePick" class="hide">
 <script>
-const BUILD=7;
+const BUILD=8;
 const UPDATE_URL="https://raw.githubusercontent.com/mhassanmahmoud2-dot/mahmoud-updates/main/version.json";
 const APK_URL="https://raw.githubusercontent.com/mhassanmahmoud2-dot/mahmoud-updates/main/mahmoud.apk";
 const AVATAR="data:image/jpeg;base64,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";
@@ -385,7 +407,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const fmt=n=>(+n||0).toLocaleString(S.lang=='ar'?'ar-EG':'en-US',{maximumFractionDigits:2});
 const curWord=c=>c=='EGP'?(S.lang=='ar'?'جنيه مصري':'Egyptian pounds'):(S.lang=='ar'?'ريال':'riyals');
 const money=(n,c)=>fmt(n)+' '+curWord(c);
-let tab='home',curIdea=null,toolTab=null,selObj=null,selCell=null,ideaClip=null,ctxState=null,updInfo=updateAvailable(S.pendingUpdate)?S.pendingUpdate:null,masSec='ops',assistantMode='Muse',claudeOpened=false,txTypeSel='out',txDateSel=new Date().toISOString().slice(0,10),editTxId=null,restorePending=null,restoreMsg='';
+let tab='home',curIdea=null,fxEdit=null,toolTab=null,selObj=null,selCell=null,selCells=new Set(),multiAdd=false,fxMulti=false,ideaClip=null,ctxState=null,updInfo=updateAvailable(S.pendingUpdate)?S.pendingUpdate:null,masSec='ops',assistantMode='Muse',claudeOpened=false,txTypeSel='out',txDateSel=new Date().toISOString().slice(0,10),editTxId=null,restorePending=null,restoreMsg='';
 function applyPrefs(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';document.body.classList.toggle('dark',S.theme=='dark');$('themeBtn').textContent=S.theme=='dark'?(S.lang=='ar'?'☀️ نهاري':'☀️ Day'):(S.lang=='ar'?'🌙 ليلي':'🌙 Night');$('langBtn').textContent=S.lang=='ar'?'🌐 English':'🌐 عربي';const sb=$('settingsBtn');if(sb){sb.textContent='⚙️ '+t('settings');sb.title=t('settings');sb.classList.toggle('pri',tab=='settings')}}
 function toggleTheme(){S.theme=S.theme=='dark'?'light':'dark';save();render()}
 function toggleLang(){S.lang=S.lang=='ar'?'en':'ar';save();render()}
@@ -1465,7 +1487,7 @@ function vIdea(){if(curIdea)return vIdeaEdit();
  <button onclick="pickFile(f=>importIdeaFile(f,null),'.xlsx,.csv,.json,.txt,.pdf,image/*,.doc,.docx,.html')">${t('importFile')} (${t('separate')})</button></div>
  ${S.ideas.slice().reverse().map(i=>`<div class="card row"><b>${esc(i.title)}</b><span class="mut fix">${new Date(i.id).toLocaleDateString()}</span>
  <button class="fix" onclick="openIdea(${i.id})">✏️</button><button class="fix" onclick="delIdea(${i.id})">${t('del')}</button></div>`).join('')||`<div class="card mut">${t('noData')}</div>`}`}
-function openIdea(id){curIdea=S.ideas.find(i=>i.id==id);toolTab=null;selObj=null;render()}
+function openIdea(id){curIdea=S.ideas.find(i=>i.id==id);toolTab=null;selObj=null;selCells=new Set();multiAdd=false;fxMulti=false;render()}
 function delIdea(id){if(confirm(t('del')+'?')){S.ideas=S.ideas.filter(i=>i.id!=id);save();render()}}
 const IDEA_SYMBOLS=['✓','✗','✔','✘','☑','☐','★','☆','⚠','➜','⬅','⬆','⬇','●','■','▲','◆','♥','✚','✂','☎','✉','⌚','⚙','🔒','📌','💡','✅','❌','⭐','🔴','🟢','🟡','🔵'];
 const FX_FUNCS=[['SUM','مجموع'],['AVERAGE','متوسط'],['MIN','أصغر قيمة'],['MAX','أكبر قيمة'],['COUNT','عدد الأرقام'],['IF','شرط'],['ROUND','تقريب'],['ABS','القيمة المطلقة'],['SQRT','الجذر التربيعي'],['POWER','أس']];
@@ -1537,8 +1559,41 @@ function cellDisplay(r,c){const raw=String(cellRaw(r,c));
 function fxErrorAr(code){const ar=S.lang=='ar';return {'#DIV/0!':ar?'قسمة على صفر':'Division by zero','#VALUE!':ar?'قيمة غير صالحة في المعادلة':'Invalid value in formula','#NAME?':ar?'اسم دالة أو مرجع غير معروف':'Unknown function or reference','#REF!':ar?'مرجع خلية غير موجود أو دائري':'Missing or circular cell reference'}[code]||code}
 function symRow(){return `<span class="symRow">${IDEA_SYMBOLS.map(s=>`<button class="sm" title="${s}" onclick="insertSymbol('${s}')">${s}</button>`).join('')}</span>`}
 function insertSymbol(sym){if(selObj!=null&&curIdea.objs[selObj]){const o=curIdea.objs[selObj];o.text=(o.text||'')+sym;save();render();return}
- if(!selCell)selCell={r:0,c:0};const{r,c}=selCell;curIdea.cells[r][c]=String(curIdea.cells[r][c]||'')+sym;save();render()}
-function vIdeaEdit(){const idea=curIdea,ar=S.lang=='ar';
+ const list=selList();list.forEach(({r,c})=>{curIdea.cells[r][c]=String(curIdea.cells[r][c]||'')+sym});save();render()}
+function selKey(r,c){return r+','+c}
+function selList(){if(selCells&&selCells.size)return[...selCells].map(k=>{const[r,c]=k.split(',').map(Number);return{r,c}}).sort((a,b)=>a.r-b.r||a.c-b.c);
+ return selCell?[selCell]:[{r:0,c:0}]}
+function selRangeText(){const l=selList();if(l.length<2)return cellRef(l[0].r,l[0].c);
+ const rs=l.map(x=>x.r),cs=l.map(x=>x.c),r1=Math.min(...rs),r2=Math.max(...rs),c1=Math.min(...cs),c2=Math.max(...cs);
+ return l.length==(r2-r1+1)*(c2-c1+1)?cellRef(r1,c1)+':'+cellRef(r2,c2):l.map(x=>cellRef(x.r,x.c)).join(', ')}
+function paintSel(){document.querySelectorAll('.ideaGrid td').forEach(x=>{const r=+x.dataset.r,c=+x.dataset.c;
+  x.classList.toggle('multiSel',selCells.has(selKey(r,c)));
+  x.classList.toggle('selCell',!!selCell&&selCell.r==r&&selCell.c==c)});
+ const ref=$('fxRef');if(ref&&!fxEdit)ref.textContent=selRangeText();
+ const bar=$('selBar');if(bar){const show=selCells.size>1||multiAdd;bar.classList.toggle('hide',!show);
+  const cnt=$('selCount');if(cnt)cnt.textContent=selCells.size;
+  const rng=$('selRange');if(rng)rng.textContent=selRangeText();
+  const tg=$('multiToggle');if(tg)tg.classList.toggle('on',multiAdd)}}
+function setSelRange(a,b,add){if(!add)selCells=new Set();
+ for(let r=Math.min(a.r,b.r);r<=Math.max(a.r,b.r);r++)for(let c=Math.min(a.c,b.c);c<=Math.max(a.c,b.c);c++)selCells.add(selKey(r,c));
+ selCell={r:b.r,c:b.c};selObj=null;paintSel()}
+function toggleMultiAdd(){multiAdd=!multiAdd;
+ if(multiAdd&&selCell&&!selCells.size)selCells.add(selKey(selCell.r,selCell.c));
+ if(!multiAdd&&selCells.size<=1)selCells=new Set();render()}
+function clearMultiSel(){selCells=new Set();multiAdd=false;render()}
+function cellStyleOf(r,c){return (curIdea.cellStyles&&curIdea.cellStyles[selKey(r,c)])||{}}
+function applySelStyle(patch){if(!curIdea.cellStyles)curIdea.cellStyles={};
+ selList().forEach(({r,c})=>{const k=selKey(r,c);curIdea.cellStyles[k]={...(curIdea.cellStyles[k]||{}),...patch}});
+ save();render()}
+function selBold(){const l=selList(),all=l.every(({r,c})=>cellStyleOf(r,c).bold);applySelStyle({bold:!all})}
+function selFill(v){applySelStyle({bg:v})}
+function selClear(){selList().forEach(({r,c})=>{curIdea.cells[r][c]=''});save();render()}
+function selCopy(){const l=selList(),rs=l.map(x=>x.r),cs=l.map(x=>x.c);
+ const r1=Math.min(...rs),r2=Math.max(...rs),c1=Math.min(...cs),c2=Math.max(...cs),set=new Set(l.map(x=>selKey(x.r,x.c)));
+ const rows=[];for(let r=r1;r<=r2;r++){const row=[];for(let c=c1;c<=c2;c++)row.push(set.has(selKey(r,c))?String(cellRaw(r,c)):'');rows.push(row.join('\t'))}
+ ideaClip={cells:rows.join('\n'),cell:rows.join('\n')};
+ try{navigator.clipboard.writeText(ideaClip.cells)}catch(_){}}
+function vIdeaEdit(){const idea=curIdea,ar=S.lang=='ar';if(toolTab=='insert')toolTab='format';
  if(!selCell)selCell={r:0,c:0};
  const tools={file:`<button class="sm" onclick="saveIdea()">💾 ${t('save')}</button>
    <button class="sm" onclick="pickFile(f=>importIdeaFile(f,${idea.id}),'.xlsx,.csv,.json,.txt,.pdf,image/*,.html')">${t('importFile')} (${t('inside')})</button>
@@ -1549,15 +1604,15 @@ function vIdeaEdit(){const idea=curIdea,ar=S.lang=='ar';
   cells:`<button class="sm" onclick="addRow()">+ ${ar?'صف':'Row'}</button><button class="sm" onclick="addCol()">+ ${ar?'عمود':'Column'}</button>
    <button class="sm" onclick="delRow()">${ar?'حذف صف':'Delete row'}</button><button class="sm" onclick="delCol()">${ar?'حذف عمود':'Delete column'}</button>
    <button class="sm" onclick="openCtx(event,selObj!=null?'obj':'cell')">⋮ ${ar?'قائمة':'Menu'}</button>
-   <span class="mut">${ar?'اكتب = في خلية عشان معادلة، مثال =SUM(A1:A5)':'Type = in a cell for a formula, e.g. =SUM(A1:A5)'}</span>`,
-  insert:`<button class="sm" onclick="addObj('circle')">⬤</button><button class="sm" onclick="addObj('rect')">⬛</button>
+   <button class="sm ${multiAdd?'on':''}" style="${multiAdd?'background:#7c3aed;color:#fff':''}" onclick="toggleMultiAdd()">☑ ${ar?'تحديد متعدد':'Multi-select'}</button>
+   <span class="mut">${ar?'اسحب على الخانات لتحديد أكتر من خانة، وفعّل «تحديد متعدد» عشان تزود خانات متفرقة بالضغط':'Drag across cells to select many; enable Multi-select to add separate cells by tapping'}</span>`,
+  format:`<button class="sm" onclick="addObj('circle')">⬤</button><button class="sm" onclick="addObj('rect')">⬛</button>
    <button class="sm" onclick="addObj('tri')">▲</button><button class="sm" onclick="addObj('star')">★</button>
    <button class="sm" onclick="addObj('text')">T ${t('text')}</button>
    <button class="sm" onclick="pickFile(f=>importIdeaFile(f,${idea.id}),'image/*')">${t('image')}</button>
    <button class="sm" onclick="pickFile(f=>importIdeaFile(f,${idea.id}),'.pdf')">${t('pdf')}</button>
    <button class="sm" onclick="pickFile(f=>importIdeaFile(f,${idea.id}),'.xlsx,.csv')">${t('table')}</button>
-   <span class="mut">${ar?'علامات:':'Symbols:'}</span>${symRow()}`,
-  format:`<input type="color" id="objColor" value="#c99700" style="width:52px;padding:2px">
+   <input type="color" id="objColor" value="#c99700" style="width:52px;padding:2px">
    <button class="sm" onclick="objProp('color')">🎨</button><button class="sm" onclick="objText()">✏️ T</button>
    <button class="sm" onclick="objSize(1.2)">➕</button><button class="sm" onclick="objSize(.8)">➖</button>
    <button class="sm" onclick="openCtx(event,selObj!=null?'obj':'cell')">⋮ ${ar?'قائمة':'Menu'}</button>
@@ -1565,45 +1620,165 @@ function vIdeaEdit(){const idea=curIdea,ar=S.lang=='ar';
    <span class="mut">${ar?'علامات:':'Symbols:'}</span>${symRow()}`,
   view:`<button class="sm" onclick="curIdea=null;render()">⬅ ${t('ideas')}</button>`};
  const cols=idea.cells[0]?idea.cells[0].length:0;
- $('app').innerHTML=`<div class="toolbar"><div class="tabs">${['file','cells','insert','format','view'].map(k=>
+ $('app').innerHTML=`<div class="toolbar"><div class="tabs">${['file','cells','format','view'].map(k=>
   `<button class="${toolTab==k?'on':''}" onclick="toolTab=toolTab=='${k}'?null:'${k}';render()">${t(k)}</button>`).join('')}
   <input value="${esc(idea.title)}" style="flex:1;min-width:120px" onchange="curIdea.title=this.value;save()"></div>
   ${toolTab?`<div class="tools">${tools[toolTab]}</div>`:''}
-  <div class="fxBar"><b>fx</b><span class="mut" id="fxRef">${cellRef(selCell.r,selCell.c)}</span>
-   <input id="fxInput" value="${esc(cellRaw(selCell.r,selCell.c))}" placeholder="=SUM(A1:A5)"
-    oninput="fxSuggest(this)" onkeydown="fxBarKey(event,this)" onblur="setTimeout(hideFxSug,200)">
-   <div class="fxSug hide" id="fxSug"></div></div></div>
+  <div class="fxBar"><b>fx</b><span class="mut" id="fxRef">${esc(selRangeText())}</span>
+   <input id="fxInput" value="${esc(fxEdit?fxEdit.value:cellRaw(selCell.r,selCell.c))}" placeholder="=SUM(A1:A5)" autocomplete="off"
+    onfocus="fxBarFocus(this)" oninput="fxBarInput(this)" onkeydown="fxBarKey(event,this)" onclick="fxCursor(this)" onkeyup="fxCursor(this)">
+   <button id="fxOk" class="fxOk ${fxEdit?'':'hide'}" onpointerdown="event.preventDefault();fxConfirm()" title="✓">✓</button>
+   <button id="fxCancel" class="fxCancel ${fxEdit?'':'hide'}" onpointerdown="event.preventDefault();fxCancel()" title="✗">✗</button>
+   <div class="fxSug hide" id="fxSug"></div></div>
+  <div class="fxOps ${fxEdit?'':'hide'}" id="fxOps"><button class="fxPickBtn" onpointerdown="event.preventDefault();fxPickMode()">👆 ${ar?'تحديد الخانات':'Pick cells'}</button><button class="fxMultiBtn ${fxMulti?'on':''}" id="fxMultiBtn" onpointerdown="event.preventDefault();fxToggleMulti()">＋ ${ar?'خانات متفرقة':'Separate cells'}</button>${['+','-','*','/','(',')',',',';',':','=','%','^'].map(op=>`<button onpointerdown="event.preventDefault();fxInsertText('${op}')">${op}</button>`).join('')}</div>
+  <div class="selBar ${(selCells.size>1||multiAdd)?'':'hide'}" id="selBar"><b>☑ ${ar?'تم تحديد':'Selected'} <span id="selCount">${selCells.size}</span> ${ar?'خانة':'cells'}</b><span class="mut" dir="ltr" id="selRange">${esc(selRangeText())}</span>
+   <button id="multiToggle" class="${multiAdd?'on':''}" onclick="toggleMultiAdd()">＋ ${ar?'زود خانات':'Add cells'}</button>
+   <button onclick="selBold()"><b>B</b> ${ar?'عريض':'Bold'}</button>
+   <input type="color" value="#ffe08a" title="${ar?'لون الخانات':'Cell color'}" onchange="selFill(this.value)">
+   <button onclick="selCopy()">📋 ${ar?'نسخ':'Copy'}</button>
+   <button onclick="selClear()" style="color:#c0392b">🧹 ${ar?'حذف المحتوى':'Clear'}</button>
+   <button onclick="clearMultiSel()">✗ ${ar?'إلغاء التحديد':'Clear selection'}</button></div></div>
  <div class="ideaWrap" id="wrap"><table class="ideaGrid"><tr><th></th>${Array.from({length:cols},(_,ci)=>`<th>${colName(ci)}</th>`).join('')}</tr>
- ${idea.cells.map((r,ri)=>`<tr><th>${ri+1}</th>${r.map((c,ci)=>{const d=cellDisplay(ri,ci);
-  return `<td contenteditable data-r="${ri}" data-c="${ci}" class="${selCell.r==ri&&selCell.c==ci?'selCell':''} ${String(d).startsWith('#')?'fxErr':''}"
-   title="${String(d).startsWith('#')?esc(fxErrorAr(d)):''}"
-   onfocus="cellFocus(${ri},${ci},this)" oninput="fxSuggest(this)" onblur="cellBlur(${ri},${ci},this)"
+ ${idea.cells.map((r,ri)=>`<tr><th>${ri+1}</th>${r.map((c,ci)=>{const editing=fxEdit&&fxEdit.r==ri&&fxEdit.c==ci;const d=editing?fxEdit.value:cellDisplay(ri,ci);
+  const st=cellStyleOf(ri,ci);
+  return `<td contenteditable data-r="${ri}" data-c="${ci}" style="${st.bg?'background:'+st.bg+';':''}${st.bold?'font-weight:800;':''}" class="${selCell.r==ri&&selCell.c==ci?'selCell':''} ${selCells.has(selKey(ri,ci))?'multiSel':''} ${editing?'fxEditing':''} ${!editing&&String(d).startsWith('#')?'fxErr':''}"
+   title="${!editing&&String(d).startsWith('#')?esc(fxErrorAr(d)):''}"
+   onfocus="cellFocus(${ri},${ci},this)" oninput="cellInput(${ri},${ci},this)" onkeydown="cellKey(event,${ri},${ci},this)" onblur="cellBlur(${ri},${ci},this)"
+   ondblclick="fxStart(${ri},${ci},String(cellRaw(${ri},${ci})),false)"
    oncontextmenu="return cellCtx(event,${ri},${ci})">${esc(d)}</td>`}).join('')}</tr>`).join('')}</table>
- ${idea.objs.map((o,i)=>objHtml(o,i)).join('')}</div><div id="ctxHost"></div>`;bindDrag();bindCells()}
-function bindCells(){document.querySelectorAll('.ideaGrid td').forEach(td=>{let timer=null,moved=false;
- td.onpointerdown=e=>{moved=false;clearTimeout(timer);timer=setTimeout(()=>{if(!moved)openCtx(e,'cell',+td.dataset.r,+td.dataset.c)},560)};
- td.onpointermove=()=>{moved=true;clearTimeout(timer)};
+ ${idea.objs.map((o,i)=>objHtml(o,i)).join('')}</div><div id="ctxHost"></div>`;bindDrag();bindCells();if(fxEdit)fxSync(false)}
+function bindCells(){document.querySelectorAll('.ideaGrid td').forEach(td=>{let timer=null;
+ td.onpointerdown=e=>{const r=+td.dataset.r,c=+td.dataset.c;
+  if(fxEdit&&!(fxEdit.r==r&&fxEdit.c==c)){e.preventDefault();
+   const add=fxMulti||e.shiftKey||e.ctrlKey||e.metaKey;
+   fxPickCell(r,c,false,add);
+   const mv=ev=>{const t=document.elementFromPoint(ev.clientX,ev.clientY);
+     const cell=t&&t.closest?t.closest('.ideaGrid td'):null;
+     if(cell&&fxEdit&&!(fxEdit.r==+cell.dataset.r&&fxEdit.c==+cell.dataset.c))fxPickCell(+cell.dataset.r,+cell.dataset.c,true,false)};
+   const up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);fxRefocus()};
+   document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+   return}
+  if(fxEdit)return;
+  const addMode=multiAdd||e.shiftKey||e.ctrlKey||e.metaKey;
+  const start={r,c},base=new Set(selCells);let dragging=false,moved=false;
+  clearTimeout(timer);timer=setTimeout(()=>{if(!dragging&&!moved)openCtx(e,'cell',r,c)},560);
+  const mv=ev=>{const t=document.elementFromPoint(ev.clientX,ev.clientY);
+    const cell=t&&t.closest?t.closest('.ideaGrid td'):null;if(!cell)return;
+    const cr=+cell.dataset.r,cc=+cell.dataset.c;
+    if(cr!=start.r||cc!=start.c){moved=true;clearTimeout(timer);
+     if(!dragging){dragging=true;document.body.classList.add('multiSelecting');
+      if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+      getSelection()&&getSelection().removeAllRanges()}
+     ev.preventDefault();
+     selCells=new Set(addMode?base:[]);
+     setSelRange(start,{r:cr,c:cc},true)}};
+  const up=ev=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+    clearTimeout(timer);document.body.classList.remove('multiSelecting');
+    if(dragging){ev.preventDefault();render()}
+    else if(addMode){e.preventDefault();
+     if(selCells.has(selKey(r,c))&&selCells.size>1)selCells.delete(selKey(r,c));else selCells.add(selKey(r,c));
+     selCell={r,c};selObj=null;render()}};
+  document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)};
  td.onpointerup=()=>clearTimeout(timer);td.onpointercancel=()=>clearTimeout(timer)})}
-function cellFocus(r,c,el){selCell={r,c};selObj=null;
- document.querySelectorAll('.ideaGrid td').forEach(x=>x.classList.toggle('selCell',+x.dataset.r==r&&+x.dataset.c==c));
- const raw=String(cellRaw(r,c));if(raw.trim().startsWith('='))el.innerText=raw;
- const fx=$('fxInput'),ref=$('fxRef');if(fx)fx.value=raw;if(ref)ref.textContent=cellRef(r,c);
+/* ---- Excel-like formula editing: type =, pick function, tap/drag cells to insert refs ---- */
+function fxTd(r,c){return document.querySelector(`.ideaGrid td[data-r="${r}"][data-c="${c}"]`)}
+function fxStart(r,c,value,focusBar){if(!String(value).trim().startsWith('='))return false;
+ if(fxEdit&&fxEdit.r==r&&fxEdit.c==c){fxEdit.value=value;fxSync(focusBar);return true}
+ fxEdit={r,c,orig:String(cellRaw(r,c)),value:String(value),
+  cursor:String(value).length-(String(value).trimEnd().endsWith(')')&&String(value).length>1?1:0),lastRef:null};
+ selCell={r,c};selObj=null;fxSync(focusBar);return true}
+function fxRefocus(){const fx=$('fxInput');if(fx&&fxEdit){fx.focus();
+ try{fx.setSelectionRange(fxEdit.cursor,fxEdit.cursor)}catch(e){}}}
+function fxSync(focusBar){if(!fxEdit)return;document.body.classList.add('fxPicking');const fx=$('fxInput'),ref=$('fxRef');
+ if(fx){if(fx.value!==fxEdit.value)fx.value=fxEdit.value;
+  if(focusBar)fxRefocus();
+  else if(document.activeElement===fx){try{fx.setSelectionRange(fxEdit.cursor,fxEdit.cursor)}catch(e){}}}
+ if(ref)ref.textContent=cellRef(fxEdit.r,fxEdit.c);
+ ['fxOk','fxCancel','fxOps'].forEach(id=>{const el=$(id);if(el)el.classList.remove('hide')});
+ const td=fxTd(fxEdit.r,fxEdit.c);
+ if(td){td.classList.add('fxEditing');if(td.innerText!==fxEdit.value)td.innerText=fxEdit.value}
+ fxHighlight();fxSuggest()}
+function fxHighlight(){document.querySelectorAll('.ideaGrid td').forEach(x=>{
+  x.classList.remove('fxRef0','fxRef1','fxRef2','fxRef3','fxRef4','fxRef5')});
+ if(!fxEdit)return;let idx=0;
+ for(const m of fxEdit.value.toUpperCase().matchAll(/([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?/g)){
+  const after=fxEdit.value[m.index+m[0].length];if(after=='(')continue;
+  const r1=+m[2]-1,c1=colIdx(m[1]),r2=m[3]?+m[4]-1:r1,c2=m[3]?colIdx(m[3]):c1,cls='fxRef'+(idx++%6);
+  for(let r=Math.min(r1,r2);r<=Math.max(r1,r2);r++)for(let c=Math.min(c1,c2);c<=Math.max(c1,c2);c++){
+   const td=fxTd(r,c);if(td)td.classList.add(cls)}}}
+function fxToggleMulti(){fxMulti=!fxMulti;const b=$('fxMultiBtn');if(b)b.classList.toggle('on',fxMulti);
+ if(fxEdit)fxEdit.lastRef=null;fxPickMode()}
+function fxPickMode(){if(!fxEdit)return;if(document.activeElement)document.activeElement.blur();
+ const w=$('wrap');if(w)w.scrollIntoView({block:'start',behavior:'smooth'});fxSync(false)}
+function fxInsertText(text){if(!fxEdit)return;const cur=fxEdit.cursor;
+ fxEdit.value=fxEdit.value.slice(0,cur)+text+fxEdit.value.slice(cur);
+ fxEdit.cursor=cur+text.length;fxEdit.lastRef=null;fxSync(true)}
+function fxPickCell(r,c,dragging,add){if(!fxEdit||(fxEdit.r==r&&fxEdit.c==c))return;
+ const lr=fxEdit.lastRef;
+ if(add&&!dragging&&lr){fxEdit.lastRef=null;
+  const before=fxEdit.value.slice(0,fxEdit.cursor);
+  if(!/[,;(+\-*/^%<>=]$/.test(before.trimEnd())){fxEdit.value=before+','+fxEdit.value.slice(fxEdit.cursor);fxEdit.cursor++}}
+ if(!add&&lr&&fxEdit.cursor===lr.end){
+  const ref=(lr.ar==r&&lr.ac==c)?cellRef(r,c):cellRef(lr.ar,lr.ac)+':'+cellRef(r,c);
+  fxEdit.value=fxEdit.value.slice(0,lr.start)+ref+fxEdit.value.slice(lr.end);
+  fxEdit.cursor=lr.start+ref.length;fxEdit.lastRef={start:lr.start,end:fxEdit.cursor,ar:lr.ar,ac:lr.ac};
+ }else{const ref=cellRef(r,c),cur=fxEdit.cursor;
+  fxEdit.value=fxEdit.value.slice(0,cur)+ref+fxEdit.value.slice(cur);
+  fxEdit.cursor=cur+ref.length;fxEdit.lastRef={start:cur,end:fxEdit.cursor,ar:r,ac:c}}
+ fxSync(false)}
+function fxConfirm(){if(!fxEdit)return;const{r,c}=fxEdit;let value=fxEdit.value;
+ const open=(value.match(/\(/g)||[]).length-(value.match(/\)/g)||[]).length;
+ if(open>0)value+=')'.repeat(open);fxEdit=null;fxMulti=false;document.body.classList.remove('fxPicking');hideFxSug();
+ curIdea.cells[r][c]=value;selCell={r,c};save();render()}
+function fxCancel(){if(!fxEdit)return;const{r,c}=fxEdit;fxEdit=null;fxMulti=false;document.body.classList.remove('fxPicking');hideFxSug();selCell={r,c};render()}
+function fxCursor(el){if(fxEdit&&el.selectionStart!=null)fxEdit.cursor=el.selectionStart}
+function fxBarFocus(el){const raw=String(cellRaw(selCell.r,selCell.c));
+ if(raw.trim().startsWith('=')){fxStart(selCell.r,selCell.c,raw,false);
+  if(fxEdit&&el.selectionStart!=null&&el.selectionStart>0)fxEdit.cursor=el.selectionStart}
+ else if(el.value.trim().startsWith('='))fxStart(selCell.r,selCell.c,el.value,false)}
+function fxBarInput(el){const v=el.value;
+ if(v.trim().startsWith('=')){if(!fxEdit)fxStart(selCell.r,selCell.c,v,false);
+  if(fxEdit){fxEdit.value=v;fxEdit.cursor=el.selectionStart??v.length;fxEdit.lastRef=null;fxSync(false)}}
+ else{if(fxEdit)fxEdit=null;hideFxSug()}}
+function cellCaret(el){const sel=getSelection();if(!sel.rangeCount)return el.innerText.length;
+ const rg=sel.getRangeAt(0);if(!el.contains(rg.startContainer))return el.innerText.length;
+ const pre=rg.cloneRange();pre.selectNodeContents(el);pre.setEnd(rg.startContainer,rg.startOffset);
+ return pre.toString().length}
+function cellInput(r,c,el){const v=el.innerText.replace(/\n+$/,'');
+ if(v.trim().startsWith('=')){if(!fxEdit)fxStart(r,c,v,false);
+  if(fxEdit&&fxEdit.r==r&&fxEdit.c==c){fxEdit.value=v;fxEdit.cursor=cellCaret(el);fxEdit.lastRef=null;fxSync(false)}}
+ else if(fxEdit&&fxEdit.r==r&&fxEdit.c==c){fxEdit=null;hideFxSug()}}
+function cellKey(e,r,c,el){if(e.key=='Enter'){e.preventDefault();
+   if(fxEdit&&fxEdit.r==r&&fxEdit.c==c)fxConfirm();else el.blur()}
+ if(e.key=='Escape'&&fxEdit){e.preventDefault();fxCancel()}}
+function cellFocus(r,c,el){if(fxEdit&&!(fxEdit.r==r&&fxEdit.c==c))return;
+ selCell={r,c};selObj=null;
+ if(!multiAdd&&selCells.size>1&&!selCells.has(selKey(r,c)))selCells=new Set();
+ if(multiAdd)selCells.add(selKey(r,c));
+ paintSel();
+ const raw=String(cellRaw(r,c));if(raw.trim().startsWith('=')&&!fxEdit)el.innerText=raw;
+ const fx=$('fxInput'),ref=$('fxRef');if(fx&&!fxEdit)fx.value=raw;if(ref)ref.textContent=selRangeText();
  if(String(cellDisplay(r,c)).startsWith('#'))el.title=fxErrorAr(cellDisplay(r,c))}
-function cellBlur(r,c,el){hideFxSug();const v=el.innerText.replace(/\n+$/,'');
+function cellBlur(r,c,el){if(fxEdit)return;hideFxSug();const v=el.innerText.replace(/\n+$/,'');
  if(v!==String(cellRaw(r,c))){curIdea.cells[r][c]=v;save();render()}}
-function fxBarKey(e,el){if(e.key=='Enter'){e.preventDefault();curIdea.cells[selCell.r][selCell.c]=el.value;save();hideFxSug();render()}
- if(e.key=='Escape')hideFxSug()}
+function fxBarKey(e,el){if(e.key=='Enter'){e.preventDefault();
+   if(fxEdit)fxConfirm();else{curIdea.cells[selCell.r][selCell.c]=el.value;save();hideFxSug();render()}}
+ if(e.key=='Escape'){e.preventDefault();if(fxEdit)fxCancel();else hideFxSug()}}
 function hideFxSug(){const s=$('fxSug');if(s)s.classList.add('hide')}
-function fxSuggest(el){const v=(el.value!==undefined?el.value:el.innerText)||'';const box=$('fxSug');if(!box)return;
+function fxSuggest(){const box=$('fxSug');if(!box||!fxEdit){hideFxSug();return}
+ const v=fxEdit.value.slice(0,fxEdit.cursor);
  if(!v.trim().startsWith('=')){hideFxSug();return}
- const m=v.match(/([A-Za-z؀-ۿ]*)$/);const prefix=(m?m[1]:'').toUpperCase();
+ const m=v.match(/([A-Za-z؀-ۿ]+)$/);const prefix=m?m[1].toUpperCase():'';
+ if(!prefix&&!/[=,;+\-*/^%<>&]$/.test(v.trimEnd())){hideFxSug();return}
  const list=FX_FUNCS.filter(([n])=>n.startsWith(prefix));
  if(!list.length){hideFxSug();return}
- box.innerHTML=list.map(([n,d])=>`<button onmousedown="event.preventDefault();fxInsert('${n}')"><b dir="ltr">${n}(</b><small>${S.lang=='ar'?d:''}</small></button>`).join('');
- box.classList.remove('hide')}
-function fxInsert(name){const fx=$('fxInput');let v=fx?fx.value:'=';
- v=v.replace(/([A-Za-z؀-ۿ]*)$/,name+'(');if(fx){fx.value=v;fx.focus()}
- curIdea.cells[selCell.r][selCell.c]=v;save();hideFxSug()}
+ box.innerHTML=list.map(([n,d])=>`<button onpointerdown="event.preventDefault();fxInsert('${n}')"><b dir="ltr">${n}(</b><small>${S.lang=='ar'?d:''}</small></button>`).join('');
+ box.classList.remove('hide');
+ const br=box.getBoundingClientRect();if(br.top<0||br.bottom>innerHeight)box.scrollIntoView({block:'nearest'})}
+function fxInsert(name){if(!fxEdit)return;const before=fxEdit.value.slice(0,fxEdit.cursor);
+ const replaced=before.replace(/([A-Za-z؀-ۿ]*)$/,name+'(');
+ fxEdit.value=replaced+fxEdit.value.slice(fxEdit.cursor);
+ fxEdit.cursor=replaced.length;fxEdit.lastRef=null;hideFxSug();fxSync(false);fxPickMode()}
 function objHtml(o,i){const base=`left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;z-index:${10+i}`;
  if(o.kind=='image')return `<img class="obj ${selObj==i?'sel':''} ${o.locked?'locked':''}" data-i="${i}" src="${o.src}" style="${base};object-fit:contain">`;
  if(o.kind=='pdf')return `<div class="obj ${selObj==i?'sel':''} ${o.locked?'locked':''}" data-i="${i}" style="${base};background:#fee;border:2px solid #c00;border-radius:10px">📄 PDF<br>${esc(o.name||'')}</div>`;
@@ -1622,8 +1797,8 @@ function bindDrag(){document.querySelectorAll('.obj').forEach(el=>{let timer=nul
   el.onpointerup=ev=>{clearTimeout(timer);save();if(!moved&&wasSel)openCtx(ev,'obj')}};
  el.oncontextmenu=e=>{e.preventDefault();selObj=+el.dataset.i;openCtx(e,'obj');return false};
  el.ondblclick=()=>objText()})}
-function cellCtx(e,r,c){e.preventDefault();selCell={r,c};selObj=null;openCtx(e,'cell',r,c);return false}
-function openCtx(e,kind,r,c){if(kind=='cell'&&r!=null)selCell={r,c};
+function cellCtx(e,r,c){e.preventDefault();if(!selCells.has(selKey(r,c))){selCell={r,c};if(!multiAdd)selCells=new Set()}selObj=null;openCtx(e,'cell',r,c);return false}
+function openCtx(e,kind,r,c){if(kind=='cell'&&r!=null&&!selCells.has(selKey(r,c)))selCell={r,c};
  const ar=S.lang=='ar',host=$('ctxHost');if(!host)return;
  const x=Math.min(e.clientX||60,innerWidth-215),y=Math.min(e.clientY||120,innerHeight-360);
  let items='';
@@ -1636,14 +1811,18 @@ function openCtx(e,kind,r,c){if(kind=='cell'&&r!=null)selCell={r,c};
   <button onclick="ctxAct('back')">⬇ ${ar?'تأخير':'Send backward'}</button>
   <button onclick="ctxAct('lock')">${o.locked?'🔓 '+(ar?'فتح القفل':'Unlock'):'🔒 '+(ar?'قفل':'Lock')}</button><hr>
   <button class="danger" onclick="ctxAct('del')">🗑️ ${ar?'حذف':'Delete'}</button>`}
- else{const{r:rr,c:cc}=selCell;const d=cellDisplay(rr,cc);
+ else{const{r:rr,c:cc}=selCell;const d=cellDisplay(rr,cc);const multi=selCells.size>1;
   items=`${String(d).startsWith('#')?`<button onclick="closeCtx()">⚠ ${esc(d)} — ${esc(fxErrorAr(d))}</button><hr>`:''}
+  ${multi?`<button onclick="closeCtx()">☑ ${ar?'تم تحديد':'Selected'} ${selCells.size} ${ar?'خانة':'cells'} — <span dir="ltr">${esc(selRangeText())}</span></button><hr>`:''}
   <button onclick="ctxAct('editCell')">✏️ ${ar?'تعديل':'Edit'} ${cellRef(rr,cc)}</button>
-  <button onclick="ctxAct('copyCell')">📋 ${ar?'نسخ':'Copy'}</button>
+  <button onclick="ctxAct('copyCell')">📋 ${ar?'نسخ':'Copy'}${multi?' ('+selCells.size+')':''}</button>
   <button onclick="ctxAct('pasteCell')">📥 ${ar?'لصق':'Paste'}</button>
+  <button onclick="ctxAct('boldCells')"><b>B</b> ${ar?'عريض':'Bold'}${multi?' ('+selCells.size+')':''}</button>
+  <div class="ctxColor">🎨 ${ar?'لون الخانات':'Cell color'}<input type="color" value="#ffe08a" onchange="closeCtx();selFill(this.value)"></div>
+  <button onclick="ctxAct('multiToggle')">☑ ${multiAdd?(ar?'إيقاف التحديد المتعدد':'Stop multi-select'):(ar?'تحديد متعدد — زود خانات':'Multi-select — add cells')}</button>
   <button onclick="ctxAct('addRow')">➕ ${ar?'إضافة صف':'Add row'}</button>
   <button onclick="ctxAct('addCol')">➕ ${ar?'إضافة عمود':'Add column'}</button><hr>
-  <button class="danger" onclick="ctxAct('clearCell')">🧹 ${ar?'حذف المحتوى':'Clear content'}</button>
+  <button class="danger" onclick="ctxAct('clearCell')">🧹 ${ar?'حذف المحتوى':'Clear content'}${multi?' ('+selCells.size+')':''}</button>
   <button class="danger" onclick="ctxAct('delRow')">🗑️ ${ar?'حذف الصف':'Delete row'}</button>
   <button class="danger" onclick="ctxAct('delCol')">🗑️ ${ar?'حذف العمود':'Delete column'}</button>`}
  host.innerHTML=`<div class="ctxMenu" style="left:${Math.max(6,x)}px;top:${Math.max(6,y)}px">${items}</div>`;
@@ -1661,10 +1840,12 @@ function ctxAct(a){closeCtx();const ar=S.lang=='ar';
  if(a=='lock'){const o=curIdea.objs[selObj];o.locked=!o.locked;save();render();return}
  const{r,c}=selCell;
  if(a=='editCell'){const td=document.querySelector(`.ideaGrid td[data-r="${r}"][data-c="${c}"]`);if(td){td.focus();document.execCommand&&document.execCommand('selectAll')}return}
- if(a=='copyCell'){ideaClip={cell:String(cellRaw(r,c))};try{navigator.clipboard.writeText(ideaClip.cell)}catch(_){}return}
+ if(a=='copyCell'){if(selCells.size>1){selCopy()}else{ideaClip={cell:String(cellRaw(r,c))};try{navigator.clipboard.writeText(ideaClip.cell)}catch(_){}}return}
+ if(a=='boldCells'){selBold();return}
+ if(a=='multiToggle'){toggleMultiAdd();return}
  if(a=='pasteCell'){if(ideaClip&&ideaClip.cell!==undefined)curIdea.cells[r][c]=ideaClip.cell;
   else if(ideaClip)curIdea.cells[r][c]=ideaClip.text||'';save();render();return}
- if(a=='clearCell'){curIdea.cells[r][c]='';save();render();return}
+ if(a=='clearCell'){selClear();return}
  if(a=='addRow'){addRow();return}if(a=='addCol'){addCol();return}
  if(a=='delRow'){delRow();return}if(a=='delCol'){delCol();return}}
 function addObj(kind){curIdea.objs.push({kind,x:60,y:60,w:kind=='text'?160:110,h:kind=='text'?44:110,color:'#c99700',text:kind=='text'?(S.lang=='ar'?'اكتب هنا':'Write here'):''});selObj=curIdea.objs.length-1;save();render()}
@@ -1672,9 +1853,9 @@ function setCell(r,c,v){curIdea.cells[r][c]=v;save()}
 function addRow(){curIdea.cells.push(Array(curIdea.cells[0].length).fill(''));save();render()}
 function addCol(){curIdea.cells.forEach(r=>r.push(''));save();render()}
 function delRow(){if(curIdea.cells.length<=1)return;curIdea.cells.splice(selCell?selCell.r:curIdea.cells.length-1,1);
- if(selCell)selCell.r=Math.min(selCell.r,curIdea.cells.length-1);save();render()}
+ if(selCell)selCell.r=Math.min(selCell.r,curIdea.cells.length-1);selCells=new Set();save();render()}
 function delCol(){if(!curIdea.cells[0]||curIdea.cells[0].length<=1)return;const c=selCell?selCell.c:curIdea.cells[0].length-1;
- curIdea.cells.forEach(r=>r.splice(c,1));if(selCell)selCell.c=Math.min(selCell.c,curIdea.cells[0].length-1);save();render()}
+ curIdea.cells.forEach(r=>r.splice(c,1));if(selCell)selCell.c=Math.min(selCell.c,curIdea.cells[0].length-1);selCells=new Set();save();render()}
 function saveIdea(){save();alert('💾 ✓')}
 function objProp(){if(selObj==null)return;curIdea.objs[selObj].color=$('objColor').value;save();render()}
 function objText(){if(selObj==null)return;const o=curIdea.objs[selObj];const v=prompt(t('text'),o.text||'');if(v!=null){o.text=v;save();render()}}
