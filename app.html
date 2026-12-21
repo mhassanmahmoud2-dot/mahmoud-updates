@@ -411,6 +411,68 @@ body.dark .whitePage{background:#fff;color:#222}
 .ctxMenu .fontRow{display:flex;flex-wrap:wrap;gap:4px;padding:4px}.ctxMenu .fontRow button{width:auto;flex:1 1 30%;justify-content:center;border:1px solid var(--line);font-size:14px;padding:7px 4px}
 .txtBar .subRow,.xlBar .subRow{flex-basis:100%;display:flex;flex-wrap:wrap;gap:3px}
 .txtBar .subRow button,.xlBar .subRow button{border:1px solid #ddd}
+
+/* ===== English Training build 10 ===== */
+.egCard{border-top-color:#2563eb!important}
+.egHero{border-top-color:#2563eb!important}
+.egStats{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px;margin-bottom:8px}
+.egWod{background:var(--inner);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.egSay{padding:4px 9px!important;border-radius:999px!important;font-size:15px}
+.egTabs{display:flex;gap:8px;margin:12px 0}
+.egTabs button{flex:1;padding:12px 6px;border-radius:16px;font-weight:800;font-size:16px;background:var(--card);border:1.5px solid var(--line)}
+.egTabs button.on{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border-color:transparent}
+.egLevels{display:flex;gap:6px;margin:12px 0}
+.egLevels button{flex:1;padding:10px 2px;border-radius:14px;font-weight:800;background:var(--card);border:1.5px solid var(--line);line-height:1.5}
+.egLevels button.on{background:#2563eb;color:#fff;border-color:transparent}
+.egLessonRow{padding:8px 0;border-bottom:1px solid var(--line)}
+.egStages{display:flex;gap:6px;margin:12px 0}
+.egStages span{flex:1;text-align:center;padding:9px 2px;border-radius:12px;background:var(--inner);font-weight:700;font-size:14px}
+.egStages span.on{background:#2563eb;color:#fff}
+.egStages span.done{background:#d9f5e8;color:#0a7a55}
+body.dark .egStages span.done{background:#0d2b21;color:#5ee0b8}
+.egPattern{background:var(--inner);border-radius:12px;padding:12px;font-weight:800;font-size:17px;text-align:center}
+.egVocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.egVocabCard{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:14px;background:var(--inner);border:1.5px solid var(--line);text-align:center}
+.egVocabCard b{font-size:17px}
+.egSent{padding:10px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.9}
+.egWord{cursor:pointer;border-bottom:1px dotted #2563eb;padding:0 1px}
+.egWord:active{background:#dbeafe;border-radius:4px}
+.egWordInfo{background:#dbeafe;color:#1e3a5f;border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:700}
+body.dark .egWordInfo{background:#12294d;color:#cfe4ff}
+.egQ{font-size:18px;font-weight:800;margin-bottom:8px}
+.egPrompt{font-size:21px;font-weight:700;line-height:1.8;margin:8px 0}
+.egOpts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.egOpt{padding:13px 14px;border-radius:14px;background:var(--inner);border:1.5px solid var(--line);font-size:17px;font-weight:700;text-align:start;width:100%}
+.egOpt.ok{background:#d9f5e8;border-color:#0a9d6e;color:#065f46}
+.egOpt.bad{background:#fde2e2;border-color:#d64545;color:#7f1d1d}
+.egOpt.sel{border-color:#2563eb;box-shadow:0 0 0 2px #93c5fd}
+body.dark .egOpt.ok{background:#0d2b21;color:#5ee0b8}
+body.dark .egOpt.bad{background:#3a1414;color:#fca5a5}
+.egFeed{margin-top:14px;padding:12px;border-radius:14px;font-weight:800;font-size:17px}
+.egFeed.ok{background:#d9f5e8;color:#065f46}
+.egFeed.bad{background:#fde2e2;color:#7f1d1d}
+body.dark .egFeed.ok{background:#0d2b21;color:#5ee0b8}
+body.dark .egFeed.bad{background:#3a1414;color:#fca5a5}
+.egNext{width:100%;margin-top:14px;padding:14px;font-size:17px}
+.egChips{display:flex;flex-wrap:wrap;gap:8px}
+.egChip{padding:10px 14px;border-radius:999px;background:var(--inner);border:1.5px solid var(--line);font-weight:700;font-size:16px}
+.egChip.on{background:#2563eb;color:#fff;border-color:transparent}
+.egBuilt{min-height:52px;border:2px dashed var(--line);border-radius:14px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.egMatch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.egMatch>div{display:flex;flex-direction:column;gap:8px}
+.egBarRow{display:flex;align-items:center;gap:10px;margin:7px 0}
+.egBarRow span{flex:0 0 74px;font-weight:700}
+.egBarRow .prog{flex:1}
+.egSkillBars{margin:10px 0}
+.egTool{cursor:pointer}
+.egFlash{text-align:center;padding:34px 16px;cursor:pointer}
+.egLine{padding:10px 12px;border-radius:16px;background:var(--inner);margin:8px 0;max-width:92%}
+.egLine.me{background:#dbeafe;margin-inline-start:auto}
+body.dark .egLine.me{background:#12294d}
+.egWeek{display:flex;gap:6px;margin-top:12px}
+.egDay{flex:1;text-align:center;padding:8px 0;border-radius:10px;background:var(--inner);font-weight:800;color:var(--mut)}
+.egDay.on{background:#2563eb;color:#fff}
+.egSearchRes{margin-top:10px;display:flex;flex-direction:column;gap:6px}
 </style></head><body>
 <header><img id="ava" alt=""><h1>MY</h1><div class="sp"></div>
 <button class="toggleBtn" onclick="goSettings()" id="settingsBtn" title="الإعدادات">⚙️ الإعدادات</button>
@@ -422,7 +484,7 @@ body.dark .whitePage{background:#fff;color:#222}
 <div id="toastHost" aria-live="polite"></div><div id="dialogHost"></div>
 <input type="file" id="filePick" class="hide">
 <script>
-const BUILD=9;
+const BUILD=10;
 const UPDATE_URL="https://raw.githubusercontent.com/mhassanmahmoud2-dot/mahmoud-updates/main/version.json";
 const APK_URL="https://raw.githubusercontent.com/mhassanmahmoud2-dot/mahmoud-updates/main/mahmoud.apk";
 const AVATAR="data:image/jpeg;base64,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";
@@ -567,7 +629,7 @@ function vHome(){const mk=monthKey(),sar=monthStats('SAR',mk),egp=monthStats('EG
  const accItems=S.accounts.map(a=>({l:a.name+' — '+money(accountStats(a,mk).remain,a.curr),v:accountStats(a,mk).remain}));
  const debtMeSar=debtSum('me','SAR'),debtMeEgp=debtSum('me','EGP'),debtBySar=debtSum('by','SAR'),debtByEgp=debtSum('by','EGP');
  const budSar=+S.budget.SAR||0,budEgp=+S.budget.EGP||0;
- const engPct=Math.round(S.eng.done.length/24*100);
+ const engPct=Math.round(S.eng.done.length/ENG_TOTAL*100);
  const goldSar=[24,22,21,18].map(c=>(+p.goldSar24||0)*c/24),goldEgp=[24,22,21,18].map(c=>(+p.goldEgp24||0)*c/24);
  $('app').innerHTML=`<div class="hero"><div class="heroRow"><div class="heroNameWrap"><h2 class="heroName">${esc(prof().name||'MY')}</h2></div><div class="avaWrap"><div class="avaClip shape-${profStyle(prof()).shape}" style="${avaWrapStyle(prof())}"><img class="${filterCls(profStyle(prof()).filter)}" style="${avaImgStyle(prof())}" src="${avaSrc(prof())}" alt=""></div>${shapeFrame(profStyle(prof()).shape,profStyle(prof()).ring)}</div></div><div class="heroDivider"><span>◆</span></div><div class="welcome">${t('welcome')}</div></div>${updBanner()}${apkBanner()}${bankBanner()}
  <div class="dash">
@@ -601,7 +663,7 @@ function vHome(){const mk=monthKey(),sar=monthStats('SAR',mk),egp=monthStats('EG
   <div class="chartBox"><div class="chartTitle">📊 ${t('ideas')}</div>${dashBars(months.map(x=>({l:mLab(x),v:S.ideas.filter(i=>monthKey(new Date(i.id).toISOString())==x).length})),'vio')}</div></section>
 
  <section class="card" onclick="go('english')"><div class="dashHead"><b>🇬🇧 ${t('english')}</b></div>
-  <div class="donutWrap"><div class="donut" style="--p:${engPct};--dc:#2563eb"><i>${fmt(engPct)}%</i></div><div class="dashSmall"><b>${fmt(S.eng.done.length)}/24 ${t('lessons')}</b><br>${t('today')}: ${fmt(S.eng.goal)} ${t('minutes')}<br>${t('progress')}: ${fmt(S.eng.minutes||0)} ${t('minutes')}</div></div>
+  <div class="donutWrap"><div class="donut" style="--p:${engPct};--dc:#2563eb"><i>${fmt(engPct)}%</i></div><div class="dashSmall"><b>${fmt(S.eng.done.length)}/${ENG_TOTAL} ${t('lessons')}</b><br>${t('today')}: ${fmt(S.eng.goal)} ${t('minutes')}<br>${t('progress')}: ${fmt(S.eng.minutes||0)} ${t('minutes')}</div></div>
   <div class="chartBox"><div class="chartTitle">📊 ${t('progress')}</div>${dashHBars([{l:t('lessons'),v:engPct},{l:t('today'),v:S.eng.goal?Math.min(100,(S.eng.minutes||0)/S.eng.goal*100):0}],'blue')}</div></section>
  </div></div>`;requestAnimationFrame(scrollLineCharts)}
 
@@ -753,10 +815,10 @@ function chIdeaAnswer(){
  return h;
 }
 function chEnglishAnswer(){
- const ar=S.lang=='ar',done=(S.eng&&S.eng.done)||[],pct=Math.round(done.length/24*100);
- let next='';try{const ni=LESSONS.findIndex((_,i)=>!done.includes(i));if(ni>=0)next=LESSONS[ni][0]}catch(e){}
+ const ar=S.lang=='ar',done=(S.eng&&S.eng.done)||[],pct=Math.round(done.length/ENG_TOTAL*100);
+ let next='';try{const nl=ENG_LESSONS.find(l=>!done.includes(l.id));if(nl)next=ar?nl.titleAr:nl.titleEn}catch(e){}
  return `<b>🇬🇧 ${t('english')}</b>`+chTable([ar?'البند':'Item',ar?'القيمة':'Value'],[
-  [t('progress'),fmt(done.length)+'/24 ('+fmt(pct)+'%)'],
+  [t('progress'),fmt(done.length)+'/'+ENG_TOTAL+' ('+fmt(pct)+'%)'],
   [ar?'دقائق التدريب':'Minutes',fmt((S.eng&&S.eng.minutes)||0)],
   [t('today'),fmt((S.eng&&S.eng.goal)||30)+' '+t('minutes')],
   ...(next?[[ar?'الدرس الجاي':'Next lesson',esc(next)]]:[])]);
@@ -2148,23 +2210,524 @@ function exportIdea(kind){syncTable();const i=curIdea,name=i.title||'idea';if(!i
    x.fillStyle='#222';if(o.text)x.fillText(o.text,o.x+6,o.y+24)});
   const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=name+'.png';a.click()}}
 /* ---- English ---- */
-const LESSONS=[["Greetings","Hello, my name is Mahmoud.","hello = مرحبا, name = اسم"],["Numbers & Time","I start work at eight.","eight = ثمانية, work = عمل"],["Family & Home","I live with my family.","live = أعيش, family = عائلة"],["Food & Shopping","How much is this?","how much = بكم, price = سعر"],["Daily Routine","I wake up early every day.","wake up = أستيقظ, early = مبكرا"],["Weather & Travel","I travel to Riyadh tomorrow.","travel = أسافر, tomorrow = غدا"],["At Work","I prepare shop drawings.","prepare = أجهز, drawing = رسم"],["Tools & Computer","I use AutoCAD and Revit.","use = أستخدم, computer = كمبيوتر"],["Fire Protection Words","The sprinkler protects the building.","sprinkler = رشاش, protect = يحمي"],["Pipes & Valves","Check the valve and the pipe.","valve = محبس, pipe = ماسورة"],["Asking Questions","Can you send me the file?","send = يرسل, file = ملف"],["Past Tense","We finished the drawing yesterday.","finished = أنهينا, yesterday = أمس"],["Future Plans","We will finish next week.","will = سوف, next week = الأسبوع القادم"],["Meetings","Let us discuss the coordination.","discuss = نناقش, coordination = تنسيق"],["Emails","Please find the attached file.","attached = مرفق, please = من فضلك"],["Phone Calls","Can I call you later?","call = يتصل, later = لاحقا"],["Problems & Solutions","There is a clash here.","clash = تعارض, solution = حل"],["Reports","The report is ready today.","report = تقرير, ready = جاهز"],["Interview 1","I have seven years of experience.","experience = خبرة, years = سنوات"],["Interview 2","I work in fire protection drafting.","drafting = رسم هندسي"],["BIM Words","The model has worksets and families.","model = نموذج, family = عائلة ريفيت"],["Schedules & Sheets","Export the schedule to Excel.","schedule = جدول, sheet = لوحة"],["Safety at Site","Wear your helmet and vest.","helmet = خوذة, vest = سترة"],["Professional Talk","Thank you for your time.","thank you = شكرا, time = وقت"]];
-let curLesson=null;
-function vEnglish(){if(curLesson!=null)return vLesson();
- const next=LESSONS.findIndex((_,i)=>!S.eng.done.includes(i));
- $('app').innerHTML=`<h2>🇬🇧 ${t('english')}</h2>${updBanner()}
- <div class="card"><b>${t('progress')}: ${S.eng.done.length}/24</b><div class="prog"><i style="width:${S.eng.done.length/24*100}%"></i></div>
- <div class="row" style="margin-top:8px"><label>${t('today')}</label><input type="number" value="${S.eng.goal}" onchange="S.eng.goal=+this.value||30;save()"><span class="fix">${t('minutes')}</span>
- <button class="pri" onclick="curLesson=${next<0?0:next};render()">${t('start')}</button></div></div>
- ${LESSONS.map((l,i)=>`<div class="card row"><span>${S.eng.done.includes(i)?'✅':'⬜'} ${i+1}. ${l[0]}</span><button class="fix" onclick="curLesson=${i};render()">${t('start')}</button></div>`).join('')}`}
-function vLesson(){const l=LESSONS[curLesson];
- $('app').innerHTML=`<div class="card"><h2>${curLesson+1}. ${l[0]}</h2>
- <p style="font-size:20px" dir="ltr">${l[1]}</p><p>${l[2]}</p>
- <button onclick="speak('${l[1].replace(/'/g,"")}')">🔊</button>
- <div class="row" style="margin-top:10px"><button class="pri" onclick="finishLesson()">${t('done')}</button>
- <button onclick="curLesson=null;render()">⬅ ${t('lessons')}</button></div></div>`}
-function speak(s){try{const u=new SpeechSynthesisUtterance(s);u.lang='en-US';speechSynthesis.speak(u)}catch(e){}}
-function finishLesson(){if(!S.eng.done.includes(curLesson))S.eng.done.push(curLesson);S.eng.minutes+=S.eng.goal;save();curLesson=null;render()}
+/* ===== English Training (build 10): original curriculum A1-C1 =====
+   Unit tuple: [level, unitAr, unitEn, grammarAr, grammarEn, pattern,
+                "en=ar|en=ar...", "English sentence~الترجمة|..."] */
+const ENG_UNITS=[
+['A1','التعارف والتحية','Greetings & Introductions','فعل be: مع I نستخدم am، ومع he/she/it نستخدم is، ومع you/we/they نستخدم are. للسؤال نبدل الترتيب: Are you...?','Verb be: I am, he/she/it is, you/we/they are. Questions swap the order: Are you...?','I am / He is / They are + ...',
+ 'hello=مرحبًا|name=اسم|from=من|live=يعيش / يسكن|job=وظيفة|meet=يقابل|country=بلد|nice=لطيف / سعيد',
+ 'Hello, my name is Mahmoud.~مرحبًا، اسمي محمود.|I am from Egypt.~أنا من مصر.|I live in Saudi Arabia.~أعيش في السعودية.|He is a draftsman.~هو رسام هندسي.|They are my friends.~هم أصدقائي.|Nice to meet you.~سعيد بمقابلتك.'],
+['A1','العائلة والبيت','Family & Home','have مع I/you/we/they، وhas مع he/she/it. الملكية: my لي، his له، her لها، their لهم.','have with I/you/we/they, has with he/she/it. Possessives: my, his, her, their.','I have / She has + ...',
+ 'family=عائلة|brother=أخ|sister=أخت|house=بيت|room=غرفة|kitchen=مطبخ|small=صغير|near=قريب من',
+ 'I have one brother.~عندي أخ واحد.|She has a small room.~عندها غرفة صغيرة.|My house is near the mosque.~بيتي قريب من المسجد.|His family lives in Cairo.~عائلته تعيش في القاهرة.|We have a big kitchen.~عندنا مطبخ كبير.|Their house is new.~بيتهم جديد.'],
+['A1','اليوم والوقت','Day & Time','المضارع البسيط للروتين: I wake up. مع he/she نضيف s: He wakes up. الوقت بـ at، والأيام بـ on.','Present simple for routines: I wake up. Add s with he/she: He wakes up. at + time, on + day.','I wake up at six. / He works on Sunday.',
+ 'wake up=يستيقظ|early=مبكرًا|start=يبدأ|finish=ينتهي / ينهي|every day=كل يوم|usually=عادةً|morning=صباح|night=ليل',
+ 'I wake up early every day.~أستيقظ مبكرًا كل يوم.|Work starts at eight.~العمل يبدأ الساعة الثامنة.|He finishes at five.~هو ينتهي الساعة الخامسة.|We usually rest on Friday.~نرتاح عادةً يوم الجمعة.|She studies at night.~هي تذاكر في الليل.|I drink coffee in the morning.~أشرب القهوة في الصباح.'],
+['A1','الأكل والتسوق','Food & Shopping','How much للسعر. want + اسم أو to + فعل. some في الإثبات، وany في السؤال والنفي غالبًا.','How much asks the price. want + noun or to + verb. some in positives, any in questions/negatives.','How much is this? / I want some water.',
+ 'price=سعر|cheap=رخيص|expensive=غالي|buy=يشتري|water=ماء|bread=خبز|shop=محل|money=مال / نقود',
+ 'How much is this?~بكم هذا؟|It is cheap.~إنه رخيص.|I want some water, please.~أريد بعض الماء من فضلك.|Do you have any bread?~هل عندك خبز؟|She buys food from the shop.~هي تشتري الطعام من المحل.|This bag is expensive.~هذه الحقيبة غالية.'],
+['A2','الكلام عن الماضي','Talking About the Past','الماضي البسيط: أفعال منتظمة بـ ed مثل finished، وغير منتظمة تتغير: go→went, see→saw. النفي: did not + فعل مجرد.','Past simple: regular verbs take ed (finished); irregular verbs change: go→went, see→saw. Negative: did not + base verb.','We finished yesterday. / I went home.',
+ 'yesterday=أمس|last week=الأسبوع الماضي|went=ذهب|finished=أنهى|visited=زار|worked=عمل|travelled=سافر|bought=اشترى',
+ 'We finished the drawing yesterday.~أنهينا الرسم أمس.|I went home at six.~ذهبت إلى البيت الساعة السادسة.|He visited his family last week.~زار عائلته الأسبوع الماضي.|They travelled to Riyadh.~سافروا إلى الرياض.|She bought a new phone.~اشترت هاتفًا جديدًا.|I did not work on Friday.~لم أعمل يوم الجمعة.'],
+['A2','الخطط والمستقبل','Future Plans','will لقرار سريع أو وعد، وgoing to لخطة مرتبة من قبل: I am going to travel.','will for quick decisions/promises; going to for plans already decided: I am going to travel.','I will help you. / We are going to travel.',
+ 'tomorrow=غدًا|next week=الأسبوع القادم|plan=خطة|travel=يسافر|help=يساعد|soon=قريبًا|visit=يزور|ready=جاهز',
+ 'I will help you tomorrow.~سأساعدك غدًا.|We are going to travel next week.~سنسافر الأسبوع القادم.|The report will be ready soon.~التقرير سيكون جاهزًا قريبًا.|He is going to visit his brother.~سيزور أخاه.|I will call you tonight.~سأتصل بك الليلة.|They have a good plan.~عندهم خطة جيدة.'],
+['A2','المقارنة والوصف','Comparing Things','المقارنة: bigger than، وmore expensive than. الأفضل: the biggest / the most expensive. انتبه: good→better→best.','Comparatives: bigger than, more expensive than. Superlatives: the biggest, the most expensive. good→better→best.','This is bigger than that. / the best',
+ 'bigger=أكبر|smaller=أصغر|faster=أسرع|better=أفضل|best=الأفضل|heavy=ثقيل|light=خفيف|strong=قوي',
+ 'This room is bigger than that one.~هذه الغرفة أكبر من تلك.|The new car is faster.~السيارة الجديدة أسرع.|This is the best drawing.~هذا أفضل رسم.|Steel is heavier than wood.~الحديد أثقل من الخشب.|Your English is better now.~إنجليزيتك أفضل الآن.|This bag is lighter.~هذه الحقيبة أخف.'],
+['A2','السفر والاتجاهات','Travel & Directions','can للقدرة والطلب المهذب: Can you help me? الاتجاهات: turn left/right, go straight, next to, in front of.','can for ability and polite requests: Can you help me? Directions: turn left/right, go straight, next to, in front of.','Can you help me? / Turn left.',
+ 'airport=مطار|ticket=تذكرة|left=يسار|right=يمين|straight=مباشرة / على طول|near=قريب|far=بعيد|station=محطة',
+ 'Can you help me, please?~هل يمكنك مساعدتي من فضلك؟|Turn left at the station.~انعطف يسارًا عند المحطة.|The airport is far from here.~المطار بعيد من هنا.|Go straight, then turn right.~امشِ على طول ثم انعطف يمينًا.|I have a ticket to Cairo.~عندي تذكرة إلى القاهرة.|The hotel is near the station.~الفندق قريب من المحطة.'],
+['B1','الخبرة والعمل','Experience & Work','المضارع التام have/has + التصريف الثالث للخبرة بدون وقت محدد: I have worked here for years. مع وقت محدد نستخدم الماضي.','Present perfect (have/has + past participle) for experience without a specific time. With a specific time, use past simple.','I have worked here for three years.',
+ 'experience=خبرة|project=مشروع|since=منذ|already=بالفعل|never=أبدًا|skill=مهارة|team=فريق|recently=مؤخرًا',
+ 'I have seven years of experience.~عندي سبع سنوات خبرة.|We have finished three projects.~أنهينا ثلاثة مشاريع.|He has worked here since 2023.~يعمل هنا منذ 2023.|I have never visited London.~لم أزر لندن أبدًا.|The team has already sent the file.~الفريق أرسل الملف بالفعل.|She has learned a new skill recently.~تعلمت مهارة جديدة مؤخرًا.'],
+['B1','الشروط والنصيحة','Conditions & Advice','الشرط الأول: If + مضارع، will + فعل. النصيحة بـ should، والإلزام بـ must / have to.','First conditional: If + present, will + verb. Advice: should. Obligation: must / have to.','If it rains, we will stay. / You should rest.',
+ 'if=إذا / لو|should=يجب أن (نصيحة)|must=لازم|advice=نصيحة|careful=حذر / منتبه|late=متأخر|check=يفحص / يراجع|safe=آمن',
+ 'If you study daily, you will improve.~إذا ذاكرت يوميًا ستتحسن.|You should check the drawing again.~يجب أن تراجع الرسم مرة أخرى.|We must wear helmets on site.~لازم نلبس خوذات في الموقع.|If he is late, call him.~إذا تأخر، اتصل به.|Be careful with this valve.~كن حذرًا مع هذا المحبس.|You should rest tonight.~يجب أن ترتاح الليلة.'],
+['B1','في الشغل والمشروع','At Work & On Site','المبني للمجهول في المضارع: is/are + التصريف الثالث: The pipe is installed. وneed to للاحتياج: We need to check.','Present passive: is/are + past participle: The pipe is installed. need to shows necessity: We need to check.','The drawing is checked. / We need to coordinate.',
+ 'drawing=رسم / لوحة|pipe=ماسورة|valve=محبس|sprinkler=رشاش حريق|coordination=تنسيق|clash=تعارض|sheet=لوحة / ورقة|schedule=جدول',
+ 'The shop drawing is ready.~رسم التنفيذ جاهز.|Check the valve and the pipe.~راجع المحبس والماسورة.|The sprinkler protects the building.~رشاش الحريق يحمي المبنى.|There is a clash in this area.~يوجد تعارض في هذه المنطقة.|We need to coordinate with the electrical team.~نحتاج للتنسيق مع فريق الكهرباء.|The schedule is updated every week.~الجدول يُحدَّث كل أسبوع.'],
+['B1','الاجتماعات والإيميلات','Meetings & Emails','طلب مهذب: Could you...? / Would you...? في الإيميل: Please find attached... وLet us discuss... للاقتراح.','Polite requests: Could you...? / Would you...? In emails: Please find attached... Let us discuss... suggests.','Could you send the file? / Please find attached.',
+ 'attached=مرفق|discuss=يناقش|deadline=موعد نهائي|meeting=اجتماع|send=يرسل|reply=يرد|update=تحديث|confirm=يؤكد',
+ 'Could you send me the file?~هل يمكنك إرسال الملف لي؟|Please find the attached drawing.~تجد الرسم المرفق.|Let us discuss the coordination tomorrow.~دعنا نناقش التنسيق غدًا.|The deadline is next Sunday.~الموعد النهائي الأحد القادم.|Please confirm the meeting time.~من فضلك أكّد وقت الاجتماع.|I will reply to your email today.~سأرد على إيميلك اليوم.'],
+['B2','التقارير والمشاكل والحلول','Reports, Problems & Solutions','المبني للمجهول في الماضي والمستقبل: was checked / will be fixed. أسباب ونتائج: due to, therefore, however للتناقض.','Past/future passive: was checked, will be fixed. Cause/result: due to, therefore; contrast: however.','The clash was found. / It will be fixed.',
+ 'report=تقرير|problem=مشكلة|solution=حل|reason=سبب|delay=تأخير|fix=يصلح|however=لكن / مع ذلك|therefore=لذلك',
+ 'The report was sent yesterday.~أُرسل التقرير أمس.|The delay was due to a material problem.~التأخير كان بسبب مشكلة مواد.|However, we found a good solution.~لكننا وجدنا حلًا جيدًا.|The clash will be fixed this week.~سيُصلَح التعارض هذا الأسبوع.|Therefore, we need two more days.~لذلك نحتاج يومين إضافيين.|The reason is clear now.~السبب واضح الآن.'],
+['B2','المقابلة المهنية','The Job Interview','اتكلم عن خبرتك بالمضارع التام والماضي معًا: I have worked... Last year, I finished... واذكر نقاط قوتك بأمثلة.','Mix present perfect and past: I have worked... Last year, I finished... Support strengths with examples.','I have worked in fire protection drafting.',
+ 'strength=نقطة قوة|responsible=مسؤول|prepare=يجهّز|quality=جودة|pressure=ضغط|improve=يتحسن / يطوّر|goal=هدف|confident=واثق',
+ 'I have worked in fire protection drafting for years.~عملت في رسم الحريق لسنوات.|I prepare complete shop drawings.~أجهّز رسومات تنفيذ كاملة.|I work well under pressure.~أعمل جيدًا تحت الضغط.|Quality is my main goal.~الجودة هدفي الأساسي.|I am responsible for coordination drawings.~أنا مسؤول عن رسومات التنسيق.|I want to improve my BIM skills.~أريد تطوير مهاراتي في BIM.'],
+['B2','التفاوض واتخاذ القرار','Negotiating & Decisions','الشرط الثاني لفرضية: If we had more time, we would... الاقتراح: suggest/recommend + فعل ing.','Second conditional for hypotheticals: If we had more time, we would... Suggestions: suggest/recommend + verb-ing.','If we had time, we would check. / I suggest checking.',
+ 'suggest=يقترح|recommend=يوصي|decision=قرار|agree=يوافق|option=خيار|budget=ميزانية|risk=مخاطرة|instead=بدلًا من ذلك',
+ 'If we had more time, we would check everything.~لو كان عندنا وقت أكثر، لراجعنا كل شيء.|I suggest checking the model first.~أقترح مراجعة النموذج أولًا.|We recommend using a bigger pipe.~نوصي باستخدام ماسورة أكبر.|This option is safer and cheaper.~هذا الخيار أكثر أمانًا وأرخص.|Do you agree with this decision?~هل توافق على هذا القرار؟|The budget is limited this month.~الميزانية محدودة هذا الشهر.'],
+['C1','لغة مهنية متقدمة','Advanced Professional Language','أسلوب رسمي: تحويل الفعل لاسم (coordinate→coordination)، وروابط مثل in addition, as a result, with regard to.','Formal style: nominalisation (coordinate→coordination) and linkers: in addition, as a result, with regard to.','With regard to the schedule, ...',
+ 'regarding=بخصوص|furthermore=علاوة على ذلك|consequently=وبالتالي|requirement=متطلب|comply=يلتزم / يطابق|approval=اعتماد|submission=تقديم / تسليم|revision=تعديل / مراجعة',
+ 'With regard to the schedule, we need an update.~بخصوص الجدول، نحتاج تحديثًا.|The design must comply with the code requirements.~التصميم يجب أن يطابق متطلبات الكود.|Furthermore, the revision needs approval.~علاوة على ذلك، التعديل يحتاج اعتمادًا.|Consequently, the submission was delayed.~وبالتالي تأخر التسليم.|In addition, we updated the drawings.~بالإضافة إلى ذلك، حدّثنا الرسومات.|The final approval is expected tomorrow.~الاعتماد النهائي متوقع غدًا.'],
+['C1','النقاش والإقناع','Discussion & Persuasion','التخفيف المهذب: It seems that..., In my view... والتناقض: although / despite + اسم أو ing.','Hedging: It seems that..., In my view... Contrast: although + clause, despite + noun/-ing.','Although it is costly, it is safer.',
+ 'although=رغم أن|despite=رغم|view=رأي / وجهة نظر|evidence=دليل|argue=يجادل / يرى أن|benefit=فائدة|concern=قلق / اهتمام|overall=إجمالًا',
+ 'Although the option is costly, it is safer.~رغم أن الخيار مكلف، فهو أكثر أمانًا.|In my view, coordination is the key issue.~في رأيي، التنسيق هو القضية الأساسية.|Despite the delay, quality remained high.~رغم التأخير، ظلت الجودة عالية.|The evidence supports this approach.~الدليل يدعم هذا الأسلوب.|Overall, the benefits outweigh the concerns.~إجمالًا، الفوائد تفوق المخاوف.|It seems that the model needs revision.~يبدو أن النموذج يحتاج تعديلًا.'],
+['C1','العرض والتقديم','Presentations','إشارات تنظيمية: First, Moving on to..., To sum up... والتعامل مع الأسئلة: That is a good question. Let me explain.','Signposting: First, Moving on to..., To sum up... Handling questions: That is a good question. Let me explain.','Moving on to the schedule, ...',
+ 'overview=نظرة عامة|highlight=يبرز / يسلط الضوء|sum up=يلخص|audience=جمهور|question=سؤال|explain=يشرح|finally=أخيرًا|focus=تركيز / يركز',
+ 'Let me give you a brief overview.~دعني أعطيك نظرة عامة سريعة.|First, I will highlight the main changes.~أولًا، سأبرز التغييرات الأساسية.|Moving on to the schedule, we are on track.~بالانتقال إلى الجدول، نحن على المسار.|To sum up, the project is ready.~للتلخيص، المشروع جاهز.|That is a good question; let me explain.~هذا سؤال جيد؛ دعني أشرح.|Finally, I will focus on safety.~أخيرًا، سأركز على السلامة.']
+];
+const ENG_SKILLS=[['grammar','📐','قواعد','Grammar'],['vocab','🗂️','كلمات','Vocabulary'],['listening','🎧','استماع','Listening'],['speaking','🗣️','تحدث','Speaking'],['writing','✍️','كتابة','Writing']];
+const ENG_LEVELS=['A1','A2','B1','B2','C1'];
+const ENG_LEVEL_AR={A1:'الأساسيات',A2:'الاستخدام اليومي',B1:'الاستقلال',B2:'الطلاقة العملية',C1:'الاحتراف'};
+const ENG_LESSONS=[];
+ENG_UNITS.forEach((u,ui)=>{
+ const vocab=u[6].split('|').map(x=>{const p=x.split('=');return{en:p[0],ar:p[1]}});
+ const sents=u[7].split('|').map(x=>{const p=x.split('~');return{en:p[0],ar:p[1]}});
+ ENG_SKILLS.forEach((sk,si)=>{
+  ENG_LESSONS.push({id:'L'+ui+'_'+si,unit:ui,level:u[0],unitAr:u[1],unitEn:u[2],skill:sk[0],skillIcon:sk[1],skillAr:sk[2],skillEn:sk[3],
+   titleAr:u[1]+' — '+sk[2],titleEn:u[2]+' — '+sk[3],grammarAr:u[3],grammarEn:u[4],pattern:u[5],vocab,sents});
+ });
+});
+const ENG_TOTAL=ENG_LESSONS.length;
+const ENG_DICT={};ENG_LESSONS.forEach(l=>l.vocab.forEach(v=>{ENG_DICT[v.en.toLowerCase()]=v.ar}));
+const ENG_SCENARIOS=[
+ {id:'cafe',icon:'☕',ar:'في الكافيه',en:'At the Café',lines:[['Waiter','Hello! What would you like?','مرحبًا! ماذا تريد؟'],['You','I would like a coffee, please.','أريد قهوة من فضلك.'],['Waiter','Small or large?','صغيرة أم كبيرة؟'],['You','Large, please. How much is it?','كبيرة من فضلك. بكم؟'],['Waiter','Twenty riyals.','عشرون ريالًا.']],
+  q:{qAr:'النادل سألك: Small or large؟ ترد إزاي؟',qEn:'The waiter asks: Small or large?',options:['Large, please.','I am fine.','See you later.','It is expensive.'],answer:'Large, please.'}},
+ {id:'airport',icon:'✈️',ar:'في المطار',en:'At the Airport',lines:[['Officer','May I see your passport?','هل يمكنني رؤية جواز سفرك؟'],['You','Here you are.','تفضل.'],['Officer','Where are you travelling to?','إلى أين تسافر؟'],['You','I am travelling to Cairo.','أسافر إلى القاهرة.'],['Officer','Have a nice flight!','رحلة سعيدة!']],
+  q:{qAr:'الضابط طلب جواز السفر، ترد إزاي؟',qEn:'The officer asks for your passport.',options:['Here you are.','I am hungry.','Turn left.','How much is it?'],answer:'Here you are.'}},
+ {id:'doctor',icon:'🩺',ar:'عند الطبيب',en:'At the Doctor',lines:[['Doctor','What is the problem?','ما المشكلة؟'],['You','I have a headache and a fever.','عندي صداع وحمى.'],['Doctor','Since when?','منذ متى؟'],['You','Since yesterday.','منذ أمس.'],['Doctor','Take this medicine twice a day.','خذ هذا الدواء مرتين يوميًا.']],
+  q:{qAr:'الطبيب سأل: Since when؟ ترد إزاي؟',qEn:'The doctor asks: Since when?',options:['Since yesterday.','I am a draftsman.','Large, please.','At eight o\'clock.'],answer:'Since yesterday.'}},
+ {id:'interview',icon:'💼',ar:'مقابلة عمل',en:'Job Interview',lines:[['Interviewer','Tell me about yourself.','حدثني عن نفسك.'],['You','I have seven years of experience in fire protection drafting.','عندي سبع سنوات خبرة في رسم الحريق.'],['Interviewer','What are your strengths?','ما نقاط قوتك؟'],['You','I prepare complete shop drawings and coordinate well with the team.','أجهز رسومات تنفيذ كاملة وأنسق جيدًا مع الفريق.'],['Interviewer','When can you start?','متى يمكنك البدء؟'],['You','I can start immediately.','يمكنني البدء فورًا.']],
+  q:{qAr:'المقابل سأل: When can you start؟ ترد إزاي؟',qEn:'The interviewer asks when you can start.',options:['I can start immediately.','I have a headache.','Turn right.','It is cheap.'],answer:'I can start immediately.'}},
+ {id:'site',icon:'🏗️',ar:'في الموقع',en:'On Site',lines:[['Engineer','Is the shop drawing ready?','هل رسم التنفيذ جاهز؟'],['You','Yes, but there is a clash with the duct.','نعم، لكن يوجد تعارض مع مجرى الهواء.'],['Engineer','Can you fix it today?','هل يمكنك إصلاحه اليوم؟'],['You','Yes, I will update the drawing and send it tonight.','نعم، سأحدث الرسم وأرسله الليلة.']],
+  q:{qAr:'المهندس سأل عن الرسم، وفيه تعارض. ترد إزاي؟',qEn:'The engineer asks about the drawing; there is a clash.',options:['Yes, but there is a clash with the duct.','I want some water.','See you tomorrow.','My name is Mahmoud.'],answer:'Yes, but there is a clash with the duct.'}},
+ {id:'meeting',icon:'🤝',ar:'اجتماع تنسيق',en:'Coordination Meeting',lines:[['Manager','Let us discuss the coordination issues.','دعنا نناقش مشاكل التنسيق.'],['You','The sprinkler pipe clashes with the cable tray here.','ماسورة الرشاش تتعارض مع حامل الكابلات هنا.'],['Manager','What do you suggest?','ماذا تقترح؟'],['You','I suggest moving the pipe above the tray.','أقترح نقل الماسورة فوق الحامل.']],
+  q:{qAr:'المدير سأل: What do you suggest؟ ترد إزاي؟',qEn:'The manager asks for your suggestion.',options:['I suggest moving the pipe above the tray.','I am from Egypt.','How much is this?','I have a fever.'],answer:'I suggest moving the pipe above the tray.'}}
+];
+const ENG_STORIES=[
+ {id:'s1',icon:'🌅',ar:'يوم محمود الأول',en:'Mahmoud\'s First Day',text:['Mahmoud wakes up early in the morning.','He drinks coffee and checks his drawings.','At work, he meets the electrical team.','They discuss a clash in the ceiling.','In the evening, he studies English for twenty minutes.'],
+  qs:[{qAr:'محمود بيصحى إمتى؟',qEn:'When does Mahmoud wake up?',options:['Early in the morning','At night','At noon','On Friday'],answer:'Early in the morning'},
+      {qAr:'ناقشوا إيه في الشغل؟',qEn:'What did they discuss at work?',options:['A clash in the ceiling','The price of coffee','A football match','The weather'],answer:'A clash in the ceiling'}]},
+ {id:'s2',icon:'✈️',ar:'رحلة إلى الرياض',en:'A Trip to Riyadh',text:['Last week, Mahmoud travelled to Riyadh for a meeting.','He took a taxi from the airport to the office.','The meeting was about a new data center project.','He presented the fire protection drawings.','Everyone agreed with his coordination plan.'],
+  qs:[{qAr:'سافر الرياض ليه؟',qEn:'Why did he travel to Riyadh?',options:['For a meeting','For a holiday','To buy a car','To visit a doctor'],answer:'For a meeting'},
+      {qAr:'عرض إيه في الاجتماع؟',qEn:'What did he present?',options:['Fire protection drawings','Photos of his family','A new phone','A menu'],answer:'Fire protection drawings'}]},
+ {id:'s3',icon:'💼',ar:'المقابلة الناجحة',en:'The Successful Interview',text:['Mahmoud prepared for the interview for two days.','He practised talking about his experience.','The interviewer asked about shop drawings and Revit.','Mahmoud answered confidently with examples.','Two days later, the company called him with good news.'],
+  qs:[{qAr:'استعد للمقابلة قد إيه؟',qEn:'How long did he prepare?',options:['Two days','Two hours','Two weeks','Two months'],answer:'Two days'},
+      {qAr:'جاوب إزاي؟',qEn:'How did he answer?',options:['Confidently with examples','Very quietly','With questions only','He did not answer'],answer:'Confidently with examples'}]},
+ {id:'s4',icon:'🏆',ar:'هدف العشرين دقيقة',en:'The Twenty-Minute Goal',text:['Mahmoud decided to study English every day.','He started with only twenty minutes.','Some days were easy, and some days were hard.','After three months, he could speak in meetings.','Small daily steps made a big difference.'],
+  qs:[{qAr:'بدأ بكام دقيقة يوميًا؟',qEn:'How many minutes did he start with?',options:['Twenty minutes','Five minutes','Two hours','One hour'],answer:'Twenty minutes'},
+      {qAr:'بعد 3 شهور قدر يعمل إيه؟',qEn:'After three months, he could...',options:['Speak in meetings','Fly a plane','Cook for a restaurant','Write a book'],answer:'Speak in meetings'}]}
+];
+const ENG_PLACEMENT=[
+ {skill:'grammar',lvl:'A1',q:'I ___ a draftsman.',options:['am','is','are','be'],answer:'am'},
+ {skill:'vocab',lvl:'A1',q:'"Price" means...',options:['سعر','وقت','مكان','اسم'],answer:'سعر'},
+ {skill:'grammar',lvl:'A1',q:'She ___ a small room.',options:['has','have','is have','haves'],answer:'has'},
+ {skill:'grammar',lvl:'A2',q:'We ___ the drawing yesterday.',options:['finished','finish','finishes','finishing'],answer:'finished'},
+ {skill:'vocab',lvl:'A2',q:'"Tomorrow" means...',options:['غدًا','أمس','اليوم','أسبوع'],answer:'غدًا'},
+ {skill:'grammar',lvl:'A2',q:'This room is ___ than that one.',options:['bigger','big','biggest','more big'],answer:'bigger'},
+ {skill:'listening',lvl:'A2',q:'🎧 Listen, then choose what you heard.',say:'The meeting starts at nine.',options:['The meeting starts at nine.','The meeting ends at nine.','The meeting starts at five.','The drawing starts at nine.'],answer:'The meeting starts at nine.'},
+ {skill:'grammar',lvl:'B1',q:'I ___ here since 2023.',options:['have worked','work yesterday','am work','works'],answer:'have worked'},
+ {skill:'grammar',lvl:'B1',q:'If you study daily, you ___ improve.',options:['will','would have','did','are'],answer:'will'},
+ {skill:'vocab',lvl:'B1',q:'"Deadline" means...',options:['موعد نهائي','اجتماع','مرفق','تحديث'],answer:'موعد نهائي'},
+ {skill:'reading',lvl:'B1',q:'"The pipe clashes with the duct, so we moved the pipe." Why did they move the pipe?',options:['Because it clashed with the duct','Because it was cheap','Because the meeting ended','Because it was new'],answer:'Because it clashed with the duct'},
+ {skill:'grammar',lvl:'B2',q:'The report ___ yesterday.',options:['was sent','send','sends','is send'],answer:'was sent'},
+ {skill:'grammar',lvl:'B2',q:'I suggest ___ the model first.',options:['checking','check','to checks','checked yesterday'],answer:'checking'},
+ {skill:'vocab',lvl:'B2',q:'"However" is used to show...',options:['contrast (تناقض)','time (وقت)','place (مكان)','price (سعر)'],answer:'contrast (تناقض)'},
+ {skill:'grammar',lvl:'C1',q:'___ the delay, quality remained high.',options:['Despite','Although of','Because','Unless of'],answer:'Despite'},
+ {skill:'reading',lvl:'C1',q:'"Overall, the benefits outweigh the concerns." This means...',options:['The good points are stronger than the worries','There are no benefits','The concerns are bigger','Nobody agrees'],answer:'The good points are stronger than the worries'}
+];
+
+/* ===== English engine ===== */
+let engTab='learn',engLevelSel=null,engScreen=null,engSess=null,engSlow=false,engWordInfo='',engSearchQ='',engFlash=null,engStory=null,engScenario=null;
+const egAr=()=>S.lang=='ar';
+const egT=(ar,en)=>egAr()?ar:en;
+function egToday(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function egMigrate(){
+ S.eng=S.eng||{};
+ const e=S.eng;
+ e.goal=e.goal||30;e.minutes=e.minutes||0;e.points=e.points||0;e.streak=e.streak||0;e.lastDay=e.lastDay||'';
+ e.level=e.level||'';e.placement=e.placement||null;e.mistakes=e.mistakes||[];e.srs=e.srs||{};e.badges=e.badges||[];
+ e.skills=e.skills||{};['grammar','vocab','listening','speaking','writing','reading'].forEach(k=>{e.skills[k]=e.skills[k]||{ok:0,total:0}});
+ e.daily=e.daily||{date:'',done:false};e.levelTests=e.levelTests||{};e.lessonScores=e.lessonScores||{};
+ if(!Array.isArray(e.done))e.done=[];
+ if(e.done.length&&typeof e.done[0]=='number'){ /* old 24-lesson progress -> first lessons */
+   const n=Math.min(e.done.length,ENG_TOTAL);e.done=ENG_LESSONS.slice(0,n).map(l=>l.id);
+ }
+ e.done=e.done.filter(id=>ENG_LESSONS.some(l=>l.id==id));
+}
+egMigrate();
+function egSave(){save()}
+function egAward(pts){const e=S.eng;e.points+=pts;const td=egToday();
+ if(e.lastDay!=td){const y=new Date(Date.now()-864e5);const yk=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+  e.streak=(e.lastDay==yk)?e.streak+1:1;e.lastDay=td}
+ egSave()}
+function egSkill(skill,ok){const s=S.eng.skills[skill]||(S.eng.skills[skill]={ok:0,total:0});s.total++;if(ok)s.ok++}
+function egLesson(id){return ENG_LESSONS.find(l=>l.id==id)}
+function egNextLesson(){return ENG_LESSONS.find(l=>!S.eng.done.includes(l.id))||ENG_LESSONS[0]}
+function egShuffle(a,seed){a=a.slice();let s=seed||Math.floor(Math.random()*1e9);
+ for(let i=a.length-1;i>0;i--){s=(s*1103515245+12345)%2147483648;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function egNorm(s){return String(s||'').toLowerCase().replace(/[.,!?;:'"]/g,'').replace(/\s+/g,' ').trim()}
+function speak(s,slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=(slow||engSlow)?0.62:0.92;
+ const v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function egSayBtn(text){return `<button class="egSay" onclick="speak(${JSON.stringify(text).replace(/"/g,'&quot;')})" title="Listen">🔊</button><button class="egSay" onclick="speak(${JSON.stringify(text).replace(/"/g,'&quot;')},true)" title="Slow">🐢</button>`}
+function egTapWords(sentence){return sentence.split(' ').map(w=>{
+ const clean=w.replace(/[^A-Za-z'-]/g,'');const meaning=ENG_DICT[clean.toLowerCase()];
+ return `<span class="egWord" onclick="egWordTap('${clean.replace(/'/g,"\\'")}')">${esc(w)}</span>`}).join(' ')}
+function egWordTap(w){const m=ENG_DICT[w.toLowerCase()];
+ engWordInfo=m?`<b dir="ltr">${esc(w)}</b> = ${esc(m)}`:(egAr()?`«${esc(w)}» — اضغط 🔊 واسمعها في الجملة، ودوّر عليها في البحث تحت.`:`"${esc(w)}" — tap 🔊 to hear it, or search it below.`);
+ if(m){S.eng.srs[w.toLowerCase()]=S.eng.srs[w.toLowerCase()]||{en:w,ar:m,due:Date.now(),step:0};egSave()}
+ render()}
+function egAddMistake(ex){const key=ex.qAr+'|'+ex.answer;
+ const ex0=S.eng.mistakes.find(m=>m.key==key);
+ if(ex0){ex0.count++;ex0.date=Date.now()}else S.eng.mistakes.unshift({key,qAr:ex.qAr,qEn:ex.qEn,prompt:ex.prompt||'',options:ex.options||null,answer:ex.answer,skill:ex.skill,lessonId:ex.lessonId||'',count:1,date:Date.now()});
+ S.eng.mistakes=S.eng.mistakes.slice(0,80);egSave()}
+/* ---- exercise generators (from lesson data) ---- */
+function egExVocab(l,i){const v=l.vocab[i%l.vocab.length];
+ const opts=egShuffle([v.ar,...egShuffle(l.vocab.filter(x=>x!=v)).slice(0,3).map(x=>x.ar)]);
+ return{type:'mcq',skill:'vocab',lessonId:l.id,qAr:'ما معنى الكلمة؟',qEn:'What does this word mean?',prompt:v.en,options:opts,answer:v.ar,say:v.en}}
+function egBlankWord(l,sent){const words=sent.en.replace(/[.,!?]/g,'').split(' ');
+ let w=words.find(x=>l.vocab.some(v=>v.en.toLowerCase()==x.toLowerCase()));
+ if(!w)w=words.filter(x=>x.length>3).sort((a,b)=>b.length-a.length)[0]||words[1];
+ return w}
+function egExFill(l,i){const s=l.sents[i%l.sents.length];const w=egBlankWord(l,s);
+ const blanked=s.en.replace(new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i'),'____');
+ const pool=egShuffle(l.vocab.map(v=>v.en).filter(x=>x.toLowerCase()!=w.toLowerCase())).slice(0,3);
+ return{type:'mcq',skill:'grammar',lessonId:l.id,qAr:'اختر الكلمة الناقصة',qEn:'Choose the missing word',prompt:blanked,sub:s.ar,options:egShuffle([w,...pool]),answer:w,say:s.en}}
+function egExType(l,i){const s=l.sents[(i+2)%l.sents.length];const w=egBlankWord(l,s);
+ const blanked=s.en.replace(new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i'),'____');
+ return{type:'type',skill:'writing',lessonId:l.id,qAr:'اكتب الكلمة الناقصة',qEn:'Type the missing word',prompt:blanked,sub:s.ar,answer:w,say:s.en}}
+function egExBuild(l,i){const s=l.sents[(i+1)%l.sents.length];
+ const words=s.en.replace(/[.,!?]/g,'').split(' ');
+ return{type:'build',skill:'writing',lessonId:l.id,qAr:'رتّب الكلمات لتكوين جملة صحيحة',qEn:'Build the sentence',prompt:'',sub:s.ar,words:egShuffle(words),answer:words.join(' '),say:s.en}}
+function egExError(l,i){const s=l.sents[(i+3)%l.sents.length];let wrong=s.en;
+ const swaps=[[' is ',' are '],[' are ',' is '],[' has ',' have '],[' have ',' has '],[' was ',' were '],[' will ',' would '],[' can ',' cans ']];
+ let done=false;for(const[a,b]of swaps){if(wrong.includes(a)){wrong=wrong.replace(a,b);done=true;break}}
+ if(!done){const w=s.en.split(' ');if(w.length>3){[w[1],w[2]]=[w[2],w[1]]}wrong=w.join(' ')}
+ return{type:'mcq',skill:'grammar',lessonId:l.id,qAr:'أي جملة هي الصحيحة؟ (اكتشف الخطأ)',qEn:'Which sentence is correct? (spot the error)',prompt:'',options:egShuffle([s.en,wrong]),answer:s.en,say:s.en,wide:true}}
+function egExMatch(l,i){const pairs=l.vocab.slice(i%4,(i%4)+4);
+ return{type:'match',skill:'vocab',lessonId:l.id,qAr:'وصّل كل كلمة بمعناها',qEn:'Match each word to its meaning',prompt:'',pairs,answer:'match'}}
+function egExDict(l,i){const s=l.sents[(i+4)%l.sents.length];
+ return{type:'dict',skill:'listening',lessonId:l.id,qAr:'اسمع واكتب الجملة اللي سمعتها',qEn:'Listen and type the sentence',prompt:'🎧',answer:s.en,say:s.en,sub:s.ar}}
+function egExSpeak(l,i){const s=l.sents[(i+5)%l.sents.length];
+ return{type:'speak',skill:'speaking',lessonId:l.id,qAr:'اسمع الجملة وكررها بصوتك',qEn:'Listen and repeat aloud',prompt:s.en,sub:s.ar,answer:s.en,say:s.en}}
+function egLessonQueue(l,stage){
+ if(stage==1)return[egExFill(l,0),egExVocab(l,1),egExFill(l,2)];
+ if(stage==2){const bySkill={grammar:[egExFill(l,1),egExError(l,0),egExType(l,0),egExBuild(l,0),egExVocab(l,2),egExError(l,2)],
+  vocab:[egExVocab(l,0),egExMatch(l,0),egExVocab(l,3),egExFill(l,1),egExMatch(l,2),egExType(l,1)],
+  listening:[egExDict(l,0),egExVocab(l,1),egExDict(l,1),egExFill(l,0),egExDict(l,2),egExSpeak(l,0)],
+  speaking:[egExSpeak(l,0),egExVocab(l,0),egExSpeak(l,1),egExBuild(l,1),egExSpeak(l,2),egExFill(l,2)],
+  writing:[egExBuild(l,0),egExType(l,0),egExBuild(l,1),egExError(l,1),egExType(l,2),egExFill(l,3)]};
+  return bySkill[l.skill]||bySkill.grammar}
+ return[egExVocab(l,2),egExFill(l,3),egExError(l,1),egExType(l,1),egExDict(l,3)]; /* test */
+}
+/* ---- generic exercise session ---- */
+function egStartSess(kind,queue,meta){engSess={kind,queue,idx:0,score:0,meta:meta||{},state:{},started:Date.now()};engScreen='sess';render();
+ const ex=queue[0];if(ex&&(ex.type=='dict'))setTimeout(()=>speak(ex.say),350)}
+function egCurEx(){return engSess?engSess.queue[engSess.idx]:null}
+function egAnswer(ok,ex){const st=engSess.state;if(st.done)return;st.done=true;st.ok=ok;
+ egSkill(ex.skill||'grammar',ok);
+ if(ok){engSess.score++;egAward(5)}else{egAddMistake(ex)}
+ egSave();render()}
+function egNextEx(){engSess.idx++;engSess.state={};
+ if(engSess.idx>=engSess.queue.length)return egFinishSess();
+ render();const ex=egCurEx();if(ex&&ex.type=='dict')setTimeout(()=>speak(ex.say),350)}
+function egFinishSess(){const s=engSess,total=s.queue.length,pct=Math.round(s.score/total*100);
+ const mins=Math.max(1,Math.round((Date.now()-s.started)/60000));S.eng.minutes+=mins;
+ let extra='';
+ if(s.kind=='lessonStage'){
+  const l=egLesson(s.meta.lessonId);
+  if(s.meta.stage<3){engSess=null;engScreen={type:'lesson',id:l.id,stage:s.meta.stage+1};
+   if(s.meta.stage+1==1||s.meta.stage+1>1){/* next stage starts via button */}
+   engScreen.stageDone=pct;egSave();render();return}
+  /* test stage finished */
+  S.eng.lessonScores[l.id]=pct;
+  if(pct>=60){if(!S.eng.done.includes(l.id))S.eng.done.push(l.id);egAward(20);
+   if(!S.eng.badges.includes('first')&&S.eng.done.length>=1)S.eng.badges.push('first');
+   if(S.eng.done.length>=10&&!S.eng.badges.includes('ten'))S.eng.badges.push('ten');
+   if(S.eng.done.length>=45&&!S.eng.badges.includes('half'))S.eng.badges.push('half');
+   extra=egT('أحسنت! الدرس اكتمل +20 نقطة 🎉','Well done! Lesson complete +20 points 🎉')}
+  else extra=egT('قريب! راجع الدرس وحاول الاختبار تاني (النجاح من 60%).','Close! Review the lesson and retry the test (pass at 60%).');
+  engSess=null;engScreen={type:'lessonResult',id:l.id,pct,extra};egSave();render();return}
+ if(s.kind=='placement'){extra=egPlacementResult(s);engSess=null;engScreen={type:'placementResult',pct,extra};egSave();render();return}
+ if(s.kind=='levelTest'){const lv=s.meta.level;S.eng.levelTests[lv]=pct;
+  if(pct>=80){if(!S.eng.badges.includes('lvl'+lv))S.eng.badges.push('lvl'+lv);egAward(30);
+   extra=egT('مبروك! نجحت في اختبار مستوى '+lv+' (+30 نقطة) 🏅','Congratulations! You passed the '+lv+' level test (+30 points) 🏅')}
+  else extra=egT('النجاح من 80%. كمّل دروس '+lv+' وحاول تاني.','Pass mark is 80%. Finish more '+lv+' lessons and retry.');
+  engSess=null;engScreen={type:'result',pct,extra,title:egT('اختبار مستوى ','Level test ')+lv};egSave();render();return}
+ if(s.kind=='daily'){S.eng.daily={date:egToday(),done:true};egAward(15);
+  extra=egT('تحدي اليوم خلص +15 نقطة 🔥','Daily challenge done +15 points 🔥')}
+ if(s.kind=='session20')extra=egT('جلسة الـ20 دقيقة خلصت! استمرارية ممتازة 💪','20-minute session complete! Great consistency 💪');
+ if(s.kind=='mistakes')extra=egT('راجعت أخطائك — دي أسرع طريقة تثبّت المعلومة.','Mistakes reviewed — the fastest way to make it stick.');
+ if(s.kind=='scenario'||s.kind=='story')extra=s.meta.extra||'';
+ engSess=null;engScreen={type:'result',pct,extra,title:s.meta.title||egT('النتيجة','Result')};egSave();render()}
+function egPlacementResult(s){
+ const bySkill={};s.queue.forEach((ex,i)=>{const k=ex.skill;bySkill[k]=bySkill[k]||{ok:0,total:0};bySkill[k].total++;if(s.answers&&s.answers[i])bySkill[k].ok++});
+ const pct=s.score/s.queue.length;
+ const level=pct<0.3?'A1':pct<0.5?'A2':pct<0.68?'B1':pct<0.85?'B2':'C1';
+ S.eng.level=level;S.eng.placement={date:egToday(),level,pct:Math.round(pct*100),bySkill};
+ engLevelSel=level;egAward(10);
+ const weeks=Math.max(2,Math.round((ENG_LESSONS.filter(l=>ENG_LEVELS.indexOf(l.level)>=ENG_LEVELS.indexOf(level)).length*20)/(S.eng.goal*7)));
+ return egT('مستواك الحالي: ','Your current level: ')+level+' ('+ENG_LEVEL_AR[level]+'). '+
+  egT('خطتك: '+S.eng.goal+' دقيقة يوميًا توصلك لنهاية المنهج في حوالي '+weeks+' أسبوع. ابدأ من دروس '+level+'، ولو أساسك مهزوز ابدأ بـ«ثبّت الأساس» تحت.',
+      'Plan: '+S.eng.goal+' min/day reaches the end in about '+weeks+' weeks. Start with '+level+' lessons; if your base is shaky, start with "Fix the Base" below.')}
+function egExHtml(ex){const st=engSess.state;const ar=egAr();
+ let h=`<div class="card egCard"><div class="egQ">${ar?ex.qAr:ex.qEn}</div>`;
+ if(ex.prompt)h+=`<div class="egPrompt" dir="ltr">${esc(ex.prompt)} ${ex.say?egSayBtn(ex.say):''}</div>`;
+ if(ex.sub)h+=`<div class="mut">${esc(ex.sub)}</div>`;
+ if(ex.type=='mcq'){
+  h+='<div class="egOpts">'+ex.options.map((o,i)=>{
+   let cls='egOpt';if(st.done&&o==ex.answer)cls+=' ok';else if(st.done&&st.picked==o)cls+=' bad';
+   return `<button class="${cls}" ${ex.wide?'dir="ltr" style="text-align:left"':''} onclick="egPick(${i})">${esc(o)}</button>`}).join('')+'</div>';
+ }else if(ex.type=='type'||ex.type=='dict'){
+  h+=`<div class="row" style="margin-top:10px"><input id="egInput" dir="ltr" style="flex:1" placeholder="${ex.type=='dict'?egT('اكتب اللي سمعته...','Type what you heard...'):egT('اكتب الكلمة...','Type the word...')}" value="${esc(st.typed||'')}" ${st.done?'disabled':''}>
+   <button class="pri fix" onclick="egCheckType()" ${st.done?'disabled':''}>${egT('تحقق','Check')}</button></div>`;
+  if(ex.type=='dict')h+=`<button onclick="speak(${JSON.stringify(ex.say).replace(/"/g,'&quot;')},true)">🐢 ${egT('اسمع ببطء','Listen slowly')}</button>`;
+ }else if(ex.type=='build'){
+  const built=st.built||[];
+  h+=`<div class="egBuilt" dir="ltr">${built.map((w,i)=>`<button class="egChip on" onclick="egUnbuild(${i})">${esc(w)}</button>`).join('')||'<span class="mut">...</span>'}</div>
+  <div class="egChips" dir="ltr">${ex.words.map((w,i)=>built.includes(i)?'':`<button class="egChip" onclick="egBuild(${i})">${esc(w)}</button>`).join('')}</div>
+  <button class="pri" onclick="egCheckBuild()" ${st.done?'disabled':''}>${egT('تحقق','Check')}</button>`;
+ }else if(ex.type=='match'){
+  const matched=st.matched||{},sel=st.matchSel;
+  h+='<div class="egMatch"><div>'+ex.pairs.map((p,i)=>`<button class="egOpt ${matched[i]?'ok':''} ${sel==i?'sel':''}" dir="ltr" onclick="egMatchEn(${i})">${esc(p.en)}</button>`).join('')+'</div><div>'+
+   egShuffle(ex.pairs.map((p,i)=>i),7).map(i=>`<button class="egOpt ${matched[i]?'ok':''}" onclick="egMatchAr(${i})">${esc(ex.pairs[i].ar)}</button>`).join('')+'</div></div>';
+ }else if(ex.type=='speak'){
+  h+=`<div class="row" style="margin-top:10px"><button class="pri fix" onclick="egMic()" ${st.done?'disabled':''}>🎤 ${egT('اتكلم','Speak')}</button>
+   <span class="mut">${egT('أو كررها بصوت عالي واكتبها هنا:','Or repeat aloud and type it:')}</span></div>
+   <div class="row"><input id="egInput" dir="ltr" style="flex:1" placeholder="Type the sentence..." value="${esc(st.typed||'')}" ${st.done?'disabled':''}>
+   <button class="fix" onclick="egCheckType()" ${st.done?'disabled':''}>${egT('تحقق','Check')}</button></div>
+   ${st.micMsg?`<div class="mut">${esc(st.micMsg)}</div>`:''}`;
+ }
+ if(st.done){
+  h+=`<div class="egFeed ${st.ok?'ok':'bad'}">${st.ok?'✅ '+egT('صح! أحسنت','Correct! Well done'):'❌ '+egT('الإجابة الصحيحة: ','Correct answer: ')+'<b dir="ltr">'+esc(ex.answer=='match'?'':ex.answer)+'</b>'}
+   ${ex.say?egSayBtn(ex.say):''}</div>
+   <button class="pri egNext" onclick="egNextEx()">${engSess.idx+1>=engSess.queue.length?egT('شوف النتيجة','See result'):egT('التالي ←','Next →')}</button>`;
+ }
+ return h+'</div>'}
+function egPick(i){const ex=egCurEx();engSess.state.picked=ex.options[i];
+ if(engSess.kind=='placement'){engSess.answers=engSess.answers||[];engSess.answers[engSess.idx]=(ex.options[i]==ex.answer)}
+ egAnswer(ex.options[i]==ex.answer,ex)}
+function egCheckType(){const ex=egCurEx();const v=($('egInput')||{}).value||'';engSess.state.typed=v;
+ const ok=egNorm(v)==egNorm(ex.answer)||(ex.type=='dict'&&egNorm(v).split(' ').filter(w=>egNorm(ex.answer).split(' ').includes(w)).length>=Math.ceil(egNorm(ex.answer).split(' ').length*0.8));
+ egAnswer(ok,ex)}
+function egBuild(i){const st=engSess.state;st.built=st.built||[];if(!st.built.includes(i))st.built.push(i);render()}
+function egUnbuild(pos){const st=engSess.state;st.built.splice(pos,1);render()}
+function egCheckBuild(){const ex=egCurEx();const st=engSess.state;
+ const built=(st.built||[]).map(i=>ex.words[i]).join(' ');
+ egAnswer(egNorm(built)==egNorm(ex.answer),ex)}
+function egMatchEn(i){engSess.state.matchSel=i;render()}
+function egMatchAr(i){const ex=egCurEx(),st=engSess.state;st.matched=st.matched||{};
+ if(st.matchSel==null)return;
+ if(st.matchSel==i){st.matched[i]=true;st.matchSel=null;speak(ex.pairs[i].en);
+  if(Object.keys(st.matched).length>=ex.pairs.length){egAnswer(true,ex);return}}
+ else{st.matchSel=null;egAddMistake({qAr:'توصيل كلمة بمعناها',qEn:'Matching',prompt:ex.pairs[i].en,answer:ex.pairs[i].ar,skill:'vocab',lessonId:ex.lessonId});toast(egT('مش دي، جرب تاني','Not that one, try again'),'warn')}
+ render()}
+function egMic(){const ex=egCurEx();const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){engSess.state.micMsg=egT('المايك مش متاح في المتصفح ده — كرر الجملة بصوت عالي واكتبها، وده تدريب ممتاز برضه.','Microphone recognition is not available here — repeat aloud and type it; that is great practice too.');render();return}
+ try{const r=new SR();r.lang='en-US';r.interimResults=false;
+  engSess.state.micMsg=egT('بيسمعك... اتكلم دلوقتي 🎤','Listening... speak now 🎤');render();
+  r.onresult=ev=>{const said=ev.results[0][0].transcript;engSess.state.typed=said;
+   const target=egNorm(ex.answer).split(' '),got=egNorm(said).split(' ');
+   const hit=target.filter(w=>got.includes(w)).length;
+   egAnswer(hit>=Math.ceil(target.length*0.6),ex)};
+  r.onerror=()=>{engSess.state.micMsg=egT('ما سمعتكش كويس — جرب تاني أو اكتب الجملة.','Could not hear you — try again or type it.');render()};
+  r.start()}catch(e){engSess.state.micMsg=egT('المايك مش متاح — اكتب الجملة بعد ما تكررها بصوت عالي.','Mic unavailable — type the sentence after repeating it aloud.');render()}}
+/* ---- main english view ---- */
+function egWordOfDay(){const all=[];ENG_LESSONS.forEach(l=>l.vocab.forEach(v=>all.push(v)));
+ const d=new Date();const idx=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%all.length;return all[idx]}
+function egHeader(){const e=S.eng,wod=egWordOfDay();
+ return `<div class="card egHero"><div class="egStats">
+  <span>⭐ <b>${fmt(e.points)}</b> ${egT('نقطة','points')}</span><span>🔥 <b>${fmt(e.streak)}</b> ${egT('يوم متتالي','day streak')}</span>
+  <span>🎯 <b>${e.level||'—'}</b></span><span>📚 <b>${fmt(e.done.length)}/${ENG_TOTAL}</b></span></div>
+  <div class="egWod">💡 ${egT('كلمة اليوم','Word of the day')}: <b dir="ltr">${esc(wod.en)}</b> = ${esc(wod.ar)} ${egSayBtn(wod.en)}</div>
+  <div class="row"><input id="egSearch" style="flex:1" placeholder="${egT('ابحث بكلمة عربي أو إنجليزي أو درس...','Search a word (Arabic/English) or lesson...')}" value="${esc(engSearchQ)}" oninput="engSearchQ=this.value;render();const i=document.getElementById('egSearch');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}">
+  <button class="fix" onclick="engSlow=!engSlow;toast(engSlow?'🐢 ${egT('الصوت البطيء شغال','Slow voice on')}':'🔊 ${egT('الصوت العادي','Normal voice')}')">${engSlow?'🐢':'🔊'}</button></div>
+  ${engSearchQ?egSearchHtml():''}
+  ${engWordInfo?`<div class="egWordInfo">${engWordInfo}</div>`:''}</div>
+ <div class="egTabs">${[['learn','📖',egT('تعلم','Learn')],['practice','🏋️',egT('تدرب','Practice')],['progress','📈',egT('تقدمي','My Progress')]].map(([k,i,l])=>
+  `<button class="${engTab==k?'on':''}" onclick="engTab='${k}';engScreen=null;engSess=null;render()">${i} ${l}</button>`).join('')}</div>`}
+function egSearchHtml(){const q=engSearchQ.trim().toLowerCase();if(!q)return'';
+ const words=[];ENG_LESSONS.forEach(l=>l.vocab.forEach(v=>{if(v.en.toLowerCase().includes(q)||v.ar.includes(q))words.push(v)}));
+ const lessons=ENG_LESSONS.filter(l=>l.titleAr.includes(q)||l.titleEn.toLowerCase().includes(q)).slice(0,6);
+ const uniq=[...new Map(words.map(v=>[v.en,v])).values()].slice(0,8);
+ return `<div class="egSearchRes">${uniq.map(v=>`<div class="row"><b dir="ltr">${esc(v.en)}</b><span>= ${esc(v.ar)}</span>${egSayBtn(v.en)}</div>`).join('')}
+  ${lessons.map(l=>`<button class="egOpt" onclick="egOpenLesson('${l.id}')">${l.skillIcon} ${esc(egAr()?l.titleAr:l.titleEn)} <span class="mut">${l.level}</span></button>`).join('')}
+  ${!uniq.length&&!lessons.length?`<div class="mut">${egT('مفيش نتائج لـ','No results for')} «${esc(engSearchQ)}»</div>`:''}</div>`}
+function vEnglish(){
+ if(engScreen=='sess'&&engSess)return egSessView();
+ if(engScreen&&engScreen.type=='lesson')return egLessonView(egLesson(engScreen.id),engScreen.stage||0);
+ if(engScreen&&(engScreen.type=='result'||engScreen.type=='lessonResult'||engScreen.type=='placementResult'))return egResultView();
+ if(engScreen&&engScreen.type=='flash')return egFlashView();
+ if(engScreen&&engScreen.type=='scenario')return egScenarioView();
+ if(engScreen&&engScreen.type=='story')return egStoryView();
+ let body='';
+ if(engTab=='learn')body=egLearnHtml();
+ else if(engTab=='practice')body=egPracticeHtml();
+ else body=egProgressHtml();
+ $('app').innerHTML=`<h2>🇬🇧 ${t('english')}</h2>${updBanner()}${egHeader()}${body}`}
+function egLearnHtml(){const e=S.eng,next=egNextLesson();
+ const lvl=engLevelSel||e.level||'A1';
+ let h='';
+ if(!e.placement)h+=`<div class="card egCard"><b>🧭 ${egT('اختبار تحديد المستوى','Placement Test')}</b>
+  <p class="mut">${egT('16 سؤال في القواعد والكلمات والاستماع والقراءة، ونقولك مستواك وخطتك بالوقت.','16 questions across grammar, vocabulary, listening and reading — get your level and a time plan.')}</p>
+  <button class="pri" onclick="egStartPlacement()">${egT('ابدأ الاختبار','Start the test')}</button></div>`;
+ else h+=`<div class="card egCard"><b>🧭 ${egT('مستواك','Your level')}: ${e.placement.level} (${ENG_LEVEL_AR[e.placement.level]}) — ${fmt(e.placement.pct)}%</b>
+  <div class="egSkillBars">${Object.entries(e.placement.bySkill).map(([k,v])=>egBar(k,v.total?Math.round(v.ok/v.total*100):0)).join('')}</div>
+  <div class="row"><button class="fix" onclick="egStartPlacement()">${egT('إعادة الاختبار','Retake')}</button>
+  <button class="fix" onclick="egOpenLesson('${ENG_LESSONS.find(l=>l.level=='A1').id}')">${egT('ثبّت الأساس (A1)','Fix the Base (A1)')}</button></div></div>`;
+ h+=`<div class="card egCard"><b>▶️ ${egT('كمّل من حيث وقفت','Continue where you left off')}</b>
+  <p>${next.skillIcon} ${esc(egAr()?next.titleAr:next.titleEn)} <span class="mut">${next.level}</span></p>
+  <button class="pri" onclick="egOpenLesson('${next.id}')">${t('start')}</button></div>`;
+ h+='<div class="egLevels">'+ENG_LEVELS.map(L=>{
+   const tot=ENG_LESSONS.filter(l=>l.level==L).length,done=ENG_LESSONS.filter(l=>l.level==L&&e.done.includes(l.id)).length;
+   return `<button class="${lvl==L?'on':''}" onclick="engLevelSel='${L}';render()">${L}<br><small>${egAr()?ENG_LEVEL_AR[L]:''} ${fmt(done)}/${tot}</small></button>`}).join('')+'</div>';
+ const units=[...new Set(ENG_LESSONS.filter(l=>l.level==lvl).map(l=>l.unit))];
+ units.forEach(ui=>{const ls=ENG_LESSONS.filter(l=>l.unit==ui);
+  h+=`<div class="card egCard"><b>${egAr()?ls[0].unitAr:ls[0].unitEn}</b> <span class="mut">${lvl}</span>
+   ${ls.map(l=>`<div class="row egLessonRow"><span>${e.done.includes(l.id)?'✅':'⬜'} ${l.skillIcon} ${esc(egAr()?l.skillAr:l.skillEn)}${e.lessonScores[l.id]!=null?' <span class="mut">'+fmt(e.lessonScores[l.id])+'%</span>':''}</span>
+    <button class="fix" onclick="egOpenLesson('${l.id}')">${egT('افتح','Open')}</button></div>`).join('')}
+   <button onclick="egStartLevelTest('${lvl}')">🏅 ${egT('اختبار مستوى '+lvl+' (النجاح 80%)','Level '+lvl+' test (pass 80%)')}${e.levelTests[lvl]!=null?' — '+fmt(e.levelTests[lvl])+'%':''}</button></div>`});
+ return h}
+function egBar(skill,pct){const names={grammar:egT('قواعد','Grammar'),vocab:egT('كلمات','Vocabulary'),listening:egT('استماع','Listening'),speaking:egT('تحدث','Speaking'),writing:egT('كتابة','Writing'),reading:egT('قراءة','Reading')};
+ return `<div class="egBarRow"><span>${names[skill]||skill}</span><div class="prog"><i style="width:${pct}%"></i></div><b>${fmt(pct)}%</b></div>`}
+function egPracticeHtml(){const e=S.eng;const due=Object.values(e.srs).filter(c=>c.due<=Date.now()).length;
+ const dailyDone=e.daily.date==egToday()&&e.daily.done;
+ const tools=[
+  ['🃏',egT('بطاقات الكلمات (تكرار متباعد)','Flashcards (spaced repetition)'),due?egT(due+' بطاقة مستحقة دلوقتي',due+' cards due now'):egT('راجع كلماتك في الوقت الصح','Review words at the right time'),"egStartFlash()"],
+  ['📓',egT('دفتر أخطائي','My Mistakes Notebook'),e.mistakes.length?egT(e.mistakes.length+' خطأ بيرجع لك لحد ما يثبت',e.mistakes.length+' mistakes return until they stick'):egT('لسه مفيش أخطاء — العب درس وهنسجل هنا','No mistakes yet — play a lesson'),"egStartMistakes()"],
+  ['🔥',egT('تحدي اليوم','Daily Challenge'),dailyDone?egT('خلصته النهاردة ✅ ارجع بكرة','Done today ✅ come back tomorrow'):egT('5 أسئلة سريعة +15 نقطة','5 quick questions +15 points'),"egStartDaily()"],
+  ['⏱️',egT('جلسة 20 دقيقة','20-Minute Session'),egT('مزيج دروس وكلمات واستماع وتحدث','A mix of lessons, words, listening & speaking'),"egStartSession20()"],
+  ['🧭',egT('اختبار تحديد المستوى','Placement Test'),e.placement?egT('مستواك '+e.placement.level+' — تقدر تعيده','Your level '+e.placement.level+' — retake anytime'):egT('اعرف مستواك وخطتك','Find your level and plan'),"egStartPlacement()"]];
+ let h='<div class="grid">'+tools.map(([i,t1,d,fn])=>`<section class="card egCard egTool" onclick="${fn}"><b>${i} ${t1}</b><p class="mut">${d}</p></section>`).join('')+'</div>';
+ h+=`<div class="card egCard"><b>🎭 ${egT('مواقف حقيقية','Real-Life Scenarios')}</b><div class="egChips" style="margin-top:8px">
+  ${ENG_SCENARIOS.map(s=>`<button class="egChip" onclick="engScreen={type:'scenario',id:'${s.id}'};render()">${s.icon} ${egAr()?s.ar:s.en}</button>`).join('')}</div></div>`;
+ h+=`<div class="card egCard"><b>📖 ${egT('قصص قصيرة','Short Stories')}</b><div class="egChips" style="margin-top:8px">
+  ${ENG_STORIES.map(s=>`<button class="egChip" onclick="engScreen={type:'story',id:'${s.id}'};render()">${s.icon} ${egAr()?s.ar:s.en}</button>`).join('')}</div></div>`;
+ return h}
+function egProgressHtml(){const e=S.eng;
+ const badgeNames={first:egT('أول درس 🌱','First lesson 🌱'),ten:egT('10 دروس 🔟','10 lessons 🔟'),half:egT('نص المنهج 🚀','Half the course 🚀')};
+ ENG_LEVELS.forEach(L=>badgeNames['lvl'+L]=egT('مستوى '+L+' 🏅','Level '+L+' 🏅'));
+ const week=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);
+  return `<span class="egDay ${e.lastDay==(d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate())?'on':''}">${'ح ن ث ر خ ج س'.split(' ')[d.getDay()]}</span>`}).join('');
+ return `<div class="card egCard"><b>📈 ${egT('تقدمي','My Progress')}</b>
+  <div class="egStats"><span>⭐ ${fmt(e.points)}</span><span>🔥 ${fmt(e.streak)} ${egT('يوم','days')}</span><span>⏱️ ${fmt(e.minutes)} ${t('minutes')}</span><span>📚 ${fmt(e.done.length)}/${ENG_TOTAL}</span></div>
+  <div class="prog"><i style="width:${Math.round(e.done.length/ENG_TOTAL*100)}%"></i></div>
+  <div class="egWeek">${week}</div>
+  <div class="row" style="margin-top:8px"><label>${t('today')}</label>
+   <input type="number" min="5" max="180" value="${e.goal}" onchange="S.eng.goal=Math.max(5,+this.value||30);save();render()"><span class="fix">${t('minutes')}</span></div></div>
+ <div class="card egCard"><b>🎯 ${egT('مهاراتي','My Skills')}</b>
+  ${Object.entries(e.skills).map(([k,v])=>egBar(k,v.total?Math.round(v.ok/v.total*100):0)).join('')}
+  ${Object.values(e.skills).every(v=>!v.total)?`<p class="mut">${egT('ابدأ درس ومهاراتك هتظهر هنا.','Start a lesson and your skills will appear here.')}</p>`:''}</div>
+ <div class="card egCard"><b>🏅 ${egT('شاراتي','My Badges')}</b>
+  <div class="egChips" style="margin-top:8px">${e.badges.length?e.badges.map(b=>`<span class="egChip on">${badgeNames[b]||b}</span>`).join(''):`<span class="mut">${egT('لسه مفيش شارات — خلّص أول درس وخد أول شارة 🌱','No badges yet — finish your first lesson 🌱')}</span>`}</div>
+  ${ENG_LEVELS.map(L=>`<div class="row"><span>${L} — ${ENG_LEVEL_AR[L]}</span><span>${fmt(ENG_LESSONS.filter(l=>l.level==L&&e.done.includes(l.id)).length)}/${ENG_LESSONS.filter(l=>l.level==L).length}${e.levelTests[L]!=null?' • '+egT('اختبار','test')+' '+fmt(e.levelTests[L])+'%':''}</span></div>`).join('')}</div>`}
+function egOpenLesson(id){engScreen={type:'lesson',id,stage:0};engWordInfo='';render();window.scrollTo(0,0)}
+function egLessonView(l,stage){const stages=[['👀',egT('شاهد','Watch')],['🧩',egT('طبّق','Apply')],['🏋️',egT('تدريب','Train')],['📝',egT('اختبار','Test')]];
+ let h=`<div class="row"><button class="fix" onclick="engScreen=null;render()">⬅ ${egT('الدروس','Lessons')}</button>
+  <b>${l.level} • ${esc(egAr()?l.titleAr:l.titleEn)}</b></div>
+ <div class="egStages">${stages.map(([i,n],i2)=>`<span class="${i2==stage?'on':i2<stage?'done':''}">${i} ${n}</span>`).join('')}</div>`;
+ if(stage==0){
+  h+=`<div class="card egCard"><b>📐 ${egT('القاعدة','The rule')}</b><p>${esc(egAr()?l.grammarAr:l.grammarEn)}</p>
+   <div class="egPattern" dir="ltr">${esc(l.pattern)}</div></div>
+  <div class="card egCard"><b>🗂️ ${egT('كلمات الدرس — اضغط الكلمة لمعناها','Lesson words — tap a word for its meaning')}</b>
+   <div class="egVocab">${l.vocab.map(v=>`<button class="egVocabCard" onclick="egWordTap('${v.en.replace(/'/g,"\\'")}')"><b dir="ltr">${esc(v.en)}</b><span>${esc(v.ar)}</span></button>`).join('')}</div>
+   ${engWordInfo?`<div class="egWordInfo">${engWordInfo}</div>`:''}</div>
+  <div class="card egCard"><b>💬 ${egT('أمثلة — اضغط أي كلمة لمعناها واسمع الجملة','Examples — tap any word, listen to the sentence')}</b>
+   ${l.sents.map(s=>`<div class="egSent"><div dir="ltr" style="text-align:left">${egTapWords(s.en)} ${egSayBtn(s.en)}</div><div class="mut">${esc(s.ar)}</div></div>`).join('')}</div>
+  <button class="pri egNext" onclick="egStartLessonStage('${l.id}',1)">🧩 ${egT('يلا نطبّق','Let\'s apply it')}</button>`;
+ }else{
+  const names={1:egT('طبّق: أسئلة موجهة بتغذية فورية','Apply: guided questions with instant feedback'),
+               2:egT('تدريب: تمارين متنوعة على مهارة الدرس','Train: varied exercises for this skill'),
+               3:egT('اختبار الدرس: 5 أسئلة، النجاح من 60%','Lesson test: 5 questions, pass at 60%')};
+  h+=`<div class="card egCard"><b>${stages[stage][0]} ${stages[stage][1]}</b><p class="mut">${names[stage]}</p>
+   <button class="pri" onclick="egStartLessonStage('${l.id}',${stage})">${egT('ابدأ','Start')}</button></div>`;
+ }
+ $('app').innerHTML=`<h2>🇬🇧 ${t('english')}</h2>${h}`}
+function egStartLessonStage(id,stage){const l=egLesson(id);
+ egStartSess('lessonStage',egLessonQueue(l,stage),{lessonId:id,stage,title:egAr()?l.titleAr:l.titleEn})}
+function egSessView(){const s=engSess,ex=egCurEx();
+ const title=s.meta.title||{placement:egT('اختبار تحديد المستوى','Placement Test'),daily:egT('تحدي اليوم','Daily Challenge'),session20:egT('جلسة 20 دقيقة','20-Minute Session'),mistakes:egT('دفتر أخطائي','My Mistakes'),levelTest:egT('اختبار المستوى','Level Test')}[s.kind]||egT('تدريب','Practice');
+ $('app').innerHTML=`<h2>🇬🇧 ${t('english')}</h2>
+ <div class="row"><button class="fix" onclick="engSess=null;engScreen=null;render()">⬅ ${egT('خروج','Exit')}</button><b>${esc(title)}</b>
+ <span class="fix">${fmt(s.idx+1)}/${fmt(s.queue.length)} • ⭐ ${fmt(s.score)}</span></div>
+ <div class="prog"><i style="width:${Math.round(s.idx/s.queue.length*100)}%"></i></div>
+ ${egExHtml(ex)}`}
+function egResultView(){const r=engScreen;
+ let extraBtns='';
+ if(r.type=='lessonResult'){const l=egLesson(r.id);const next=ENG_LESSONS[ENG_LESSONS.indexOf(l)+1];
+  extraBtns=`<button class="fix" onclick="egOpenLesson('${l.id}')">${egT('راجع الدرس','Review lesson')}</button>
+   ${next?`<button class="pri fix" onclick="egOpenLesson('${next.id}')">${egT('الدرس اللي بعده ←','Next lesson →')}</button>`:''}`}
+ if(r.type=='placementResult')extraBtns=`<button class="pri fix" onclick="engTab='learn';engScreen=null;render()">${egT('ابدأ خطتي','Start my plan')}</button>
+  <button class="fix" onclick="egOpenLesson('${ENG_LESSONS[0].id}')">${egT('ثبّت الأساس','Fix the Base')}</button>`;
+ $('app').innerHTML=`<h2>🇬🇧 ${t('english')}</h2><div class="card egCard" style="text-align:center">
+  <div style="font-size:44px">${r.pct>=80?'🏆':r.pct>=60?'🎉':'💪'}</div>
+  <h3>${esc(r.title||egT('النتيجة','Result'))}: ${fmt(r.pct)}%</h3>
+  <p>${esc(r.extra||'')}</p>
+  <div class="row" style="justify-content:center">${extraBtns}
+  <button class="fix" onclick="engScreen=null;render()">${egT('رجوع','Back')}</button></div></div>`}
+function egStartPlacement(){const q=ENG_PLACEMENT.map(p=>({type:'mcq',skill:p.skill,qAr:p.q,qEn:p.q,prompt:'',options:egShuffle(p.options),answer:p.answer,say:p.say||''}));
+ egStartSess('placement',q,{title:egT('اختبار تحديد المستوى','Placement Test')})}
+function egStartLevelTest(lv){const ls=ENG_LESSONS.filter(l=>l.level==lv);
+ const q=[];for(let i=0;i<10;i++){const l=ls[i%ls.length];
+  q.push([egExVocab,egExFill,egExError,egExType,egExDict][i%5](l,i))}
+ egStartSess('levelTest',q,{level:lv,title:egT('اختبار مستوى ','Level test ')+lv})}
+function egDailyQueue(seedBase){const ls=ENG_LESSONS;const q=[];
+ for(let i=0;i<5;i++){const l=ls[(seedBase+i*7)%ls.length];
+  q.push([egExVocab,egExFill,egExBuild,egExError,egExDict][i%5](l,i+seedBase))}
+ return q}
+function egStartDaily(){const d=new Date();const seed=d.getFullYear()*372+d.getMonth()*31+d.getDate();
+ egStartSess('daily',egDailyQueue(seed),{title:egT('تحدي اليوم','Daily Challenge')})}
+function egStartSession20(){const start=ENG_LESSONS.indexOf(egNextLesson());const q=[];
+ for(let i=0;i<12;i++){const l=ENG_LESSONS[(start+Math.floor(i/3))%ENG_TOTAL];
+  q.push([egExVocab,egExFill,egExDict,egExSpeak,egExBuild,egExError][i%6](l,i))}
+ egStartSess('session20',q,{title:egT('جلسة 20 دقيقة','20-Minute Session')})}
+function egStartMistakes(){const ms=S.eng.mistakes.slice(0,10);
+ if(!ms.length){toast(egT('لسه مفيش أخطاء مسجلة — العب درس الأول','No mistakes recorded yet — play a lesson first'));return}
+ const q=ms.map(m=>({type:m.options?'mcq':'type',skill:m.skill||'grammar',lessonId:m.lessonId,qAr:m.qAr,qEn:m.qEn,prompt:m.prompt,options:m.options?egShuffle(m.options):null,answer:m.answer}));
+ egStartSess('mistakes',q,{title:egT('دفتر أخطائي','My Mistakes Notebook')})}
+function egStartFlash(){const now=Date.now();
+ let cards=Object.values(S.eng.srs).filter(c=>c.due<=now);
+ if(cards.length<6){const all=[];ENG_LESSONS.forEach(l=>l.vocab.forEach(v=>all.push(v)));
+  const fresh=egShuffle([...new Map(all.map(v=>[v.en,v])).values()]).filter(v=>!S.eng.srs[v.en.toLowerCase()]).slice(0,10);
+  fresh.forEach(v=>{S.eng.srs[v.en.toLowerCase()]={en:v.en,ar:v.ar,due:now,step:0}});
+  cards=Object.values(S.eng.srs).filter(c=>c.due<=now);egSave()}
+ engFlash={cards:egShuffle(cards).slice(0,15),idx:0,flip:false,done:0};
+ engScreen={type:'flash'};render()}
+function egFlashView(){const f=engFlash;
+ if(!f||f.idx>=f.cards.length){$('app').innerHTML=`<h2>🇬🇧 ${t('english')}</h2><div class="card egCard" style="text-align:center">
+   <div style="font-size:44px">🃏</div><h3>${egT('خلصت بطاقات النهاردة','Cards done for today')}</h3>
+   <p class="mut">${egT('البطاقات هترجع لك في مواعيد متباعدة عشان تثبت في ذاكرتك.','Cards will return at spaced intervals so they stick.')}</p>
+   <button class="pri" onclick="engScreen=null;render()">${egT('رجوع','Back')}</button></div>`;return}
+ const c=f.cards[f.idx];
+ $('app').innerHTML=`<h2>🇬🇧 ${t('english')}</h2>
+ <div class="row"><button class="fix" onclick="engScreen=null;render()">⬅ ${egT('خروج','Exit')}</button><b>🃏 ${egT('بطاقات الكلمات','Flashcards')}</b>
+ <span class="fix">${fmt(f.idx+1)}/${fmt(f.cards.length)}</span></div>
+ <div class="card egCard egFlash" onclick="engFlash.flip=true;render()">
+  <div dir="ltr" style="font-size:30px;font-weight:800">${esc(c.en)}</div>
+  ${egSayBtn(c.en)}
+  ${f.flip?`<div style="font-size:22px;margin-top:10px">${esc(c.ar)}</div>`:`<div class="mut" style="margin-top:10px">${egT('اضغط البطاقة عشان تشوف المعنى','Tap the card to see the meaning')}</div>`}
+ </div>
+ ${f.flip?`<div class="row"><button class="pri" onclick="egFlashRate(true)">✅ ${egT('أعرفها','I know it')}</button>
+  <button onclick="egFlashRate(false)">🔁 ${egT('لسه بتعلمها','Still learning')}</button></div>`:''}`}
+function egFlashRate(known){const f=engFlash,c=f.cards[f.idx];const rec=S.eng.srs[c.en.toLowerCase()]||c;
+ if(known){rec.step=Math.min((rec.step||0)+1,5);rec.due=Date.now()+[1,2,4,7,14,30][rec.step]*864e5;egAward(2)}
+ else{rec.step=0;rec.due=Date.now()+10*60*1000}
+ S.eng.srs[c.en.toLowerCase()]=rec;f.idx++;f.flip=false;egSave();render()}
+function egScenarioView(){const s=ENG_SCENARIOS.find(x=>x.id==engScreen.id);
+ $('app').innerHTML=`<h2>🇬🇧 ${t('english')}</h2>
+ <div class="row"><button class="fix" onclick="engScreen=null;render()">⬅ ${egT('رجوع','Back')}</button><b>${s.icon} ${egAr()?s.ar:s.en}</b></div>
+ <div class="card egCard">${s.lines.map(([who,en,ar])=>`<div class="egLine ${who=='You'?'me':''}">
+   <b>${who=='You'?egT('أنت','You'):esc(who)}</b>
+   <div dir="ltr" style="text-align:left">${egTapWords(en)} ${egSayBtn(en)}</div>
+   <div class="mut">${esc(ar)}</div></div>`).join('')}
+  ${engWordInfo?`<div class="egWordInfo">${engWordInfo}</div>`:''}
+  <button class="pri egNext" onclick="egScenarioQuiz('${s.id}')">${egT('اختبر نفسك في الموقف','Test yourself')}</button></div>`}
+function egScenarioQuiz(id){const s=ENG_SCENARIOS.find(x=>x.id==id);
+ egStartSess('scenario',[{type:'mcq',skill:'speaking',qAr:s.q.qAr,qEn:s.q.qEn,prompt:'',options:egShuffle(s.q.options),answer:s.q.answer,say:s.q.answer,wide:true}],
+  {title:s.icon+' '+(egAr()?s.ar:s.en),extra:egT('موقف خلص! كرره بصوت عالي مرة كمان.','Scenario done! Say it aloud once more.')})}
+function egStoryView(){const s=ENG_STORIES.find(x=>x.id==engScreen.id);
+ $('app').innerHTML=`<h2>🇬🇧 ${t('english')}</h2>
+ <div class="row"><button class="fix" onclick="engScreen=null;render()">⬅ ${egT('رجوع','Back')}</button><b>${s.icon} ${egAr()?s.ar:s.en}</b></div>
+ <div class="card egCard">${s.text.map(line=>`<div class="egSent"><div dir="ltr" style="text-align:left">${egTapWords(line)} ${egSayBtn(line)}</div></div>`).join('')}
+  ${engWordInfo?`<div class="egWordInfo">${engWordInfo}</div>`:''}
+  <button class="pri egNext" onclick="egStoryQuiz('${s.id}')">${egT('أسئلة الفهم','Comprehension questions')}</button></div>`}
+function egStoryQuiz(id){const s=ENG_STORIES.find(x=>x.id==id);
+ egStartSess('story',s.qs.map(q=>({type:'mcq',skill:'reading',qAr:q.qAr,qEn:q.qEn,prompt:'',options:egShuffle(q.options),answer:q.answer})),
+  {title:s.icon+' '+(egAr()?s.ar:s.en),extra:egT('قصة خلصت! القراءة اليومية بتفرق جدًا.','Story done! Daily reading makes a big difference.')})}
+
 /* ---- Updates (GitHub OTA, separate repo mahmoud-updates) ---- */
 function clearUpdate(){updInfo=null;S.pendingUpdate=null;updMsg='';save()}
 async function checkUpdate(){try{const r=await fetch(UPDATE_URL+'?t='+Date.now(),{cache:'no-store'});
